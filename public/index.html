@@ -510,10 +510,13 @@ route("method", () => { setCover(false); $("#g").innerHTML = Object.values(TYPES
 fetch("/stories.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((d) => {
   if (!d || !Array.isArray(d.stories) || d.stories.length < 3) return;
   PRESETS.length = 0; d.stories.forEach((s) => PRESETS.push(s));
-  $("#coverH").innerHTML = "Today,<br>without the spin.";
-  $("#coverP").textContent = "Today's most talked-about stories, rewritten so the facts speak for themselves. Open one to see what we took out, and why.";
+  $("#coverH").innerHTML = "Washington,<br>without the spin.";
+  $("#coverP").textContent = "The latest official statements from the White House and both parties in Congress, rewritten so the facts speak for themselves. Open one to read it in full, see what we took out, and why.";
+  document.title = "Unspun \u2014 Washington, without the spin";
   const when = new Date(d.updated);
-  $("#fine").textContent = "Picked from today's top headlines across outlets with different perspectives. Updated " + when.toLocaleString("en-US", { weekday: "long", hour: "numeric", minute: "2-digit" }) + ". We analyze each outlet's headline and summary; the full story belongs to the publisher.";
+  $("#fine").textContent = d.kind === "statements"
+    ? "Picked from recent press releases by Democratic and Republican offices and the White House, split evenly between the two sides. Updated " + when.toLocaleString("en-US", { weekday: "long", hour: "numeric", minute: "2-digit" }) + ". Statements written by federal officials are US government works with no copyright, so we can show them in full."
+    : "Updated " + when.toLocaleString("en-US", { weekday: "long", hour: "numeric", minute: "2-digit" }) + ".";
 }).catch(() => {}).finally(show);
 }
 </script>
