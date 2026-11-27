@@ -1,20 +1,32 @@
 {
- "updated": "2026-11-27T22:01:36.262Z",
+ "updated": "2026-11-27T22:41:33.193Z",
  "kind": "statements",
  "top": [
   {
-   "id": "n0-mwziuz8r",
+   "id": "n0-mwzkfuvd",
    "topic": "Weather",
-   "headline": "Heavy Thanksgiving Storm Causes Power Outages and Flooding Along East Coast",
+   "headline": "East Coast Storm Leaves Hundreds of Thousands Without Power",
    "headlineFrom": null,
-   "summary": "A severe storm battered the eastern United States on Thanksgiving, knocking out power to hundreds of thousands of homes and causing widespread travel disruptions. High winds, torrential rain, and coastal flooding led to emergency declarations and ongoing cleanup efforts across multiple states.",
-   "compare": "The left-leaning outlets like NBC News and The Guardian used dramatic terms like 'wreaks havoc' and 'snarled' to emphasize the storm's disruptive impact, while center and left-leaning outlets like The Hill focused more straightforwardly on statistics regarding power outages.",
-   "coverage": {
-    "L": 7,
-    "C": 1,
-    "R": 0
+   "summary": "Severe storms hit the East Coast over the Thanksgiving holiday with heavy rain and strong winds. The severe weather caused widespread flooding, flight delays, and power outages affecting hundreds of thousands of customers.",
+   "story": [
+    "A powerful storm struck the East Coast and West Coast on Thanksgiving, knocking out power for nearly 1 million customers at its peak, according to reports from NPR and The Guardian.",
+    "The Hill reported that roughly 490,000 customers remained without power by Friday afternoon, including nearly 201,000 in New Jersey and Pennsylvania, 69,500 in Missouri, and 60,000 in Maryland. The New York Post noted that blackouts affected over 500,000 homes from North Carolina to Connecticut.",
+    "The Guardian reported that heavy rains and high winds downed trees and power lines, caused water rescues from New York to Virginia, and snarled holiday travel before skies cleared on Friday.",
+    "The Washington Examiner reported that Virginia Governor Abigail Spanberger declared a state of emergency on Friday to assist with recovery efforts after the nor'easter brought 60 mph gusts and record coastal flooding, including water levels reaching 7.59 feet in Norfolk.",
+    "NBC News reported that severe weather caused widespread flight cancellations and delays, leaving airports scrambling to resume normal schedules."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on widespread travel chaos and storm impacts.",
+    "C": "Center outlets focused on specific tracking statistics regarding power outages.",
+    "R": "Right-leaning outlets focused on official state emergency declarations and damage totals."
    },
-   "blindspot": "R",
+   "compare": "Left-leaning outlets like NPR and The Guardian emphasized travel disruptions and general weather impacts, while center outlets like The Hill focused on specific power outage numbers, and right-leaning outlets highlighted regional emergencies like Virginia's state declaration.",
+   "coverage": {
+    "L": 4,
+    "C": 2,
+    "R": 2
+   },
+   "blindspot": null,
    "items": [
     {
      "outlet": "NPR",
@@ -27,9 +39,10 @@
       {
        "quote": "batters",
        "type": "emotional_language",
-       "explanation": "Using 'batters' adds vividness and drama to the storm's physical impact."
+       "explanation": "The verb implies violent impact beyond simple weather reporting."
       }
-     ]
+     ],
+     "desc": "A powerful storm knocked out power for nearly 1 million customers and flooded streets. And, experts predict inflation will not dampen American spending for the holidays (Image credit: Spencer Platt)"
     },
     {
      "outlet": "The Hill",
@@ -38,22 +51,66 @@
      "title": "Thousands still without power after Thanksgiving storms",
      "url": "https://thehill.com/homenews/state-watch/6245503-black-friday-thanksgiving-storms-flight-delayed-macys-parade/",
      "when": 1795807066000,
-     "flags": []
+     "flags": [],
+     "desc": "Thousands of households in the U.S. were without power on Black Friday after storms hit the Northeast and West Coast on Thanksgiving. Roughly 490,000 customers were without power as of Friday afternoon, according to tracking website poweroutage.us."
+    },
+    {
+     "outlet": "New York Post",
+     "rating": "Right",
+     "lean": "R",
+     "title": "More than 500K still without power on Black Friday after nor’easter slams East Coast",
+     "url": "https://nypost.com/2026/11/27/us-news/500k-without-power-on-black-friday-after-noreaster/",
+     "when": 1795816870000,
+     "flags": [
+      {
+       "quote": "slams",
+       "type": "sensationalism",
+       "explanation": "Dramatic phrasing exaggerates the physical impact of the storm."
+      }
+     ],
+     "desc": "The blackouts affected more than 500,000 homes from North Carolina to Connecticut Friday morning."
     },
     {
      "outlet": "The Guardian",
      "rating": "Left",
      "lean": "L",
-     "title": "Eastern US recovers from storms that snarled Thanksgiving travel as flooding continues",
+     "title": "Thousands still without power after storms that snarled Thanksgiving travel",
      "url": "https://www.theguardian.com/us-news/2026/nov/27/heavy-rain-wind-flooding-us-thanksgiving",
-     "when": 1795796336000,
+     "when": 1795817696000,
      "flags": [
       {
        "quote": "snarled",
        "type": "loaded_term",
-       "explanation": "The term 'snarled' vividly emphasizes the severity of travel disruptions."
+       "explanation": "Uses vivid language to describe travel disruptions."
       }
-     ]
+     ],
+     "desc": "Heavy rains and high winds downed trees and power lines and led to water rescues from New York to Virginia Skies cleared along the US eastern seaboard on Friday, and power was being restored to hundreds of thousands of customers whose Thanksgiving plans were disrupted by heavy rains and high winds…"
+    },
+    {
+     "outlet": "BBC News",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Hundreds of thousands still without power a day after US slammed with Thanksgiving storms",
+     "url": "https://www.bbc.co.uk/news/articles/cre3dj5n7dpwo?at_medium=RSS&at_campaign=rss",
+     "when": 1795818586000,
+     "flags": [
+      {
+       "quote": "slammed",
+       "type": "sensationalism",
+       "explanation": "Strong terminology emphasizes the severity of the weather."
+      }
+     ],
+     "desc": "Pennsylvania and neighbouring states remain badly affected on Friday after both coasts were lashed with wind and rain."
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
+     "lean": "R",
+     "title": "Virginia governor declares state of emergency after Thanksgiving storm",
+     "url": "https://www.washingtonexaminer.com/policy/infrastructure/4816665/virginia-state-of-emergency-thanksgiving-storm/",
+     "when": 1795815204000,
+     "flags": [],
+     "desc": "Gov. Abigail Spanberger (D-VA) declared a state of emergency Friday as the commonwealth begins assessing damage after a powerful nor’easter struck the East Coast on Thanksgiving ."
     },
     {
      "outlet": "CBS News",
@@ -62,13 +119,8 @@
      "title": "Powerful Thanksgiving storm causes flooding, power outages",
      "url": "https://www.cbsnews.com/news/thanksgiving-day-storm-northeast-midwest-flooding-power-outages/",
      "when": 1795809420000,
-     "flags": [
-      {
-       "quote": "Powerful",
-       "type": "emotional_language",
-       "explanation": "The adjective 'Powerful' heightens the perceived intensity of the storm."
-      }
-     ]
+     "flags": [],
+     "desc": "The storm hammered sections of the East Coast with torrential rain, high winds and flooding, knocking out power to hundreds of thousands of customers."
     },
     {
      "outlet": "NBC News",
@@ -79,112 +131,33 @@
      "when": 1795781431000,
      "flags": [
       {
-       "quote": "Severe Weather Wreaks Havoc",
+       "quote": "Wreaks Havoc",
        "type": "sensationalism",
-       "explanation": "Phrasing it as 'reaks havoc' amplifies the emotional impact of the disruption."
+       "explanation": "Exaggerates the disruption caused by the weather."
       }
-     ]
-    },
-    {
-     "outlet": "ABC News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Millions clean up after massive Thanksgiving storms on East Coast",
-     "url": "https://abcnews.com/US/millions-clean-after-massive-thanksgiving-storms-flood-streets/story?id=138484179",
-     "when": 1795814215000,
-     "flags": [
-      {
-       "quote": "massive",
-       "type": "emotional_language",
-       "explanation": "The word 'massive' emphasizes the immense scale of the storm."
-      }
-     ]
-    },
-    {
-     "outlet": "The New York Times",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Thanksgiving Storm Leaves More Than 400,000 Without Power on the East Coast",
-     "url": "https://www.nytimes.com/2026/11/27/us/thanksgiving-weather-east-coast-storm.html",
-     "when": 1795815722000,
-     "flags": []
-    },
-    {
-     "outlet": "The Washington Post",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Hundreds of thousands on East Coast remain without power after Thanksgiving storm",
-     "url": "https://www.washingtonpost.com/nation/2026/11/27/power-outages-heavy-rain-continue-east-coast-after-thanksgiving-day-storm/",
-     "when": 1795801889000,
-     "flags": []
+     ],
+     "desc": "Record-setting rain, unprecedented flooding and near-hurricane force winds wreaked havoc on holiday plans from coast to coast and leaving nearly a million people dealing with power outages. Meanwhile, airports are scrambling to get back on track after thousands of delayed flights and cancellations."
     }
    ]
   },
   {
-   "id": "n1-mwziuz8r",
-   "topic": "World",
-   "headline": "US Military Disables Commercial Vessel Attempting to Run Iran Blockade",
-   "headlineFrom": null,
-   "summary": "U.S. armed forces targeted and disabled a commercial ship in the Gulf of Oman after issuing warnings for attempting to bypass a naval blockade against Iran. The action follows recent military operations declared by the U.S. administration in the region.",
-   "compare": "Center and left outlets like CBS News and The Hill emphasized the official U.S. narrative of enforcing a naval blockade and an alleged breach, whereas the right-leaning Washington Examiner used the more direct word 'strikes' to characterize the military action.",
-   "coverage": {
-    "L": 2,
-    "C": 1,
-    "R": 1
-   },
-   "blindspot": null,
-   "items": [
-    {
-     "outlet": "CBS News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "U.S. forces disable commercial ship that allegedly tried to breach Iran blockade",
-     "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
-     "when": 1795813934000,
-     "flags": []
-    },
-    {
-     "outlet": "The Hill",
-     "rating": "Center",
-     "lean": "C",
-     "title": "Military says it disabled vessel that 'attempted to run the U.S. naval blockade' against Iran",
-     "url": "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
-     "when": 1795801142000,
-     "flags": []
-    },
-    {
-     "outlet": "Washington Examiner",
-     "rating": "Lean Right",
-     "lean": "R",
-     "title": "US strikes commercial ship in Gulf of Oman for attempting to run naval blockade after leaving Iran",
-     "url": "https://www.washingtonexaminer.com/news/world/4816605/us-strikes-commercial-ship-gulf-of-oman/",
-     "when": 1795810721000,
-     "flags": [
-      {
-       "quote": "strikes",
-       "type": "loaded_term",
-       "explanation": "The word 'strikes' suggests an active military attack rather than defensive disabling."
-      }
-     ]
-    },
-    {
-     "outlet": "ABC News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Iran live updates: US military disables vessel while enforcing blockade",
-     "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648",
-     "when": 1795799782000,
-     "flags": []
-    }
-   ]
-  },
-  {
-   "id": "n2-mwziuz8r",
+   "id": "n1-mwzkfuvd",
    "topic": "Politics",
-   "headline": "Husband of Nebraska Senator Deb Fischer Dies by Suicide",
+   "headline": "Husband of Senator Deb Fischer Dies by Suicide",
    "headlineFrom": null,
-   "summary": "The office of Republican Senator Deb Fischer of Nebraska announced that her husband, Bruce Fischer, passed away by suicide over the holiday weekend. Colleagues and public figures expressed condolences to the senator and her family following the announcement.",
-   "compare": "Most outlets reported the tragedy factually through statements from the senator's office, while the right-leaning Breitbart included an emotional quote calling it 'a sad update' to personalize the news.",
+   "summary": "Senator Deb Fischer's office announced that her husband, Bruce Fischer, died by suicide. Officials and colleagues shared statements acknowledging the family's loss.",
+   "story": [
+    "A spokesperson for Senator Deb Fischer announced Friday that her husband, Bruce Fischer, died by suicide, according to The Hill and the Washington Examiner.",
+    "The Washington Examiner reported that the senator's office initially believed he passed away peacefully at home before further investigation revealed he chose to end his life.",
+    "Senator Fischer released a statement reported by CBS News praising her late husband, stating that his kindness, integrity, and quiet strength left a lasting impression.",
+    "According to the Washington Examiner, the family requested privacy and no further details regarding his death would be released."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on the official statement and remembrance quotes.",
+    "C": "Center outlets focused on the factual correction provided by the senator's office.",
+    "R": "Right-leaning outlets focused on updating the public about the manner of death."
+   },
+   "compare": "Left-leaning and center outlets reported the update with standard factual attribution, whereas right-leaning outlets like Breitbart used more emotive framing in their headlines.",
    "coverage": {
     "L": 2,
     "C": 1,
@@ -199,7 +172,8 @@
      "title": "Sen. Deb Fischer's husband died by suicide, her office says",
      "url": "https://www.cbsnews.com/news/sen-deb-fischer-husband-bruce-suicide/",
      "when": 1795800578000,
-     "flags": []
+     "flags": [],
+     "desc": "\"His kindness, integrity, and quiet strength left a lasting impression on all who knew him,\" Sen. Deb Fischer said of her late husband, Bruce."
     },
     {
      "outlet": "The Hill",
@@ -208,7 +182,8 @@
      "title": "Sen. Deb Fischer's office says her husband died by suicide",
      "url": "https://thehill.com/homenews/senate/6245545-deb-fischer-nebraska/",
      "when": 1795808356000,
-     "flags": []
+     "flags": [],
+     "desc": "A spokesperson for Sen. Deb Fischer (R-Neb.) said Friday her husband, Bruce Fischer, whose death was announced earlier in the week, had died by suicide."
     },
     {
      "outlet": "Breitbart",
@@ -219,11 +194,12 @@
      "when": 1795806974000,
      "flags": [
       {
-       "quote": "'a Sad Update'",
+       "quote": "a Sad Update",
        "type": "emotional_language",
-       "explanation": "Including a direct emotional quotation adds a personal, grieving tone to the headline."
+       "explanation": "Injects a direct emotional response into the quotation."
       }
-     ]
+     ],
+     "desc": "Sen. Deb Fischer's (R-NE) office on Friday updated information about her husband's recent death, stating he took his own life."
     },
     {
      "outlet": "NBC News",
@@ -232,7 +208,8 @@
      "title": "Nebraska Sen. Deb Fischer’s husband died by suicide, spokesperson says",
      "url": "https://www.nbcnews.com/news/us-news/nebraska-sen-deb-fischers-husband-died-suicide-spokesperson-says-rcna611591",
      "when": 1795805433000,
-     "flags": []
+     "flags": [],
+     "desc": "The longtime husband of Sen."
     },
     {
      "outlet": "Washington Examiner",
@@ -241,20 +218,31 @@
      "title": "Sen. Deb Fischer’s husband died by suicide, her office announces",
      "url": "https://www.washingtonexaminer.com/news/senate/4816538/deb-fischer-husband-suicide/",
      "when": 1795804120000,
-     "flags": []
+     "flags": [],
+     "desc": "Sen. Deb Fischer (R-NE) announced Friday that her husband, Bruce Fischer, died by suicide in an update posted on social media. “There has been a sad update in the death of Senator Fischer’s husband, Bruce,” Fischer’s spokesperson said ."
     }
    ]
   },
   {
-   "id": "n3-mwziuz8r",
+   "id": "n2-mwzkfuvd",
    "topic": "World",
-   "headline": "Mexico Protests US DEA Launch of Anonymous Cartel Tip Line",
+   "headline": "U.S. Military Intercepts and Disables Vessel Near Iran",
    "headlineFrom": null,
-   "summary": "Mexican President Claudia Sheinbaum issued a formal complaint regarding the U.S. Drug Enforcement Administration's establishment of an anonymous tip line inside Mexico. Mexican officials criticized the initiative as an unauthorized infringement on national sovereignty.",
-   "compare": "Left-leaning CBS News framed the launch around diplomatic friction by stating it was 'angering Mexico', while ABC News used formal diplomatic terminology ('files formal complaint'), and right-leaning Breitbart focused on a journalist's use of the line.",
+   "summary": "U.S. forces struck and disabled a commercial ship that allegedly attempted to breach a naval blockade. The military action followed multiple warnings issued to the vessel.",
+   "story": [
+    "U.S. Central Command reported that American forces disabled a commercial vessel in the Gulf of Oman on Thursday after it left an Iranian port, according to the Washington Examiner and The Hill.",
+    "According to CBS News and the Washington Examiner, a U.S. military aircraft launched precision munitions that struck the stern of the Palau-flagged bulk carrier M/V Pacific Archer.",
+    "The Hill and the Washington Examiner reported that the action was taken after the crew attempted to run the U.S. naval blockade despite receiving multiple warnings."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on the military operation and warning protocols.",
+    "C": "Center outlets focused on the official CENTCOM justification regarding naval blockades.",
+    "R": "Right-leaning outlets focused on the precise mechanics of the strike in the Gulf of Oman."
+   },
+   "compare": "Left-leaning outlets framed the event around blockade enforcement with cautionary attribution, while center and right outlets stated the ship's attempt to run the blockade more directly as fact.",
    "coverage": {
-    "L": 2,
-    "C": 0,
+    "L": 1,
+    "C": 1,
     "R": 1
    },
    "blindspot": null,
@@ -263,44 +251,70 @@
      "outlet": "CBS News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "U.S. opens hotline for tips about cartels, angering Mexico",
-     "url": "https://www.cbsnews.com/news/us-opens-hotline-tips-cartels-angering-mexico/",
-     "when": 1795807824000,
+     "title": "U.S. forces disable commercial ship that allegedly tried to breach Iran blockade",
+     "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
+     "when": 1795813934000,
      "flags": [
       {
-       "quote": "angering Mexico",
-       "type": "emotional_language",
-       "explanation": "Attributing emotional anger to a government dramatizes diplomatic friction."
+       "quote": "allegedly",
+       "type": "subjective_claim",
+       "explanation": "Highlights unproven intent regarding the ship's actions."
       }
-     ]
+     ],
+     "desc": "A U.S. military aircraft struck a Palau-flagged ship with precision munitions after giving multiple warnings, U.S. Central Command said."
     },
     {
-     "outlet": "Breitbart",
-     "rating": "Right",
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Military says it disabled vessel that 'attempted to run the U.S. naval blockade' against Iran",
+     "url": "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+     "when": 1795801142000,
+     "flags": [
+      {
+       "quote": "attempted to run the U.S. naval blockade",
+       "type": "subjective_claim",
+       "explanation": "Presents a disputed navigational intent as an established fact."
+      }
+     ],
+     "desc": "American forces on Thursday disabled a commercial vessel attempting to bypass the U.S. naval blockade of Iranian ports, U.S. Central Command (Centcom) said Friday. The crew of the bulk carrier “attempted to run the U.S."
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
      "lean": "R",
-     "title": "Mexican Journalist Announces Use of DEA’s Tip Line in Mexico",
-     "url": "https://www.breitbart.com/border/2026/11/27/mexican-journalist-announces-use-of-deas-tip-line-in-mexico/",
-     "when": 1795809029000,
-     "flags": []
-    },
-    {
-     "outlet": "ABC News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Mexico files formal complaint to US over DEA tip line",
-     "url": "https://abcnews.com/International/wireStory/mexico-files-formal-complaint-us-dea-tip-line-138484649",
-     "when": 1795806027000,
-     "flags": []
+     "title": "US strikes commercial ship in Gulf of Oman for attempting to run naval blockade after leaving Iran",
+     "url": "https://www.washingtonexaminer.com/news/world/4816605/us-strikes-commercial-ship-gulf-of-oman/",
+     "when": 1795810721000,
+     "flags": [
+      {
+       "quote": "attempting to run naval blockade",
+       "type": "subjective_claim",
+       "explanation": "Characterizes the vessel's movement with presumptive intent."
+      }
+     ],
+     "desc": "The U.S. military struck and disabled a commercial vessel on Thursday in the Gulf of Oman , which connects to the Strait of Hormuz , for attempting to run a U.S. naval blockade after leaving an Iranian port, according to U.S. Central Command . “U.S."
     }
    ]
   },
   {
-   "id": "n4-mwziuz8r",
-   "topic": "Politics",
-   "headline": "First-Week Sales for Joe Biden's Memoir Fall Behind Predecessors' Books",
+   "id": "n3-mwzkfuvd",
+   "topic": "Economy",
+   "headline": "First-Week Sales for Former President Biden's Memoir Lag Behind Predecessors",
    "headlineFrom": null,
-   "summary": "Industry data revealed that former President Joe Biden's newly released memoir sold approximately 21,000 copies in its first week. The opening sales figures fell significantly short of first-week numbers reported for memoirs by former Presidents Barack Obama and Bill Clinton.",
-   "compare": "The Guardian and ABC News (left-leaning) used the phrase 'fall far short' to characterize the book's performance, while the right-leaning Washington Examiner opted for the milder term 'lag behind'.",
+   "summary": "Sales data shows that former President Joe Biden's memoir, 'Promise Me, America,' sold about 21,000 copies during its first week. Those initial sales figures fall short of the numbers achieved by books written by Barack Obama and Bill Clinton.",
+   "story": [
+    "According to The Guardian and the Washington Examiner, former President Joe Biden's memoir, Promise Me, America, sold about 21,000 copies during its first week on sale based on data from Circana.",
+    "The Guardian noted that the book received lukewarm reviews from critics, though it managed to top the New York Times nonfiction bestseller list.",
+    "The Washington Examiner reported that these first-week sales trailed significantly behind memoirs by former Presidents Barack Obama and Bill Clinton, which each sold roughly 1 million copies in their initial release periods.",
+    "According to the Washington Examiner, Biden posted on social media that he was humbled and honored to hit the No. 1 spot on the bestseller list."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on modest initial sales and critical reception.",
+    "C": "",
+    "R": "Right-leaning outlets focused on sales comparisons with previous presidential memoirs."
+   },
+   "compare": "Left-leaning outlets highlighted lukewarm critical reviews and modest sales numbers, while right-leaning outlets contrasted Biden's sales directly against the much higher figures of his presidential predecessors.",
    "coverage": {
     "L": 2,
     "C": 0,
@@ -319,9 +333,10 @@
       {
        "quote": "fall far short",
        "type": "subjective_claim",
-       "explanation": "Phrasing it as 'fall far short' adds a judgmental quality to the sales comparison."
+       "explanation": "Applies a negative editorial judgment to the sales figures."
       }
-     ]
+     ],
+     "desc": "Promise Me, America, which has lukewarm reviews from critics, sold about 21,000 copies during its first week on sale Joe Biden’s memoir Promise Me, America debuted with modest sales and lackluster reviews, selling about 21,000 copies during its first week on sale, according to Circana."
     },
     {
      "outlet": "Washington Examiner",
@@ -330,7 +345,14 @@
      "title": "Biden’s first-week book sales lag behind Obama’s and Clinton’s",
      "url": "https://www.washingtonexaminer.com/news/white-house/4816641/biden-book-sales-trail-obama-clinton/",
      "when": 1795814201000,
-     "flags": []
+     "flags": [
+      {
+       "quote": "lag behind",
+       "type": "subjective_claim",
+       "explanation": "Frames standard sales comparisons as a notable negative performance."
+      }
+     ],
+     "desc": "New data show first-week sales of former President Joe Biden’s memoir, Promise Me, America , trailed those of former Presidents Barack Obama and Bill Clinton ."
     },
     {
      "outlet": "ABC News",
@@ -343,62 +365,87 @@
       {
        "quote": "fall far short",
        "type": "subjective_claim",
-       "explanation": "The phrase 'fall far short' emphasizes underperformance rather than simply stating numbers."
+       "explanation": "Evaluates numerical sales results using critical phrasing."
       }
-     ]
+     ],
+     "desc": "Former President Joe Biden’s memoir “Promise Me, America” has sold around 21,000 copies during its first week on sale, according to Circana, a firm which tracks the physical book sales market"
     }
    ]
   },
   {
-   "id": "n5-mwziuz8r",
-   "topic": "World",
-   "headline": "Former Diplomat and Journalist Strobe Talbott Dies at 80",
+   "id": "n4-mwzkfuvd",
+   "topic": "Politics",
+   "headline": "New York Senate Majority Leader Andrea Stewart-Cousins Dies at 76",
    "headlineFrom": null,
-   "summary": "Strobe Talbott, a long-time Time magazine correspondent who later served as Deputy Secretary of State during the Clinton administration, has died at age 80. He was widely recognized for his expertise on Russia and foreign policy.",
-   "compare": "All outlets across the left-leaning spectrum maintained respectful and straightforward biographical framing, highlighting Strobe Talbott's roles in journalism and foreign policy.",
+   "summary": "New York State Senate Majority Leader Andrea Stewart-Cousins has passed away at the age of 76. She was notable for being the first woman to hold the powerful legislative leadership role in the state.",
+   "story": [
+    "New York State Senate Majority Leader Andrea Stewart-Cousins died on Friday at the age of 76, according to ABC News and The Hill.",
+    "The Hill reported that her passing was announced by Senate Majority Communications Director Mike Murphy.",
+    "The New York Times noted that Ms. Stewart-Cousins served in the state senate for 20 years and was the first woman to hold the position of majority leader."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on her historical milestone as the first female leader.",
+    "C": "Center outlets focused on the basic announcement of her death by her office.",
+    "R": ""
+   },
+   "compare": "Left-leaning and center outlets uniformly reported her passing and historical milestone as New York's first female Senate majority leader without major editorial differences.",
    "coverage": {
-    "L": 3,
-    "C": 0,
+    "L": 2,
+    "C": 1,
     "R": 0
    },
    "blindspot": "R",
    "items": [
     {
-     "outlet": "The Guardian",
-     "rating": "Left",
+     "outlet": "ABC News",
+     "rating": "Lean Left",
      "lean": "L",
-     "title": "Strobe Talbott, Time magazine reporter and deputy US secretary of state, dies aged 80",
-     "url": "https://www.theguardian.com/us-news/2026/nov/26/strobe-talbott-time-secretary-of-state-dead",
-     "when": 1795732615000,
-     "flags": []
+     "title": "NY Senate leader Andrea Stewart-Cousins, first woman in the role, dies at 76",
+     "url": "https://abcnews.com/Politics/wireStory/ny-senate-leader-andrea-stewart-cousins-woman-role-138488279",
+     "when": 1795818387000,
+     "flags": [],
+     "desc": "New York state Senate Majority Leader Andrea Stewart-Cousins has died"
+    },
+    {
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "New York State Senate Majority Leader Andrea Stewart-Cousins dies at 76",
+     "url": "https://thehill.com/homenews/state-watch/6245597-new-york-state-senate-majority-leader-andrea-stewart-cousins-dies-at-76/",
+     "when": 1795808841000,
+     "flags": [],
+     "desc": "iday. She was 76. Senate Majority Communications Director Mike Murphy announced her passing."
     },
     {
      "outlet": "The New York Times",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Strobe Talbott, Journalist Who Joined Clinton’s State Department, Has Died",
-     "url": "https://www.nytimes.com/2026/11/26/us/politics/strobe-talbott-dead.html",
-     "when": 1795722827000,
-     "flags": []
-    },
-    {
-     "outlet": "The Washington Post",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Strobe Talbott, who helped shape Clinton-era foreign policy, dies at 80",
-     "url": "https://www.washingtonpost.com/obituaries/2026/11/26/strobe-talbott-who-helped-shape-clinton-era-foreign-policy-dies-80/",
-     "when": 1795728492000,
-     "flags": []
+     "title": "Andrea Stewart-Cousins, New York’s First Female Senate Majority Leader, Dies",
+     "url": "https://www.nytimes.com/2026/11/27/us/andrea-stewart-cousins-dead.html",
+     "when": 1795808638000,
+     "flags": [],
+     "desc": "Ms. Stewart-Cousins, 76, served in the state senate for 20 years."
     }
    ]
   },
   {
-   "id": "n6-mwziuz8r",
+   "id": "n5-mwzkfuvd",
    "topic": "Courts",
-   "headline": "Pregnant Inmate Escapes in Official Vehicle During Transport in New Mexico",
+   "headline": "Pregnant Inmate Escapes from Transport Vehicle in New Mexico",
    "headlineFrom": null,
-   "summary": "A pregnant prisoner escaped custody by taking control of a transport vehicle during a stop at a restaurant in New Mexico. Law enforcement agencies launched a search for the woman, who was unhampered by restraints due to her pregnancy.",
-   "compare": "Left-leaning CBS News highlighted a specific colorful detail by mentioning a stop at Whataburger, whereas The New York Times and The Washington Post kept their headlines strictly focused on the official vehicle transport.",
+   "summary": "A pregnant inmate escaped custody after taking control of a transport vehicle during a stop at a restaurant parking lot in New Mexico. Authorities launched a search to recapture the fugitive.",
+   "story": [
+    "According to CBS News and The New York Times, 26-year-old inmate Rebecca Taylor escaped from a prison transport vehicle in a Whataburger parking lot.",
+    "CBS News reported that Taylor was not restrained due to her pregnancy, allowing her to slide into the front seat and drive away.",
+    "The New York Times and The Washington Post reported that the escape occurred while she was being returned to prison following a prenatal appointment.",
+    "The Washington Post noted that Taylor was serving a six-year sentence after pleading guilty to vehicle theft."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on the unusual circumstances of the escape during a fast-food stop.",
+    "C": "",
+    "R": ""
+   },
+   "compare": "Left-leaning outlets provided detailed narratives of the escape mechanism and the suspect's background, while center and right outlets did not feature unique framing.",
    "coverage": {
     "L": 3,
     "C": 0,
@@ -413,13 +460,8 @@
      "title": "Pregnant inmate escapes in prison SUV after stop at Whataburger",
      "url": "https://www.cbsnews.com/news/pregnant-prisoner-escapes-corrections-vehicle-new-mexico/",
      "when": 1795806803000,
-     "flags": [
-      {
-       "quote": "Whataburger",
-       "type": "selective_emphasis",
-       "explanation": "Including the specific fast-food stop adds a colorful, human-interest detail to an escape story."
-      }
-     ]
+     "flags": [],
+     "desc": "Rebecca Taylor, who was not restrained because of her pregnancy, slid into the front seat of the transport vehicle and drove away."
     },
     {
      "outlet": "The New York Times",
@@ -428,7 +470,8 @@
      "title": "Pregnant Inmate Escapes in New Mexico Prison Transport Vehicle",
      "url": "https://www.nytimes.com/2026/11/26/us/pregnant-inmate-escapes-new-mexico.html",
      "when": 1795739038000,
-     "flags": []
+     "flags": [],
+     "desc": "The inmate, Rebecca Taylor, 26, took control of the S.U.V. in a Whataburger parking lot as she was being returned to prison from a prenatal appointment, the authorities said."
     },
     {
      "outlet": "The Washington Post",
@@ -437,19 +480,31 @@
      "title": "Pregnant prisoner escapes from official vehicle in New Mexico",
      "url": "https://www.washingtonpost.com/nation/2026/11/27/pregnant-inmate-rebecca-taylor-escapes-prison-vehicle-albuquerque/",
      "when": 1795796100000,
-     "flags": []
+     "flags": [],
+     "desc": "Rebecca Taylor, sentenced to six years after pleading guilty to vehicle theft, escaped while being returned from a prenatal appointment, authorities said."
     }
    ]
   },
   {
-   "id": "n7-mwziuz8r",
+   "id": "n6-mwzkfuvd",
    "topic": "Holidays",
-   "headline": "Severe Weather Forces Rescheduling and Delays for Macy's Thanksgiving Day Parade",
+   "headline": "Macy's Thanksgiving Day Parade Postponement Causes Logistical Challenges",
    "headlineFrom": null,
-   "summary": "High winds and rain in New York City forced parade organizers to delay the 100th Macy's Thanksgiving Day Parade. The sudden postponement caused significant financial and logistical challenges for visiting marching bands and performers.",
-   "compare": "The center BBC News highlighted bands having to 'scramble' to cover costs, while the right-leaning New York Post emphasized a successful fundraising effort, and NPR focused on preparations for the historic parade.",
+   "summary": "Severe weather forced the rescheduling of the centennial Macy's Thanksgiving Day Parade in New York City. The delay left marching bands and performers scrambling to cover unexpected lodging and travel costs.",
+   "story": [
+    "The centennial Macy's Thanksgiving Day Parade was postponed by two days to Saturday due to severe weather conditions, according to The Hill and BBC News.",
+    "The Hill reported that a Hawaii-based all-star band and hula halau faced significant logistical challenges and $700,000 in additional costs due to the weather delay.",
+    "The New York Post reported that four high school marching bands successfully raised $1.2 million through community donations to cover expenses and stay in New York City to perform in the rescheduled parade.",
+    "BBC News noted that the storm prompted organizers to push back the festivities, leaving various musicians scrambling to cover unexpected costs."
+   ],
+   "sides": {
+    "L": "Left-leaning outlets focused on the broader weather disruptions and rescheduled events.",
+    "C": "Center outlets focused on the financial impact and logistical challenges faced by visiting performers.",
+    "R": "Right-leaning outlets focused on successful fundraising efforts by stranded students."
+   },
+   "compare": "Left-leaning outlets focused on the logistical rescheduling of events, center outlets highlighted specific financial costs to participants, and right-leaning outlets emphasized community fundraising success.",
    "coverage": {
-    "L": 1,
+    "L": 2,
     "C": 2,
     "R": 1
    },
@@ -462,7 +517,8 @@
      "title": "New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade",
      "url": "https://www.npr.org/2026/11/27/nx-s1-6043796/new-balloons-will-fly-in-the-postponed-100th-macys-thanksgiving-day-parade",
      "when": 1795772712000,
-     "flags": []
+     "flags": [],
+     "desc": "Some new balloons are set to fly in the weather-delayed Macy's Thanksgiving Day Parade."
     },
     {
      "outlet": "The Hill",
@@ -471,7 +527,8 @@
      "title": "Weather delay will cost $700,000 for Hawaii All-Star band performing at Macy's Thanksgiving Day parade",
      "url": "https://thehill.com/homenews/state-watch/6245658-macys-thanksgiving-day-parade-weather-delay-hawaii-band/",
      "when": 1795814201000,
-     "flags": []
+     "flags": [],
+     "desc": "A Hawaii-based all-star band and hula halau face significant costs and logistical challenges after the centennial Macy's Thanksgiving Day parade was postponed to Saturday due to severe weather."
     },
     {
      "outlet": "New York Post",
@@ -480,13 +537,24 @@
      "title": "Four high school marching bands raise $1.2M to stay in NYC and perform at Macy’s Thanksgiving Parade",
      "url": "https://nypost.com/2026/11/27/us-news/four-marching-bands-raise-1-2m-to-stay-for-macys-parade/",
      "when": 1795816016000,
+     "flags": [],
+     "desc": "Donations poured in from friends, family and strangers to make the teens' dreams come true."
+    },
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Severe weather chaos on Thanksgiving; World awaits postponed Macy's parade in NYC",
+     "url": "https://www.cbsnews.com/video/severe-weather-chaos-during-thanksgiving-world-awaits-postponed-nyc/",
+     "when": 1795802337000,
      "flags": [
       {
-       "quote": "raise $1.2M",
-       "type": "selective_emphasis",
-       "explanation": "Focusing on the specific fundraising success frames the event through an inspiring lens."
+       "quote": "chaos",
+       "type": "sensationalism",
+       "explanation": "Exaggerates general holiday weather disruptions."
       }
-     ]
+     ],
+     "desc": "Severe weather battered parts of the U.S. during the Thanksgiving holiday. In New York City, thousands are still awaiting the popular Macy's parade that was postponed due to inclement conditions. CBS News' Lilia Luciano reports."
     },
     {
      "outlet": "BBC News",
@@ -498,15 +566,16 @@
      "flags": [
       {
        "quote": "scramble",
-       "type": "emotional_language",
-       "explanation": "The word 'scramble' highlights the frantic logistical efforts caused by the delay."
+       "type": "loaded_term",
+       "explanation": "Implies chaotic and disorganized reactions to the schedule change."
       }
-     ]
+     ],
+     "desc": "Stormy weather in New York City prompted organisers to push back the Macy's parade by two days - leaving some musicians stuck."
     }
    ]
   }
  ],
- "topUpdated": "2026-11-27T22:01:36.262Z",
+ "topUpdated": "2026-11-27T22:41:33.193Z",
  "stories": [
   {
    "id": "s0-1795538442000",
