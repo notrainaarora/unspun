@@ -1,14 +1,14 @@
 {
- "updated": "2026-11-27T20:36:03.014Z",
+ "updated": "2026-11-27T22:01:36.262Z",
  "kind": "statements",
  "top": [
   {
-   "id": "n0-mwzfstki",
+   "id": "n0-mwziuz8r",
    "topic": "Weather",
-   "headline": "Severe Thanksgiving Storm Causes Flooding and Power Outages Across East Coast",
+   "headline": "Heavy Thanksgiving Storm Causes Power Outages and Flooding Along East Coast",
    "headlineFrom": null,
-   "summary": "A powerful storm system brought heavy rain and high winds to the eastern United States during Thanksgiving. Hundreds of thousands of residents experienced power outages and travel disruptions.",
-   "compare": "Left-leaning outlets tended to use more vivid and dramatic action verbs such as 'batters', 'snarled', and 'wreaks havoc', whereas center outlets stuck strictly to factual counts of power outages.",
+   "summary": "A severe storm battered the eastern United States on Thanksgiving, knocking out power to hundreds of thousands of homes and causing widespread travel disruptions. High winds, torrential rain, and coastal flooding led to emergency declarations and ongoing cleanup efforts across multiple states.",
+   "compare": "The left-leaning outlets like NBC News and The Guardian used dramatic terms like 'wreaks havoc' and 'snarled' to emphasize the storm's disruptive impact, while center and left-leaning outlets like The Hill focused more straightforwardly on statistics regarding power outages.",
    "coverage": {
     "L": 7,
     "C": 1,
@@ -26,18 +26,18 @@
      "flags": [
       {
        "quote": "batters",
-       "type": "sensationalism",
-       "explanation": "Uses dramatic action language to describe weather effects."
+       "type": "emotional_language",
+       "explanation": "Using 'batters' adds vividness and drama to the storm's physical impact."
       }
      ]
     },
     {
-     "outlet": "BBC News",
+     "outlet": "The Hill",
      "rating": "Center",
      "lean": "C",
-     "title": "Hundreds of thousands still without power after storms hit US on Thanksgiving",
-     "url": "https://www.bbc.co.uk/news/articles/cre3dj5n7dpwo?at_medium=RSS&at_campaign=rss",
-     "when": 1795805105000,
+     "title": "Thousands still without power after Thanksgiving storms",
+     "url": "https://thehill.com/homenews/state-watch/6245503-black-friday-thanksgiving-storms-flight-delayed-macys-parade/",
+     "when": 1795807066000,
      "flags": []
     },
     {
@@ -50,8 +50,8 @@
      "flags": [
       {
        "quote": "snarled",
-       "type": "emotional_language",
-       "explanation": "Adds expressive framing to travel delays."
+       "type": "loaded_term",
+       "explanation": "The term 'snarled' vividly emphasizes the severity of travel disruptions."
       }
      ]
     },
@@ -59,10 +59,16 @@
      "outlet": "CBS News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Powerful Thanksgiving Day storm causes flooding, power outages",
+     "title": "Powerful Thanksgiving storm causes flooding, power outages",
      "url": "https://www.cbsnews.com/news/thanksgiving-day-storm-northeast-midwest-flooding-power-outages/",
-     "when": 1795809449000,
-     "flags": []
+     "when": 1795809420000,
+     "flags": [
+      {
+       "quote": "Powerful",
+       "type": "emotional_language",
+       "explanation": "The adjective 'Powerful' heightens the perceived intensity of the storm."
+      }
+     ]
     },
     {
      "outlet": "NBC News",
@@ -73,9 +79,9 @@
      "when": 1795781431000,
      "flags": [
       {
-       "quote": "Wreaks Havoc",
+       "quote": "Severe Weather Wreaks Havoc",
        "type": "sensationalism",
-       "explanation": "Employs intense language to describe weather impact."
+       "explanation": "Phrasing it as 'reaks havoc' amplifies the emotional impact of the disruption."
       }
      ]
     },
@@ -83,14 +89,14 @@
      "outlet": "ABC News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power",
+     "title": "Millions clean up after massive Thanksgiving storms on East Coast",
      "url": "https://abcnews.com/US/millions-clean-after-massive-thanksgiving-storms-flood-streets/story?id=138484179",
-     "when": 1795807380000,
+     "when": 1795814215000,
      "flags": [
       {
        "quote": "massive",
-       "type": "loaded_term",
-       "explanation": "Adds subjective intensity to storm descriptions."
+       "type": "emotional_language",
+       "explanation": "The word 'massive' emphasizes the immense scale of the storm."
       }
      ]
     },
@@ -100,7 +106,7 @@
      "lean": "L",
      "title": "Thanksgiving Storm Leaves More Than 400,000 Without Power on the East Coast",
      "url": "https://www.nytimes.com/2026/11/27/us/thanksgiving-weather-east-coast-storm.html",
-     "when": 1795802231000,
+     "when": 1795815722000,
      "flags": []
     },
     {
@@ -115,46 +121,49 @@
    ]
   },
   {
-   "id": "n1-mwzfstki",
-   "topic": "Books",
-   "headline": "First-Week Sales for Joe Biden's Memoir Trail Previous Presidential Books",
+   "id": "n1-mwziuz8r",
+   "topic": "World",
+   "headline": "US Military Disables Commercial Vessel Attempting to Run Iran Blockade",
    "headlineFrom": null,
-   "summary": "Former President Joe Biden's new memoir, titled 'Promise Me, America,' sold approximately 21,000 copies in its initial week. The figure is lower than first-week sales recorded by memoirs from former Presidents Barack Obama and Bill Clinton.",
-   "compare": "Outlets across the political spectrum emphasized the lower sales figures, though right-leaning outlets used more pronounced descriptors like 'lag way behind' and 'drastically low'.",
+   "summary": "U.S. armed forces targeted and disabled a commercial ship in the Gulf of Oman after issuing warnings for attempting to bypass a naval blockade against Iran. The action follows recent military operations declared by the U.S. administration in the region.",
+   "compare": "Center and left outlets like CBS News and The Hill emphasized the official U.S. narrative of enforcing a naval blockade and an alleged breach, whereas the right-leaning Washington Examiner used the more direct word 'strikes' to characterize the military action.",
    "coverage": {
     "L": 2,
-    "C": 0,
-    "R": 2
+    "C": 1,
+    "R": 1
    },
    "blindspot": null,
    "items": [
     {
-     "outlet": "The Guardian",
-     "rating": "Left",
+     "outlet": "CBS News",
+     "rating": "Lean Left",
      "lean": "L",
-     "title": "Sales for Biden memoir fall far short of books by Obama and Clinton",
-     "url": "https://www.theguardian.com/us-news/2026/nov/27/biden-promise-me-america-memoir-sales-fall-short",
-     "when": 1795810438000,
-     "flags": [
-      {
-       "quote": "fall far short",
-       "type": "subjective_claim",
-       "explanation": "Characterizes sales comparison with emphasizing language."
-      }
-     ]
+     "title": "U.S. forces disable commercial ship that allegedly tried to breach Iran blockade",
+     "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/",
+     "when": 1795813934000,
+     "flags": []
     },
     {
-     "outlet": "Fox News",
-     "rating": "Right",
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Military says it disabled vessel that 'attempted to run the U.S. naval blockade' against Iran",
+     "url": "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+     "when": 1795801142000,
+     "flags": []
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
      "lean": "R",
-     "title": "Biden book sales lag way behind Obama, Clinton memoirs in first week",
-     "url": "https://www.foxnews.com/politics/biden-book-sales-lag-way-behind-obama-clinton-memoirs-first-week",
-     "when": 1795808303000,
+     "title": "US strikes commercial ship in Gulf of Oman for attempting to run naval blockade after leaving Iran",
+     "url": "https://www.washingtonexaminer.com/news/world/4816605/us-strikes-commercial-ship-gulf-of-oman/",
+     "when": 1795810721000,
      "flags": [
       {
-       "quote": "lag way behind",
+       "quote": "strikes",
        "type": "loaded_term",
-       "explanation": "Emphasizes narrative of poor sales performance."
+       "explanation": "The word 'strikes' suggests an active military attack rather than defensive disabling."
       }
      ]
     },
@@ -162,45 +171,24 @@
      "outlet": "ABC News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Sales for Biden memoir fall far short of books by Obama, Clinton",
-     "url": "https://abcnews.com/US/wireStory/sales-biden-memoir-fall-short-books-obama-clinton-138481837",
-     "when": 1795796788000,
-     "flags": [
-      {
-       "quote": "fall far short",
-       "type": "subjective_claim",
-       "explanation": "Frames the sales gap with strong negative emphasis."
-      }
-     ]
-    },
-    {
-     "outlet": "New York Post",
-     "rating": "Right",
-     "lean": "R",
-     "title": "Sales for Biden memoir drastically low compared to books by Obama, Clinton",
-     "url": "https://nypost.com/2026/11/27/us-news/sales-for-biden-memoir-drastically-low-compared-to-books-by-obama-clinton/",
-     "when": 1795807834000,
-     "flags": [
-      {
-       "quote": "drastically low",
-       "type": "sensationalism",
-       "explanation": "Uses heightened language to emphasize low performance."
-      }
-     ]
+     "title": "Iran live updates: US military disables vessel while enforcing blockade",
+     "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648",
+     "when": 1795799782000,
+     "flags": []
     }
    ]
   },
   {
-   "id": "n2-mwzfstki",
+   "id": "n2-mwziuz8r",
    "topic": "Politics",
    "headline": "Husband of Nebraska Senator Deb Fischer Dies by Suicide",
    "headlineFrom": null,
-   "summary": "Bruce Fischer, the husband of Republican Senator Deb Fischer of Nebraska, has died by suicide. The senator's office confirmed the news in statements released on Friday.",
-   "compare": "Coverage was consistent across left-, center-, and right-leaning outlets, with all sources reporting the facts directly and citing official statements.",
+   "summary": "The office of Republican Senator Deb Fischer of Nebraska announced that her husband, Bruce Fischer, passed away by suicide over the holiday weekend. Colleagues and public figures expressed condolences to the senator and her family following the announcement.",
+   "compare": "Most outlets reported the tragedy factually through statements from the senator's office, while the right-leaning Breitbart included an emotional quote calling it 'a sad update' to personalize the news.",
    "coverage": {
     "L": 2,
-    "C": 2,
-    "R": 1
+    "C": 1,
+    "R": 2
    },
    "blindspot": null,
    "items": [
@@ -223,13 +211,19 @@
      "flags": []
     },
     {
-     "outlet": "Washington Examiner",
-     "rating": "Lean Right",
+     "outlet": "Breitbart",
+     "rating": "Right",
      "lean": "R",
-     "title": "Sen. Deb Fischer’s husband died by suicide, her office announces",
-     "url": "https://www.washingtonexaminer.com/news/senate/4816538/deb-fischer-husband-suicide/",
-     "when": 1795804120000,
-     "flags": []
+     "title": "Republican Senator Deb Fischer's Husband, Bruce, Dies by Suicide: 'a Sad Update'",
+     "url": "https://www.breitbart.com/health/2026/11/27/republican-senator-deb-fischers-husband-bruce-dies-by-suicide-a-sad-update/",
+     "when": 1795806974000,
+     "flags": [
+      {
+       "quote": "'a Sad Update'",
+       "type": "emotional_language",
+       "explanation": "Including a direct emotional quotation adds a personal, grieving tone to the headline."
+      }
+     ]
     },
     {
      "outlet": "NBC News",
@@ -241,84 +235,26 @@
      "flags": []
     },
     {
-     "outlet": "Newsweek",
-     "rating": "Center",
-     "lean": "C",
-     "title": "Republican Senator Deb Fischer's Husband Died by Suicide",
-     "url": "https://www.newsweek.com/republican-senator-deb-fischers-husband-died-by-suicide-12774672",
-     "when": 1795803918000,
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
+     "lean": "R",
+     "title": "Sen. Deb Fischer’s husband died by suicide, her office announces",
+     "url": "https://www.washingtonexaminer.com/news/senate/4816538/deb-fischer-husband-suicide/",
+     "when": 1795804120000,
      "flags": []
     }
    ]
   },
   {
-   "id": "n3-mwzfstki",
-   "topic": "Politics",
-   "headline": "New York State Senate Majority Leader Andrea Stewart-Cousins Dies at 76",
-   "headlineFrom": null,
-   "summary": "Andrea Stewart-Cousins, the first female majority leader of the New York State Senate, has passed away at the age of 76. She had served in the state senate for two decades.",
-   "compare": "Left and center outlets highlighted Stewart-Cousins' historical role as New York's first female Senate Majority Leader, while right-leaning outlets emphasized her political party affiliation.",
-   "coverage": {
-    "L": 1,
-    "C": 1,
-    "R": 2
-   },
-   "blindspot": null,
-   "items": [
-    {
-     "outlet": "The New York Times",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Andrea Stewart-Cousins, New York’s First Female Senate Majority Leader, Dies",
-     "url": "https://www.nytimes.com/2026/11/27/us/andrea-stewart-cousins-dead.html",
-     "when": 1795808638000,
-     "flags": []
-    },
-    {
-     "outlet": "The Hill",
-     "rating": "Center",
-     "lean": "C",
-     "title": "New York State Senate Majority Leader Andrea Stewart-Cousins dies at 76",
-     "url": "https://thehill.com/homenews/state-watch/6245597-new-york-state-senate-majority-leader-andrea-stewart-cousins-dies-at-76/",
-     "when": 1795808841000,
-     "flags": []
-    },
-    {
-     "outlet": "Fox News",
-     "rating": "Right",
-     "lean": "R",
-     "title": "Powerful NY Democrat Andrea Stewart-Cousins dead at 76, reports say",
-     "url": "https://www.foxnews.com/politics/powerful-ny-democrat-andrea-stewart-cousins-dead-76-reports-say",
-     "when": 1795806631000,
-     "flags": [
-      {
-       "quote": "Powerful NY Democrat",
-       "type": "political_framing",
-       "explanation": "Frames the official primarily by partisan identity and power status."
-      }
-     ]
-    },
-    {
-     "outlet": "New York Post",
-     "rating": "Right",
-     "lean": "R",
-     "title": "State Senate Majority Leader Andrea Stewart-Cousins dead at 76",
-     "url": "https://nypost.com/2026/11/27/us-news/state-assembly-majority-leader-andrea-stewart-cousins-dead-at-76-sources/",
-     "when": 1795804270000,
-     "flags": []
-    }
-   ]
-  },
-  {
-   "id": "n4-mwzfstki",
+   "id": "n3-mwziuz8r",
    "topic": "World",
-   "headline": "U.S. Military Disables Commercial Vessel Attempting to Pass Iran Blockade",
+   "headline": "Mexico Protests US DEA Launch of Anonymous Cartel Tip Line",
    "headlineFrom": null,
-   "summary": "American military forces struck and disabled a commercial ship in the Gulf of Oman that attempted to breach a naval blockade near Iran. President Donald Trump reiterated the administration's stance on military operations in the region.",
-   "compare": "Center and right-leaning outlets focused on the military's action against the vessel, whereas CBS News highlighted Trump's statements about ending the war.",
+   "summary": "Mexican President Claudia Sheinbaum issued a formal complaint regarding the U.S. Drug Enforcement Administration's establishment of an anonymous tip line inside Mexico. Mexican officials criticized the initiative as an unauthorized infringement on national sovereignty.",
+   "compare": "Left-leaning CBS News framed the launch around diplomatic friction by stating it was 'angering Mexico', while ABC News used formal diplomatic terminology ('files formal complaint'), and right-leaning Breitbart focused on a journalist's use of the line.",
    "coverage": {
     "L": 2,
-    "C": 1,
+    "C": 0,
     "R": 1
    },
    "blindspot": null,
@@ -327,50 +263,145 @@
      "outlet": "CBS News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Trump says Iran war will end whenever he wants",
-     "url": "https://www.cbsnews.com/video/trump-says-iran-war-will-end-whenever-he-wants-to/",
-     "when": 1795800660000,
-     "flags": []
+     "title": "U.S. opens hotline for tips about cartels, angering Mexico",
+     "url": "https://www.cbsnews.com/news/us-opens-hotline-tips-cartels-angering-mexico/",
+     "when": 1795807824000,
+     "flags": [
+      {
+       "quote": "angering Mexico",
+       "type": "emotional_language",
+       "explanation": "Attributing emotional anger to a government dramatizes diplomatic friction."
+      }
+     ]
     },
     {
-     "outlet": "The Hill",
-     "rating": "Center",
-     "lean": "C",
-     "title": "Military says it disabled vessel that 'attempted to run the U.S. naval blockade' against Iran",
-     "url": "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
-     "when": 1795801142000,
-     "flags": []
-    },
-    {
-     "outlet": "Washington Examiner",
-     "rating": "Lean Right",
+     "outlet": "Breitbart",
+     "rating": "Right",
      "lean": "R",
-     "title": "US strikes commercial ship in Gulf of Oman for attempting to run naval blockade after leaving Iran",
-     "url": "https://www.washingtonexaminer.com/news/world/4816605/us-strikes-commercial-ship-gulf-of-oman/",
-     "when": 1795810721000,
+     "title": "Mexican Journalist Announces Use of DEA’s Tip Line in Mexico",
+     "url": "https://www.breitbart.com/border/2026/11/27/mexican-journalist-announces-use-of-deas-tip-line-in-mexico/",
+     "when": 1795809029000,
      "flags": []
     },
     {
      "outlet": "ABC News",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "Iran live updates: US military disables vessel while enforcing blockade",
-     "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648",
-     "when": 1795799782000,
+     "title": "Mexico files formal complaint to US over DEA tip line",
+     "url": "https://abcnews.com/International/wireStory/mexico-files-formal-complaint-us-dea-tip-line-138484649",
+     "when": 1795806027000,
      "flags": []
     }
    ]
   },
   {
-   "id": "n5-mwzfstki",
-   "topic": "Crime",
-   "headline": "Pregnant Inmate Escapes in Transport SUV in New Mexico",
+   "id": "n4-mwziuz8r",
+   "topic": "Politics",
+   "headline": "First-Week Sales for Joe Biden's Memoir Fall Behind Predecessors' Books",
    "headlineFrom": null,
-   "summary": "An unrestrained pregnant inmate escaped after taking control of a prison transport vehicle during a stop in New Mexico. Authorities are searching for 26-year-old Rebecca Taylor, who was serving a sentence for theft and burglary charges.",
-   "compare": "Outlets across all leans reported the escape neutrally, though CBS News uniquely featured the fast-food location stop in its headline.",
+   "summary": "Industry data revealed that former President Joe Biden's newly released memoir sold approximately 21,000 copies in its first week. The opening sales figures fell significantly short of first-week numbers reported for memoirs by former Presidents Barack Obama and Bill Clinton.",
+   "compare": "The Guardian and ABC News (left-leaning) used the phrase 'fall far short' to characterize the book's performance, while the right-leaning Washington Examiner opted for the milder term 'lag behind'.",
+   "coverage": {
+    "L": 2,
+    "C": 0,
+    "R": 1
+   },
+   "blindspot": null,
+   "items": [
+    {
+     "outlet": "The Guardian",
+     "rating": "Left",
+     "lean": "L",
+     "title": "Sales for Biden memoir fall far short of books by Obama and Clinton",
+     "url": "https://www.theguardian.com/us-news/2026/nov/27/biden-promise-me-america-memoir-sales-fall-short",
+     "when": 1795810438000,
+     "flags": [
+      {
+       "quote": "fall far short",
+       "type": "subjective_claim",
+       "explanation": "Phrasing it as 'fall far short' adds a judgmental quality to the sales comparison."
+      }
+     ]
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
+     "lean": "R",
+     "title": "Biden’s first-week book sales lag behind Obama’s and Clinton’s",
+     "url": "https://www.washingtonexaminer.com/news/white-house/4816641/biden-book-sales-trail-obama-clinton/",
+     "when": 1795814201000,
+     "flags": []
+    },
+    {
+     "outlet": "ABC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Sales for Biden memoir fall far short of books by Obama, Clinton",
+     "url": "https://abcnews.com/US/wireStory/sales-biden-memoir-fall-short-books-obama-clinton-138481837",
+     "when": 1795796788000,
+     "flags": [
+      {
+       "quote": "fall far short",
+       "type": "subjective_claim",
+       "explanation": "The phrase 'fall far short' emphasizes underperformance rather than simply stating numbers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n5-mwziuz8r",
+   "topic": "World",
+   "headline": "Former Diplomat and Journalist Strobe Talbott Dies at 80",
+   "headlineFrom": null,
+   "summary": "Strobe Talbott, a long-time Time magazine correspondent who later served as Deputy Secretary of State during the Clinton administration, has died at age 80. He was widely recognized for his expertise on Russia and foreign policy.",
+   "compare": "All outlets across the left-leaning spectrum maintained respectful and straightforward biographical framing, highlighting Strobe Talbott's roles in journalism and foreign policy.",
    "coverage": {
     "L": 3,
-    "C": 1,
+    "C": 0,
+    "R": 0
+   },
+   "blindspot": "R",
+   "items": [
+    {
+     "outlet": "The Guardian",
+     "rating": "Left",
+     "lean": "L",
+     "title": "Strobe Talbott, Time magazine reporter and deputy US secretary of state, dies aged 80",
+     "url": "https://www.theguardian.com/us-news/2026/nov/26/strobe-talbott-time-secretary-of-state-dead",
+     "when": 1795732615000,
+     "flags": []
+    },
+    {
+     "outlet": "The New York Times",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Strobe Talbott, Journalist Who Joined Clinton’s State Department, Has Died",
+     "url": "https://www.nytimes.com/2026/11/26/us/politics/strobe-talbott-dead.html",
+     "when": 1795722827000,
+     "flags": []
+    },
+    {
+     "outlet": "The Washington Post",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Strobe Talbott, who helped shape Clinton-era foreign policy, dies at 80",
+     "url": "https://www.washingtonpost.com/obituaries/2026/11/26/strobe-talbott-who-helped-shape-clinton-era-foreign-policy-dies-80/",
+     "when": 1795728492000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n6-mwziuz8r",
+   "topic": "Courts",
+   "headline": "Pregnant Inmate Escapes in Official Vehicle During Transport in New Mexico",
+   "headlineFrom": null,
+   "summary": "A pregnant prisoner escaped custody by taking control of a transport vehicle during a stop at a restaurant in New Mexico. Law enforcement agencies launched a search for the woman, who was unhampered by restraints due to her pregnancy.",
+   "compare": "Left-leaning CBS News highlighted a specific colorful detail by mentioning a stop at Whataburger, whereas The New York Times and The Washington Post kept their headlines strictly focused on the official vehicle transport.",
+   "coverage": {
+    "L": 3,
+    "C": 0,
     "R": 0
    },
    "blindspot": "R",
@@ -384,20 +415,11 @@
      "when": 1795806803000,
      "flags": [
       {
-       "quote": "stop at Whataburger",
+       "quote": "Whataburger",
        "type": "selective_emphasis",
-       "explanation": "Highlights a specific fast-food detail not emphasized by other outlets."
+       "explanation": "Including the specific fast-food stop adds a colorful, human-interest detail to an escape story."
       }
      ]
-    },
-    {
-     "outlet": "BBC News",
-     "rating": "Center",
-     "lean": "C",
-     "title": "Pregnant US inmate escapes in prison vehicle after medical appointment",
-     "url": "https://www.bbc.co.uk/news/articles/c9m2jke85xzxo?at_medium=RSS&at_campaign=rss",
-     "when": 1795703722000,
-     "flags": []
     },
     {
      "outlet": "The New York Times",
@@ -420,402 +442,355 @@
    ]
   },
   {
-   "id": "n6-mwzfstki",
-   "topic": "Economy",
-   "headline": "Black Friday Shoppers Seek Deals Amid Tight Budgets",
+   "id": "n7-mwziuz8r",
+   "topic": "Holidays",
+   "headline": "Severe Weather Forces Rescheduling and Delays for Macy's Thanksgiving Day Parade",
    "headlineFrom": null,
-   "summary": "Shoppers across the United States turned out for Black Friday sales at retail stores and online outlets. Analysts note that consumers are focusing on savings and navigating higher prices during this holiday season.",
-   "compare": "Lean Left outlets emphasized economic difficulties and personal struggle with words like 'woes' and 'grapple', while NBC News reported neutrally on store traffic.",
+   "summary": "High winds and rain in New York City forced parade organizers to delay the 100th Macy's Thanksgiving Day Parade. The sudden postponement caused significant financial and logistical challenges for visiting marching bands and performers.",
+   "compare": "The center BBC News highlighted bands having to 'scramble' to cover costs, while the right-leaning New York Post emphasized a successful fundraising effort, and NPR focused on preparations for the historic parade.",
    "coverage": {
-    "L": 3,
-    "C": 0,
-    "R": 0
+    "L": 1,
+    "C": 2,
+    "R": 1
    },
-   "blindspot": "R",
+   "blindspot": null,
    "items": [
     {
      "outlet": "NPR",
      "rating": "Lean Left",
      "lean": "L",
-     "title": "From Thanksgiving blackouts to Black Friday, a holiday hit by wild weather and economic woes",
-     "url": "https://www.npr.org/2026/11/27/nx-s1-6054884/thanksgiving-weather-black-friday",
-     "when": 1795777176000,
-     "flags": [
-      {
-       "quote": "wild weather and economic woes",
-       "type": "sensationalism",
-       "explanation": "Uses poetic and emotionally charged terms to characterize broader conditions."
-      }
-     ]
-    },
-    {
-     "outlet": "CBS News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Black Friday shoppers grapple with tight budgets and higher prices",
-     "url": "https://www.cbsnews.com/video/black-friday-shoppers-grapple-with-tight-budgets-and-higher-prices/",
-     "when": 1795802900000,
-     "flags": [
-      {
-       "quote": "grapple",
-       "type": "emotional_language",
-       "explanation": "Framing economic choices as an emotional struggle."
-      }
-     ]
-    },
-    {
-     "outlet": "NBC News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Black Friday shoppers head to brick-and-mortar stores across the U.S.",
-     "url": "https://www.nbcnews.com/news/us-news/black-friday-shoppers-head-brick-mortar-stores-us-rcna611564",
-     "when": 1795798712000,
-     "flags": []
-    }
-   ]
-  },
-  {
-   "id": "n7-mwzfstki",
-   "topic": "World",
-   "headline": "Ukrainian President Zelenskyy Responds to Trump's Comments About Putin",
-   "headlineFrom": null,
-   "summary": "Ukrainian President Volodymyr Zelenskyy publicly criticized President Donald Trump's description of Russian President Vladimir Putin as a friend. Zelenskyy called on the United States to maintain pressure on Russia amid the ongoing conflict.",
-   "compare": "Left-leaning outlets reported Zelenskyy's direct reactions and comments on Trump, while The Hill headlined an opinion piece drawing a historical comparison to Hitler.",
-   "coverage": {
-    "L": 2,
-    "C": 1,
-    "R": 0
-   },
-   "blindspot": "R",
-   "items": [
-    {
-     "outlet": "CBS News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Zelenskyy: Trump calling Putin a friend like calling Hitler a friend",
-     "url": "https://www.cbsnews.com/news/zelenskyy-trump-calling-putin-friend-like-hitler-viewed-friend-wwii/",
-     "when": 1795793549000,
+     "title": "New balloons will fly in the postponed 100th Macy's Thanksgiving Day Parade",
+     "url": "https://www.npr.org/2026/11/27/nx-s1-6043796/new-balloons-will-fly-in-the-postponed-100th-macys-thanksgiving-day-parade",
+     "when": 1795772712000,
      "flags": []
     },
     {
      "outlet": "The Hill",
      "rating": "Center",
      "lean": "C",
-     "title": "Chamberlain appeased Hitler — Zelensky will not and should not appease Putin",
-     "url": "https://thehill.com/opinion/national-security/6241558-witkoff-courtship-russia-ukraine-war/",
-     "when": 1795791600000,
+     "title": "Weather delay will cost $700,000 for Hawaii All-Star band performing at Macy's Thanksgiving Day parade",
+     "url": "https://thehill.com/homenews/state-watch/6245658-macys-thanksgiving-day-parade-weather-delay-hawaii-band/",
+     "when": 1795814201000,
+     "flags": []
+    },
+    {
+     "outlet": "New York Post",
+     "rating": "Right",
+     "lean": "R",
+     "title": "Four high school marching bands raise $1.2M to stay in NYC and perform at Macy’s Thanksgiving Parade",
+     "url": "https://nypost.com/2026/11/27/us-news/four-marching-bands-raise-1-2m-to-stay-for-macys-parade/",
+     "when": 1795816016000,
      "flags": [
       {
-       "quote": "Zelensky will not and should not appease Putin",
-       "type": "subjective_claim",
-       "explanation": "Presents a prescriptive opinion as a factual assertion."
+       "quote": "raise $1.2M",
+       "type": "selective_emphasis",
+       "explanation": "Focusing on the specific fundraising success frames the event through an inspiring lens."
       }
      ]
     },
     {
-     "outlet": "ABC News",
-     "rating": "Lean Left",
-     "lean": "L",
-     "title": "Zelenskyy urges the US to pressure Putin, calling Trump’s 'my friend' remark strange",
-     "url": "https://abcnews.com/International/wireStory/zelenskyy-urges-us-pressure-putin-calling-trumps-friend-138478386",
-     "when": 1795794376000,
-     "flags": []
+     "outlet": "BBC News",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Marching bands scramble to cover NYC costs after parade rearranged",
+     "url": "https://www.bbc.co.uk/news/articles/ckd71ypy9e8eo?at_medium=RSS&at_campaign=rss",
+     "when": 1795809991000,
+     "flags": [
+      {
+       "quote": "scramble",
+       "type": "emotional_language",
+       "explanation": "The word 'scramble' highlights the frantic logistical efforts caused by the delay."
+      }
+     ]
     }
    ]
   }
  ],
- "topUpdated": "2026-11-27T20:36:03.014Z",
+ "topUpdated": "2026-11-27T22:01:36.262Z",
  "stories": [
   {
-   "id": "s0-1795631953000",
-   "topic": "Economy",
-   "outlet": "Sen. Jacky Rosen (D-Nev.)",
+   "id": "s0-1795538442000",
+   "topic": "Defense",
+   "outlet": "Sen. Elissa Slotkin (D-Mich.)",
    "side": "a",
-   "url": "https://www.rosen.senate.gov/2026/11/25/new-report-trumps-economy-is-gobbling-up-nevada-families-thanksgiving-budgets/",
-   "when": "Wed",
-   "date": 1795631953000,
-   "article": "NEW REPORT: Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets\n\nWASHINGTON, DC – Ahead of Thanksgiving, U.S. Senator Jacky Rosen (D-NV) released a new report outlining the higher prices for holiday meal staples caused by Donald Trump’s tariffs and war with Iran. Overall Thanksgiving meal costs are up 11% from last year – three times the overall rate of inflation. These higher costs come as six million Americans have lost SNAP benefits due to Trump and Washington Republicans’ cuts, and another six million could lose benefits due to Trump’s latest push to take away SNAP.\n\n“As families gather for Thanksgiving this year, everyone is paying more to put food on the table as a result of Donald Trump’s reckless economic policies,” said Senator Rosen. “It’s not just groceries that are up; the costs of gas, health care, and housing are all up and they’re squeezing families’ budgets even more. I’ll keep working to bring down costs for Nevadans, including by passing my bill to exempt grocery products from Trump’s tariffs and reversing Washington Republicans’ cuts to SNAP.”\n\nPrices are up for Thanksgiving dinner staples:\n\n• Frozen turkeys are nearly 26% more expensive than last year.\n\n• Ham prices are up 3% , and beef prices surged 14% in the first half of the year.\n\n• The ingredients for a green bean casserole have seen some of the biggest price hikes, with green beans 36.7% more expensive, cream of mushroom soup up 22.5% , and cans of fried onions up almost 6% .\n\n• Russet potatoes are 6.8% more expensive.\n\n• Stuffing mix costs 8.5% more than last year and cornbread mix prices are up 9% .\n\n• Candied yams are 10.6% more expensive.\n\n• Macaroni pasta costs 40.2% more than last year, and shredded cheese prices are up almost 2% .\n\n• A two-pack of Pillsbury pie crusts costs 6.2% more than last year while popular pie fillings are all more expensive too – pecan halves cost 22.5% more, Granny Smith apples cost 10.2% more, and the price of cherry pie filling is up almost 5% .\n\n• Even wrapping up leftovers will cost more this year with the price of aluminum foil up 22.3% .",
+   "url": "https://www.slotkin.senate.gov/2026/11/24/slotkin-kelly-press-hegseth-to-explain-blocked-military-promotions/",
+   "when": "Tue",
+   "date": 1795538442000,
+   "article": "Slotkin, Kelly Press Hegseth to Explain Blocked Military Promotions\n\nWASHINGTON, D.C. – On Friday, MS NOW reported that U.S. Senator Elissa Slotkin (D-MI) joined U.S. Senator Mark Kelly (D-AZ), both members of the Senate Armed Services Committee, sent a letter to Secretary of Defense Pete Hegseth demanding a full accounting of why he delayed or blocked the promotions of officers to the military’s top ranks. The letter warns that removing qualified officers from consideration for political reasons “risks depriving the military of that experience” and undermines trust between military leadership and servicemembers.\n\nFrom MS NOW:\n\n• “We write to express serious concern regarding reports that you and your office directed an unprecedented effort to block the promotions of highly qualified military officers based on perceived political or ideological views, participation in Department of Defense initiatives, and/or actions taken in the course of carrying out their official duties,” the letter said.\n\n• “It is particularly troubling that officers may be penalized for faithfully implementing lawful policies and directives issued by previous administrations. This sends a dangerous message that servicemembers’ careers depend on whether their past service aligns with the political preferences of the current administration, rather than their performance, judgment, and leadership,” the senators wrote in the letter.\n\n• The senators asked how many officers recommended for promotion by their superiors had their rank advancement blocked or delayed because of Hegseth’s intervention. They also demanded that Hegseth provide Congress with documentation detailing the decision-making behind slowing or preventing the promotions — and to what extent their involvement in diversity, equity and inclusion initiatives, COVID-19 vaccination requirements and the Afghanistan withdrawal factored into promotion decisions.\n\n• But a senior Pentagon official told MS NOW that Hegseth has introduced new criteria aimed at certain people after they have already been selected for promotion, disproportionately impacting women and people of color from reaching senior ranks.\n\n• According to the senior official, Pentagon workers were asked to conduct internet searches on officers recommended for promotion to one- or two-star ranks to see if they had advocated for any of the following: Gen. Mark Milley, the former chair of the Joint Chiefs of Staff who publicly eviscerated President Donald Trump; efforts to promote Covid-19 vaccines; participation in diversity, equity and inclusion events; or the U.S. withdrawal from Afghanistan.\n\n• Kelly and the other senators wrote that officers should not be penalized for carrying out lawful policies of prior administrations. Doing so, they said, tells servicemembers their careers depend on political alignment rather than performance, judgment, and leadership.\n\nThis letter was led by Senator Kelly and signed by Senators Richard Blumenthal (D-CT), Mazie Hirono (D-HI), Tim Kaine (D-VA), Tammy Duckworth (D-IL), Elizabeth Warren (D-MA), Gary Peters (D-MI), and Elissa Slotkin (D-MI). The senators asked how many officers recommended for promotion by their superiors had their advancement blocked or delayed because of Hegseth’s intervention. They also requested documentation of the decision-making behind those actions, and of how involvement in DEI initiatives, COVID-19 vaccination requirements, and the Afghanistan withdrawal factored into promotion decisions.\n\nThe Senators gave the Pentagon 30 days to respond.\n\nRead the MS NOW story here .\n\nRead the letter to Hegseth here.",
    "analysis": {
-    "headline": "NEW REPORT: Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets",
-    "summary": "U.S. Senator Jacky Rosen released a report detailing an 11% increase in Thanksgiving meal costs for Nevada families compared to last year. The report attributes these higher prices, along with cuts to SNAP benefits, to the economic policies and tariffs of Donald Trump and Republicans.",
-    "overall": "The article heavily relies on partisan framing by attributing general economic inflation and specific commodity prices directly to a single political figure and party. While it provides detailed statistics on food price increases, it omits broader macroeconomic factors that typically influence inflation and food costs, presenting a one-sided political narrative.",
+    "headline": "Slotkin, Kelly Press Hegseth to Explain Blocked Military Promotions",
+    "summary": "U.S. Senators Elissa Slotkin, Mark Kelly, and several colleagues sent a letter requesting an explanation from Secretary of Defense Pete Hegseth regarding delayed military promotions. The inquiry stems from reports that promotion evaluations may have incorporated political criteria and involvement in previous administration policies.",
+    "overall": "The article effectively summarizes a letter sent by Democratic lawmakers to Defense Secretary Pete Hegseth regarding military promotion procedures. However, the reporting relies entirely on the perspective of the senators and an anonymous official without providing a response or context from the Defense Department or Hegseth. The narrative also includes vivid, subjective phrasing when describing past political friction involving military officials.",
     "flags": [
      {
-      "quote": "Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets",
-      "type": "headline",
-      "explanation": "The headline uses vivid, emotive language (\"gobbling up\") and directly attributes complex economic inflation to a single political figure.",
-      "suggestion": "Report Shows Nevada Thanksgiving Meal Costs Up 11% From Last Year",
-      "severity": "high"
-     },
-     {
-      "quote": "caused by Donald Trump’s tariffs and war with Iran",
-      "type": "subjective_claim",
-      "explanation": "Attributing complex international and economic trends directly to specific political actions states a disputed causal relationship as a matter of fact.",
-      "suggestion": "associated with recent tariffs and international tensions",
+      "quote": "publicly eviscerated President Donald Trump",
+      "type": "sensationalism",
+      "explanation": "The word 'eviscerated' is dramatic language to describe verbal criticism or disagreement, which adds an emotional tone rather than describing the event neutrally.",
+      "suggestion": "publicly criticized President Donald Trump",
       "severity": "medium"
-     },
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Slotkin, Kelly Press Hegseth to Explain Blocked Military Promotions",
+    "body": "WASHINGTON, D.C. – On Friday, MS NOW reported that U.S. Senator Elissa Slotkin (D-MI) and U.S. Senator Mark Kelly (D-AZ), both members of the Senate Armed Services Committee, sent a letter to Secretary of Defense Pete Hegseth requesting a full accounting of why he delayed or blocked the promotions of officers to the military’s top ranks. The letter warns that removing qualified officers from consideration for political reasons risks depriving the military of that experience and undermines trust between military leadership and servicemembers.\n\nFrom MS NOW:\n\n• “We write to express serious concern regarding reports that you and your office directed an unprecedented effort to block the promotions of highly qualified military officers based on perceived political or ideological views, participation in Department of Defense initiatives, and/or actions taken in the course of carrying out their official duties,” the letter said.\n\n• “It is particularly troubling that officers may be penalized for faithfully implementing lawful policies and directives issued by previous administrations. This sends a dangerous message that servicemembers’ careers depend on whether their past service aligns with the political preferences of the current administration, rather than their performance, judgment, and leadership,” the senators wrote in the letter.\n\n• The senators asked how many officers recommended for promotion by their superiors had their rank advancement blocked or delayed because of Hegseth’s intervention. They also demanded that Hegseth provide Congress with documentation detailing the decision-making behind slowing or preventing the promotions — and to what extent their involvement in diversity, equity and inclusion initiatives, COVID-19 vaccination requirements and the Afghanistan withdrawal factored into promotion decisions.\n\n• But a senior Pentagon official told MS NOW that Hegseth has introduced new criteria aimed at certain people after they have already been selected for promotion, disproportionately impacting women and people of color from reaching senior ranks.\n\n• According to the senior official, Pentagon workers were asked to conduct internet searches on officers recommended for promotion to one- or two-star ranks to see if they had advocated for any of the following: Gen. Mark Milley, the former chair of the Joint Chiefs of Staff who publicly criticized President Donald Trump; efforts to promote Covid-19 vaccines; participation in diversity, equity and inclusion events; or the U.S. withdrawal from Afghanistan.\n\n• Kelly and the other senators wrote that officers should not be penalized for carrying out lawful policies of prior administrations. Doing so, they said, tells servicemembers their careers depend on political alignment rather than performance, judgment, and leadership.\n\nThis letter was led by Senator Kelly and signed by Senators Richard Blumenthal (D-CT), Mazie Hirono (D-HI), Tim Kaine (D-VA), Tammy Duckworth (D-IL), Elizabeth Warren (D-MA), Gary Peters (D-MI), and Elissa Slotkin (D-MI). The senators asked how many officers recommended for promotion by their superiors had their advancement blocked or delayed because of Hegseth’s intervention. They also requested documentation of the decision-making behind those actions, and of how involvement in DEI initiatives, COVID-19 vaccination requirements, and the Afghanistan withdrawal factored into promotion decisions.\n\nThe Senators gave the Pentagon 30 days to respond."
+   },
+   "check": null
+  },
+  {
+   "id": "s1-1795653539000",
+   "topic": "Defense",
+   "outlet": "The White House",
+   "side": "c",
+   "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-unleashes-whole-of-government-effort-to-protect-americas-critical-infrastructure/",
+   "when": "Thu",
+   "date": 1795653539000,
+   "article": "President Trump Unleashes Whole-of-Government Effort to Protect America’s Critical Infrastructure\n\nPresident Trump Unleashes Whole-of-Government Effort to Protect America’s Critical Infrastructure\n\nAt President Donald J. Trump’s direction, the Administration is pursuing a coordinated, whole-of-government effort to modernize federal systems, strengthen our defenses, and protect America’s critical infrastructure. The Trump Administration has assembled a highly capable interagency team that remains hypervigilant in protecting our nation’s critical systems, confronting emerging threats, and ensuring America is secure, resilient, and positioned to lead in the digital age.\n\nAs part of his historic effort to strengthen America’s cyber capabilities, President Trump has established new leadership structures, made key appointments, and expanded the cyber workforce. He has nominated battle-tested cyber leader and Pentagon Chief Information Officer Kirsten Davies to lead the Office of the National Cyber Director, which will be integrated into a reorganized White House operational and policy structure, and he appointed General Joshua M. Rudd to lead the National Security Agency and U.S. Cyber Command. The U.S. Office of Personnel Management’s United States Tech Force has brought in nearly 500 high-skilled engineers to modernize and secure essential systems across the government. The Cybersecurity and Infrastructure Security Agency (CISA) has added more than 200 personnel to mission-critical roles, and will have more than 400 additional personnel added in the coming months.\n\nRecognizing the strategic importance of winning the Super Intelligence (SI) race, President Trump established the Super Intelligence Force, chaired by Director of National Intelligence Jay Clayton. The Force is advancing American leadership in SI, maintaining our technological advantage over foreign adversaries, and helping safeguard our critical infrastructure. By leveraging SI and assembling top experts across each federal agency, the Administration is supercharging its ability to identify, deter, and disrupt malicious activity before it can ever compromise our systems.\n\nPresident Trump is committed to ensuring our systems remain secure, resilient, and reliable and has taken a historic all-of-government approach to deliver on his cyber agenda:\n\n• BUILDING AN ELITE CYBERSECURITY TEAM AND ORGANIZATION: President Trump established the Super Intelligence Force, nominated highly-qualified Kirsten Davies to lead the Office of the National Cyber Director, and he selected General Joshua M. Rudd to helm the NSA and U.S. Cyber Command. The White House cyber policy and operations teams are rapidly staffing up with additional experts and will be reorganized under the National Security Council and Homeland Security Council to ensure effective integration across all government cybersecurity programs. CISA has waived otherwise applicable limits on its hiring to scale up employment, adding more than 200 mission-critical personnel, with another 400-plus expected. The U.S. Office of Personnel Management’s new United States Tech Force has hired nearly 500 highly-skilled, private sector engineers to modernize and secure government systems across every major agency in under a year.\n\n• PROTECTING THE SYSTEMS AMERICANS DEPEND ON: CISA launched CI Fortify to help critical infrastructure operators maintain essential services during major disruptions and established a requirement for federal agencies to aggressively patch high-risk vulnerabilities within three days . Next week, DOJ and FBI will unveil their latest cyber defense initiative as a follow on to Operation Winter SHIELD .\n\n• SECURING AMERICA’S NETWORKS: The FCC prohibited new foreign-made consumer routers identified as posing unacceptable national security risks, while federal agencies are also strengthening protections for telecommunications and transportation infrastructure.\n\n• CRACKING DOWN ON CYBERCRIME: Federal law enforcement has made more than 150 cybercrime arrests, disrupted more than 220 malicious cyber operations, and extradited more than 50 cyber actors in 2026 alone.\n\n• DISMANTLING GLOBAL SCAM OPERATIONS AND SAVING AMERICANS BILLIONS: Just yesterday, the Department of Justice announced that it has brought more than 400 cases against criminal scam networks since March 2026, identifying more than $8 billion in intended fraud losses. The FBI’s Operation Blackout has seized nearly $17 billion in illicit funds, taken control of more than 14,000 digital devices, and dismantled 29 scam compounds across four continents. Federal law enforcement has also helped prevent at least $1.6 billion in losses by warning more than 10,000 potential victims, frozen nearly $1 billion in cryptocurrency tied to foreign scammers, and worked with technology companies to disrupt millions of criminal online accounts.\n\n• HELPING PROTECT AMERICA’S BUSINESSES IN THE DIGITAL AGE: The Trump Administration is implementing GOLD EAGLE to coordinate cybersecurity vulnerability identification across critical infrastructure sectors and expanding private-sector access to advanced models to strengthen defenses.\n\n• HOLDING FOREIGN HACKERS ACCOUNTABLE: The Department of Justice charged 12 Chinese hackers and law enforcement officers for their alleged roles in global hacking campaigns targeting U.S. agencies. Treasury also sanctioned four entities supporting ransomware attacks against Americans and five Iranian nationals for targeting U.S. critical infrastructure, government offices, and digital assets.\n\n• STRENGTHENING AMERICA’S MILITARY CYBER DEFENSES: President Trump modernized cybersecurity standards for America’s military and intelligence systems for the first time in more than 35 years.\n\n• LEADING THE WORLD IN SUPER INTELLIGENCE, STOPPING HACKERS AND FOREIGN THREATS: The Trump Administration is working with leading technology companies to test advanced models, identify cybersecurity vulnerabilities, and strengthen defenses before adversaries can exploit weaknesses.\n\n• PROTECTING AMERICA’S CHILDREN ONLINE: The Trump Administration is aggressively confronting the digital extortion rackets that have wrecked the lives of too many young people, a top priority for First Lady Melania Trump, who led a successful bipartisan effort to pass the Take It Down Act .\n\nUnder President Trump’s leadership, America is strengthening its defenses, investing in its people and technology, and ensuring our critical infrastructure remains secure and resilient.",
+   "analysis": {
+    "headline": "President Trump Unleashes Whole-of-Government Effort to Protect America’s Critical Infrastructure",
+    "summary": "The Trump administration has launched a coordinated, government-wide initiative to secure critical infrastructure, modernize federal systems, and expand the cybersecurity workforce. The effort includes new leadership appointments, technological investments, and expanded law enforcement actions against cybercrime and foreign hacking.",
+    "overall": "The article is written from the perspective of an official administration press release, utilizing promotional and assertive language to highlight the achievements and personnel appointments of President Trump's administration. While it details specific policy actions and statistics, the text consistently employs self-congratulatory descriptors rather than independent reporting or counter-perspectives. Readers should note the promotional tone while evaluating the concrete initiatives and data provided.",
+    "flags": [
      {
-      "quote": "reckless economic policies",
+      "quote": "Unleashes",
       "type": "loaded_term",
-      "explanation": "The term \"reckless\" is a value-judgment used to characterize political policies negatively rather than reporting neutrally.",
-      "suggestion": "economic policies",
+      "explanation": "Words like 'unleashes' add a dramatic, forceful tone to routine executive actions, making standard policy implementation sound like an explosive event.",
+      "suggestion": "Initiates",
+      "severity": "low"
+     },
+     {
+      "quote": "hypervigilant",
+      "type": "emotional_language",
+      "explanation": "This term exaggerates the attentiveness of the team using a clinical or intense psychological word, framing the administration's competence in glowing terms.",
+      "suggestion": "vigilant",
+      "severity": "low"
+     },
+     {
+      "quote": "historic effort",
+      "type": "subjective_claim",
+      "explanation": "Describing the initiative as 'historic' is an evaluative judgment by the author rather than an objective fact, promoting a positive view of the policy's scale.",
+      "suggestion": "comprehensive effort",
       "severity": "medium"
      },
      {
-      "quote": "squeezing families’ budgets",
-      "type": "emotional_language",
-      "explanation": "The phrase \"squeezing\" uses metaphorical imagery to evoke sympathy for consumers and heighten the emotional impact of rising prices.",
-      "suggestion": "impacting family budgets",
+      "quote": "battle-tested",
+      "type": "loaded_term",
+      "explanation": "This military metaphor paints the nominee in heroic, tested terms, adding positive spin to a standard political appointment.",
+      "suggestion": "experienced",
+      "severity": "low"
+     },
+     {
+      "quote": "supercharging",
+      "type": "sensationalism",
+      "explanation": "Informal, high-octane slang is used to describe government operations, injecting excitement and exaggeration into bureaucratic procedures.",
+      "suggestion": "enhancing",
+      "severity": "medium"
+     },
+     {
+      "quote": "highly-qualified",
+      "type": "subjective_claim",
+      "explanation": "Presenting the qualifications of appointees as an objective superlative without independent context introduces a promotional viewpoint.",
+      "suggestion": "appointed",
       "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "NEW REPORT: Nevada Thanksgiving Meal Costs Up 11% From Last Year",
-    "body": "WASHINGTON, DC – Ahead of Thanksgiving, U.S. Senator Jacky Rosen (D-NV) released a new report outlining higher prices for holiday meal staples, attributing the increases to Donald Trump’s tariffs and conflict with Iran. Overall Thanksgiving meal costs are up 11% from last year – three times the overall rate of inflation. These higher costs come as six million Americans have lost SNAP benefits following cuts by Trump and Washington Republicans, and another six million could lose benefits under Trump's latest SNAP proposals.\n\n“As families gather for Thanksgiving this year, everyone is paying more to put food on the table as a result of Donald Trump’s reckless economic policies,” said Senator Rosen. “It’s not just groceries that are up; the costs of gas, health care, and housing are all up and they’re squeezing families’ budgets even more. I’ll keep working to bring down costs for Nevadans, including by passing my bill to exempt grocery products from Trump’s tariffs and reversing Washington Republicans’ cuts to SNAP.”\n\nPrices are up for Thanksgiving dinner staples:\n\n• Frozen turkeys are nearly 26% more expensive than last year.\n\n• Ham prices are up 3% , and beef prices surged 14% in the first half of the year.\n\n• The ingredients for a green bean casserole have seen some of the largest price increases, with green beans 36.7% more expensive, cream of mushroom soup up 22.5% , and cans of fried onions up almost 6% .\n\n• Russet potatoes are 6.8% more expensive.\n\n• Stuffing mix costs 8.5% more than last year and cornbread mix prices are up 9% .\n\n• Candied yams are 10.6% more expensive.\n\n• Macaroni pasta costs 40.2% more than last year, and shredded cheese prices are up almost 2% .\n\n• A two-pack of Pillsbury pie crusts costs 6.2% more than last year while popular pie fillings are also more expensive – pecan halves cost 22.5% more, Granny Smith apples cost 10.2% more, and the price of cherry pie filling is up almost 5% .\n\n• Wrapping up leftovers will also cost more this year with the price of aluminum foil up 22.3% ."
+    "headline": "President Trump Initiates Government-Wide Effort to Protect America’s Critical Infrastructure",
+    "body": "At President Donald J. Trump’s direction, the Administration is pursuing a coordinated, government-wide effort to modernize federal systems, strengthen defenses, and protect America’s critical infrastructure. The Trump Administration has assembled an interagency team that remains vigilant in protecting the nation’s critical systems, confronting emerging threats, and ensuring America is secure, resilient, and positioned to lead in the digital age.\n\nAs part of this comprehensive effort to strengthen America’s cyber capabilities, President Trump has established new leadership structures, made key appointments, and expanded the cyber workforce. He has nominated experienced cyber leader and Pentagon Chief Information Officer Kirsten Davies to lead the Office of the National Cyber Director, which will be integrated into a reorganized White House operational and policy structure, and he appointed General Joshua M. Rudd to lead the National Security Agency and U.S. Cyber Command. The U.S. Office of Personnel Management’s United States Tech Force has brought in nearly 500 skilled engineers to modernize and secure essential systems across the government. The Cybersecurity and Infrastructure Security Agency (CISA) has added more than 200 personnel to mission-critical roles, and will have more than 400 additional personnel added in the coming months.\n\nRecognizing the strategic importance of the Super Intelligence (SI) race, President Trump established the Super Intelligence Force, chaired by Director of National Intelligence Jay Clayton. The Force is advancing American leadership in SI, maintaining technological advantage over foreign adversaries, and helping safeguard critical infrastructure. By leveraging SI and assembling experts across each federal agency, the Administration is enhancing its ability to identify, deter, and disrupt malicious activity before it can compromise systems.\n\nPresident Trump is committed to ensuring systems remain secure, resilient, and reliable and has taken an all-of-government approach to deliver on his cyber agenda:\n\n• BUILDING A CYBERSECURITY TEAM AND ORGANIZATION: President Trump established the Super Intelligence Force, nominated Kirsten Davies to lead the Office of the National Cyber Director, and selected General Joshua M. Rudd to helm the NSA and U.S. Cyber Command. The White House cyber policy and operations teams are staffing up with additional experts and will be reorganized under the National Security Council and Homeland Security Council to ensure integration across government cybersecurity programs. CISA has waived applicable limits on its hiring to scale up employment, adding more than 200 mission-critical personnel, with another 400-plus expected. The U.S. Office of Personnel Management’s new United States Tech Force has hired nearly 500 skilled, private sector engineers to modernize and secure government systems across every major agency in under a year.\n\n• PROTECTING THE SYSTEMS AMERICANS DEPEND ON: CISA launched CI Fortify to help critical infrastructure operators maintain essential services during major disruptions and established a requirement for federal agencies to patch high-risk vulnerabilities within three days. Next week, DOJ and FBI will unveil their latest cyber defense initiative as a follow on to Operation Winter SHIELD.\n\n• SECURING AMERICA’S NETWORKS: The FCC prohibited new foreign-made consumer routers identified as posing national security risks, while federal agencies are also strengthening protections for telecommunications and transportation infrastructure.\n\n• CRACKING DOWN ON CYBERCRIME: Federal law enforcement has made more than 150 cybercrime arrests, disrupted more than 220 malicious cyber operations, and extradited more than 50 cyber actors in 2026 alone.\n\n• DISMANTLING GLOBAL SCAM OPERATIONS AND SAVING AMERICANS BILLIONS: Just yesterday, the Department of Justice announced that it has brought more than 400 cases against criminal scam networks since March 2026, identifying more than $8 billion in intended fraud losses. The FBI’s Operation Blackout has seized nearly $17 billion in illicit funds, taken control of more than 14,000 digital devices, and dismantled 29 scam compounds across four continents. Federal law enforcement has also helped prevent at least $1.6 billion in losses by warning more than 10,000 potential victims, frozen nearly $1 billion in cryptocurrency tied to foreign scammers, and worked with technology companies to disrupt millions of criminal online accounts.\n\n• HELPING PROTECT AMERICA’S BUSINESSES IN THE DIGITAL AGE: The Trump Administration is implementing GOLD EAGLE to coordinate cybersecurity vulnerability identification across critical infrastructure sectors and expanding private-sector access to advanced models to strengthen defenses.\n\n• HOLDING FOREIGN HACKERS ACCOUNTABLE: The Department of Justice charged 12 Chinese hackers and law enforcement officers for their alleged roles in global hacking campaigns targeting U.S. agencies. Treasury also sanctioned four entities supporting ransomware attacks against Americans and five Iranian nationals for targeting U.S. critical infrastructure, government offices, and digital assets.\n\n• STRENGTHENING AMERICA’S MILITARY CYBER DEFENSES: President Trump modernized cybersecurity standards for America’s military and intelligence systems for the first time in more than 35 years.\n\n• LEADING THE WORLD IN SUPER INTELLIGENCE, STOPPING HACKERS AND FOREIGN THREATS: The Trump Administration is working with technology companies to test advanced models, identify cybersecurity vulnerabilities, and strengthen defenses before adversaries can exploit weaknesses.\n\n• PROTECTING AMERICA’S CHILDREN ONLINE: The Trump Administration is confronting digital extortion rackets that have affected many young people, a priority for First Lady Melania Trump, who led an effort to pass the Take It Down Act.\n\nUnder President Trump’s leadership, America is strengthening defenses, investing in its people and technology, and ensuring critical infrastructure remains secure and resilient."
    },
    "check": null
   },
   {
-   "id": "s1-1795540720000",
-   "topic": "Economy",
-   "outlet": "The White House",
-   "side": "c",
-   "url": "https://www.whitehouse.gov/releases/2026/11/gas-prices-plunge-ahead-of-thanksgiving-just-as-president-trump-predicted/",
+   "id": "s2-1795555019000",
+   "topic": "Elections",
+   "outlet": "Sen. Jacky Rosen (D-Nev.)",
+   "side": "a",
+   "url": "https://www.rosen.senate.gov/2026/11/24/rosen-introduces-resolution-opposing-trump-administrations-threats-to-defund-fema/",
    "when": "Tue",
-   "date": 1795540720000,
-   "article": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted\n\nNews\n\nJust as President Donald J. Trump predicted , gas prices are tumbling down — and American families are feeling the relief just in time for Thanksgiving. From coast to coast, prices at the pump are falling fast, with the national average falling to its lowest price in eight months after the biggest three-week dive since 2008. As millions of Americans hit the road to gather with the people they love, President Trump is delivering just what he promised: real relief at the pump and more money in families’ pockets this holiday season.\n\nThe drop is being felt across the country:\n\n• WBMA-TV (Birmingham, Alabama) : Birmingham gas prices drop 11.8 cents in a week\n\n• KSAZ-TV (Phoenix, Arizona) : Thanksgiving rush: 1.7 million Arizonans expected to travel as gas prices drop\n\n• KTLO (Mountain Home, Arkansas) : Arkansas gas prices see another big drop in past week\n\n• WFSB-TV (Hartford, Connecticut) : Gas prices ease in Connecticut ahead of Thanksgiving travel\n\n• Bay News 9 (Tampa, Florida) : Gas prices drop across Florida as Thanksgiving travel ramps up\n\n• WFLD-TV (Chicago, Illinois) : Gas prices drop ahead of Thanksgiving travel\n\n• WANF-TV (Atlanta, Georgia) : Georgia gas prices drop ahead of holiday travel\n\n• WGME-TV (Portland, Maine) : Gas prices continue to drop in Maine\n\n• WBZ-TV (Boston, Massachusetts) : Gas prices drop in Massachusetts ahead of holiday travel\n\n• KAAL-TV (Rochester, Minnesota) : Gas price averages continue to drop in Minnesota, Iowa\n\n• WXXV-TV (Gulfport, Mississippi) : Gas prices drop as Thanksgiving travel period approaches\n\n• Kirksville Daily Express (Kirksville, Missouri) : Missouri gas prices drop 19.3 cents per gallon ahead of Thanksgiving travel\n\n• KTVQ-TV (Billings, Montana) : Cheaper Thanksgiving road trips? Gas prices fall ahead of holiday travel\n\n• KOLN-TV (Lincoln, Nebraska) : Gas prices drop across Tri-State\n\n• KTNV-TV (Las Vegas, Nevada) : Falling gas prices bring some relief to Las Vegas drivers ahead of Thanksgiving travel\n\n• KOAT-TV (Albuquerque, New Mexico) : Gas prices down 18.6% from a month ago ahead of Thanksgiving\n\n• WGHP-TV (Greensboro, North Carolina) : Low gas prices save mountain travelers money ahead of Thanksgiving\n\n• WXIX-TV (Cincinnati, Ohio) : Drastic drop: Gas prices plummet overnight in time for Thanksgiving travel\n\n• KWTV-TV (Oklahoma City, Oklahoma) : Oklahoma City gas prices fall below $3 a gallon ahead of Thanksgiving\n\n• KOTV (Tulsa, Oklahoma) : Tulsa gas prices drop ahead of Thanksgiving, with some stations under $3 a gallon\n\n• WPVI-TV (Philadelphia, Pennsylvania) : Average gas prices in Philadelphia fall below $4 a gallon, just in time for Thanksgiving travel\n\n• WOLO-TV (Columbia, South Carolina) : Holiday gas prices falling at historic pace\n\n• Argus Leader (Sioux Falls, South Dakota) : A Thanksgiving treat in the offing: Lower gas prices\n\n• KDFW-TV (Dallas, Texas) : DFW gas prices drop below $3 ahead of Thanksgiving travel rush\n\n• KSL-TV (Salt Lake City, Utah) : Utah gas prices drop sharply over past month as economist predicts additional decline\n\n• Lynchburg Agenda (Lynchburg, Virginia) : Gas Prices Fall Across Virginia Ahead of Thanksgiving; Lynchburg Drops to $3.21\n\n• Columbia Basin Herald (Moses Lake, Washington) : Gas prices fall ahead of Thanksgiving as millions prepare to hit the road\n\n• WKBT-TV (La Crosse, Wisconsin) : Gas Prices Tumbling Down\n\n• Wyoming Tribune Eagle (Cheyenne, Wyoming) : Wyoming gas prices down nearly 18 cents in the past week",
+   "date": 1795555019000,
+   "article": "Rosen Introduces Resolution Opposing Trump Administration’s Threats to Defund FEMA\n\nWASHINGTON, DC – U.S. Senator Jacky Rosen (D-NV) led a group of 11 of her colleagues in introducing a resolution opposing Donald Trump’s attempts to defund the Federal Emergency Management Agency (FEMA) and shift disaster-response responsibility to states. The resolution came in response to an October memorandum to all FEMA employees detailing the Administrator’s plans to decrease the reliance of states on FEMA for disaster assistance. Since the start of the second Trump administration, federal funding meant for emergency response and preparedness has been cut, and FEMA has lost nearly 17 percent of its workforce. As a result, states are already being forced to carry more of the burden of disaster response themselves, in many cases beyond the capabilities of state, local, and tribal governments alone.\n\n“When natural disasters strike, it is the federal government’s responsibility to assist state and local governments in supporting hardworking families to make a full recovery,” said Senator Rosen . “As we’ve seen with wildfires in Northern Nevada and extreme heat in Southern Nevada, the frequency and severity of such natural disasters are only getting worse, making FEMA more important than ever. I’ve introduced this resolution to oppose Donald Trump’s attacks on such a critical agency, and I will continue fighting to ensure that Nevada has all the resources and funding it needs to endure natural disasters.”\n\nSenator Rosen’s resolution is cosponsored by Senators Angela Alsobrooks (D-MD), Richard Blumenthal (R-CT), Dick Durbin (D-IL), Angus King (I-ME), Ben Ray Lujan (D-NM), Alex Padilla (D-CA), Adam Schiff (D-CA), Chris Van Hollen (D-MD), Peter Welch (D-VT), Michael Bennet (D-CO), and Tammy Duckworth (D-IL).\n\nSenator Rosen has worked hard to secure funding and federal support for Nevada’s emergency preparedness. In July, Senator Rosen led Senate colleagues in demanding more assistance from FEMA for wildfire prevention and response. Senator Rosen also introduced a bill to declare extreme heat as a major disaster, which would allow for more federal assistance from FEMA. Last year, Rosen helped secure $4 million in wildfire prevention funding in the Lake Tahoe Area.",
    "analysis": {
-    "headline": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted",
-    "summary": "Gas prices across the United States have fallen significantly leading up to Thanksgiving travel. The article provides a roundup of local news reports from numerous states detailing the drop in fuel prices.",
-    "overall": "The article uses a collection of local news headlines to document a widespread drop in gas prices nationwide. However, the introductory text presents a partisan political framing by directly attributing market-driven gas price changes to Donald Trump. It states political commentary as objective fact without providing broader economic context regarding global oil markets or price drivers.",
+    "headline": "Rosen Introduces Resolution Opposing Trump Administration’s Threats to Defund FEMA",
+    "summary": "Senator Jacky Rosen introduced a resolution with 11 colleagues to oppose administration proposals and funding decreases regarding FEMA. The resolution argues that shifting disaster-response responsibilities to states places an unsustainable burden on local governments.",
+    "overall": "The article effectively reports on a legislative action and includes quotes from the sponsor, but its language at times adopts the lawmaker's critical framing rather than using strictly neutral reporting terms. It characterizes administrative plans to alter disaster-response reliance as 'threats' and 'attacks.' It successfully lists the specific cosponsors and details prior funding secured by the senator.",
     "flags": [
      {
-      "quote": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted",
+      "quote": "Threats to Defund FEMA",
       "type": "headline",
-      "explanation": "The headline attributes general economic market shifts directly to a specific political figure's prediction, establishing a partisan frame before presenting factual market data.",
-      "suggestion": "Gas Prices Fall Nationwide Ahead of Thanksgiving",
-      "severity": "high"
-     },
-     {
-      "quote": "President Trump is delivering just what he promised: real relief at the pump and more money in families’ pockets this holiday season.",
-      "type": "subjective_claim",
-      "explanation": "This statement credits a political figure directly for lower fuel prices as a factual outcome, ignoring the complex global and domestic economic factors that dictate gas prices.",
-      "suggestion": "The price decline offers financial relief for drivers heading into the holiday travel season.",
-      "severity": "high"
-     },
-     {
-      "quote": "Just as President Donald J. Trump predicted , gas prices are tumbling down",
-      "type": "political_framing",
-      "explanation": "Framing routine market fluctuations as the direct realization of a politician's prediction serves to validate political narrative over neutral reporting.",
-      "suggestion": "Gas prices across the country are dropping",
+      "explanation": "The headline frames a policy proposal or memo about decreasing state reliance on FEMA as a direct threat to defund the agency entirely.",
+      "suggestion": "Plans to Alter FEMA Funding",
       "severity": "medium"
+     },
+     {
+      "quote": "attempts to defund",
+      "type": "loaded_term",
+      "explanation": "Describing plans to decrease reliance on federal disaster assistance as an attempt to 'defund' the agency uses a loaded term typically associated with completely eliminating budgets.",
+      "suggestion": "plans to restructure or reduce federal funding for",
+      "severity": "medium"
+     },
+     {
+      "quote": "Donald Trump’s attacks on such a critical agency",
+      "type": "loaded_term",
+      "explanation": "Characterizing policy memos or administrative proposals as 'attacks' adds a negative emotional judgment to standard political disagreements.",
+      "suggestion": "proposed changes to",
+      "severity": "low"
+     },
+     {
+      "quote": "Senator Rosen has worked hard to secure funding",
+      "type": "subjective_claim",
+      "explanation": "Stating that a politician 'worked hard' is a subjective judgment by the author that presents a positive portrayal of the subject's efforts.",
+      "suggestion": "Senator Rosen has introduced legislation and secured funding",
+      "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "Gas Prices Fall Nationwide Ahead of Thanksgiving",
-    "body": "Gas prices are declining across the country, with averages falling ahead of Thanksgiving. From coast to coast, prices at the pump are decreasing, with the national average falling to its lowest price in eight months after a three-week decline. As millions of Americans travel for the holiday, the price decline offers financial relief for drivers.\n\nThe drop is being felt across the country:\n\n• WBMA-TV (Birmingham, Alabama) : Birmingham gas prices drop 11.8 cents in a week\n\n• KSAZ-TV (Phoenix, Arizona) : Thanksgiving rush: 1.7 million Arizonans expected to travel as gas prices drop\n\n• KTLO (Mountain Home, Arkansas) : Arkansas gas prices see another big drop in past week\n\n• WFSB-TV (Hartford, Connecticut) : Gas prices ease in Connecticut ahead of Thanksgiving travel\n\n• Bay News 9 (Tampa, Florida) : Gas prices drop across Florida as Thanksgiving travel ramps up\n\n• WFLD-TV (Chicago, Illinois) : Gas prices drop ahead of Thanksgiving travel\n\n• WANF-TV (Atlanta, Georgia) : Georgia gas prices drop ahead of holiday travel\n\n• WGME-TV (Portland, Maine) : Gas prices continue to drop in Maine\n\n• WBZ-TV (Boston, Massachusetts) : Gas prices drop in Massachusetts ahead of holiday travel\n\n• KAAL-TV (Rochester, Minnesota) : Gas price averages continue to drop in Minnesota, Iowa\n\n• WXXV-TV (Gulfport, Mississippi) : Gas prices drop as Thanksgiving travel period approaches\n\n• Kirksville Daily Express (Kirksville, Missouri) : Missouri gas prices drop 19.3 cents per gallon ahead of Thanksgiving travel\n\n• KTVQ-TV (Billings, Montana) : Cheaper Thanksgiving road trips? Gas prices fall ahead of holiday travel\n\n• KOLN-TV (Lincoln, Nebraska) : Gas prices drop across Tri-State\n\n• KTNV-TV (Las Vegas, Nevada) : Falling gas prices bring some relief to Las Vegas drivers ahead of Thanksgiving travel\n\n• KOAT-TV (Albuquerque, New Mexico) : Gas prices down 18.6% from a month ago ahead of Thanksgiving\n\n• WGHP-TV (Greensboro, North Carolina) : Low gas prices save mountain travelers money ahead of Thanksgiving\n\n• WXIX-TV (Cincinnati, Ohio) : Drastic drop: Gas prices plummet overnight in time for Thanksgiving travel\n\n• KWTV-TV (Oklahoma City, Oklahoma) : Oklahoma City gas prices fall below $3 a gallon ahead of Thanksgiving\n\n• KOTV (Tulsa, Oklahoma) : Tulsa gas prices drop ahead of Thanksgiving, with some stations under $3 a gallon\n\n• WPVI-TV (Philadelphia, Pennsylvania) : Average gas prices in Philadelphia fall below $4 a gallon, just in time for Thanksgiving travel\n\n• WOLO-TV (Columbia, South Carolina) : Holiday gas prices falling at historic pace\n\n• Argus Leader (Sioux Falls, South Dakota) : A Thanksgiving treat in the offing: Lower gas prices\n\n• KDFW-TV (Dallas, Texas) : DFW gas prices drop below $3 ahead of Thanksgiving travel rush\n\n• KSL-TV (Salt Lake City, Utah) : Utah gas prices drop sharply over past month as economist predicts additional decline\n\n• Lynchburg Agenda (Lynchburg, Virginia) : Gas Prices Fall Across Virginia Ahead of Thanksgiving; Lynchburg Drops to $3.21\n\n• Columbia Basin Herald (Moses Lake, Washington) : Gas prices fall ahead of Thanksgiving as millions prepare to hit the road\n\n• WKBT-TV (La Crosse, Wisconsin) : Gas Prices Tumbling Down\n\n• Wyoming Tribune Eagle (Cheyenne, Wyoming) : Wyoming gas prices down nearly 18 cents in the past week"
+    "headline": "Rosen Introduces Resolution Opposing Plans to Alter FEMA Funding",
+    "body": "WASHINGTON, DC – U.S. Senator Jacky Rosen (D-NV) led a group of 11 of her colleagues in introducing a resolution opposing Donald Trump’s plans to restructure or reduce federal funding for the Federal Emergency Management Agency (FEMA) and shift disaster-response responsibility to states. The resolution came in response to an October memorandum to all FEMA employees detailing the Administrator’s plans to decrease the reliance of states on FEMA for disaster assistance. Since the start of the second Trump administration, federal funding meant for emergency response and preparedness has been cut, and FEMA has lost nearly 17 percent of its workforce. As a result, states are already being forced to carry more of the burden of disaster response themselves, in many cases beyond the capabilities of state, local, and tribal governments alone.\n\n“When natural disasters strike, it is the federal government’s responsibility to assist state and local governments in supporting hardworking families to make a full recovery,” said Senator Rosen . “As we’ve seen with wildfires in Northern Nevada and extreme heat in Southern Nevada, the frequency and severity of such natural disasters are only getting worse, making FEMA more important than ever. I’ve introduced this resolution to oppose Donald Trump’s attacks on such a critical agency, and I will continue fighting to ensure that Nevada has all the resources and funding it needs to endure natural disasters.”\n\nSenator Rosen’s resolution is cosponsored by Senators Angela Alsobrooks (D-MD), Richard Blumenthal (R-CT), Dick Durbin (D-IL), Angus King (I-ME), Ben Ray Lujan (D-NM), Alex Padilla (D-CA), Adam Schiff (D-CA), Chris Van Hollen (D-MD), Peter Welch (D-VT), Michael Bennet (D-CO), and Tammy Duckworth (D-IL).\n\nSenator Rosen has introduced legislation and secured funding for Nevada’s emergency preparedness. In July, Senator Rosen led Senate colleagues in demanding more assistance from FEMA for wildfire prevention and response. Senator Rosen also introduced a bill to declare extreme heat as a major disaster, which would allow for more federal assistance from FEMA. Last year, Rosen helped secure $4 million in wildfire prevention funding in the Lake Tahoe Area."
    },
    "check": null
   },
   {
-   "id": "s2-1795473230000",
+   "id": "s3-1795476837000",
    "topic": "Courts",
    "outlet": "The White House",
    "side": "c",
-   "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-stands-with-victims-families-as-newsom-grants-mass-clemency-to-depraved-killers/",
+   "url": "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-ensures-expeditious-enforcements-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous-crimes/",
    "when": "Mon",
-   "date": 1795473230000,
-   "article": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers\n\nNews\n\nToday, President Donald J. Trump stood with the families of murder victims to condemn Gov. Gavin Newsom’s gutless decision to wipe out the death sentences of all 548 inmates on California’s death row. Two days after the election, Newsom handed blanket clemency to child killers, serial murderers, and cop killers, and the victims’ families say they were never even told — a shameful abdication of basic responsibility and integrity that defines today’s Democrat Party.\n\n• “Face me, Gov. Newsom. Tell me Michael’s life doesn’t matter. Michael deserved a Governor who would stand with the victims, honor their justice, and respect the will of the people. You may have taken our justice, but you will never take Michael’s voice,” said Sandy Friend, whose son, Michael Lyons, was kidnapped, tortured, and brutally murdered at just 8-years-old.\n\n• “For three decades, our family lived with the understanding that the justice system’s decision would stand. Today, I stand before you outraged — outraged — that Gov. Gavin Newsom unilaterally erased that sentence,” said Marc Klaas, whose 12-year-old daughter, Polly, was abducted at knifepoint and strangled.\n\n• “Gov. Newsom, under the cloak of darkness, unilaterally makes a decision to commute the sentences of the most heinous criminals in our society. I am disgusted and frustrated. My brother did not die in vain,” said Lt. Jason Davis, whose brother was killed in the line of duty by a depraved illegal alien.\n\n• “My dad was more than a police officer. He was a loving father, a grandfather, a public servant, and a friend to many. I am incredibly proud to be his daughter, and his love, sacrifice, and legacy will stay with me forever, ” said Gloria Vega, whose father, Officer Jose “Gil” Vega, was murdered in the line of duty just months before he was set to retire.\n\nMeet the Monsters Newsom Is Fighting to Spare:\n\n• Marcus Wesson murdered nine of his own children and grandchildren — the youngest just a year old — and raped and molested his daughters and nieces inside the cult-like family he controlled for years.\n\n• Richard Allen Davis snatched 12-year-old Polly Klaas at knifepoint from a slumber party in her own home and strangled her.\n\n• Isauro Aguirre tortured 8-year-old Gabriel Fernandez for months, then beat him to death — leaving him with a fractured skull, a dozen broken ribs, and burns.\n\n• David Westerfield kidnapped 7-year-old Danielle van Dam from her own San Diego bedroom and murdered her.\n\n• Charles Ng tortured and sexually abused women on videotape at a remote Sierra foothills cabin and slaughtered 11 people — including two baby boys.\n\n• Randy Kraft murdered 16 young men, sexually mutilating them and dumping their bodies along Southern California freeways before police caught him with a dead Marine in his passenger seat.\n\n• Chester Turner raped and strangled 14 women in South Los Angeles over more than a decade, becoming the city’s most prolific serial killer.\n\n• Vincent Brothers slaughtered his wife, Joanie, her mother, and their three children — Marques, 4, Lyndsey, 2, and 6-week-old Marshall — in their Bakersfield home.\n\n• Ramon Salcido slit the throats of his daughters Sofia, 4, and Teresa, 1, then murdered his wife, her mother, her two young sisters, and a co-worker.\n\n• Cary Stayner murdered Carole Sund, her 15-year-old daughter, Juli, and 16-year-old Silvina Pelosso near Yosemite in 1999.\n\n• Luis Bracamontes , a twice-deported killer, gunned down Sacramento County Deputy Danny Oliver and Placer County Detective Michael Davis, Jr., in 2014 — then told the court he wished he had killed more.\n\n• Daniel Wozniak shot his neighbor, 26-year-old Army veteran Sam Herr, to bankroll his own wedding, dismembered his body, then lured Herr’s friend Julie Kibuishi, 23, and murdered her to frame him.\n\nThat Newsom would even consider sparing these killers tells you everything you need to know about the sickness and depravity that runs through the Democrat Party.",
+   "date": 1795476837000,
+   "article": "Fact Sheet: President Donald J. Trump Ensures Expeditious Enforcements of Capital Sentences and the Pursuit of Justice for Victims of Heinous Crimes\n\nNews\n\nENFORCING PROMPT CAPITAL SENTENCES: Today, President Donald J. Trump signed a Memorandum to pursue capital punishment for heinous federal crimes and expedite the enforcement of capital sentences.\n\n• The Memorandum directs the Attorney General to pursue Federal jurisdiction and seek the death penalty for particularly heinous and egregious Federal capital crimes including: • murder in the first degree of a minor;\n\n• murder committed in the course of rape, sexual abuse, sexual exploitation of a child, or sex trafficking; and\n\n• murder committed in the course of kidnapping or human trafficking.\n\n• This Memorandum expands the list of crimes covered by President Trump’s Day One Executive Order that directed the Attorney General to pursue Federal jurisdiction and seek the death penalty for certain federal capital crimes involving the murder of a law-enforcement officer and capital crime committed by an alien illegally present in this country.\n\n• The Memorandum directs the Attorney General to ensure that federally imposed sentences of death are carried out as expeditiously as possible, including: • prioritizing the prompt resolution of direct appeals, petitions for writs of habeas corpus, and other post-conviction proceedings;\n\n• opposing dilatory litigation tactics;\n\n• seeking expedited judicial consideration wherever appropriate; and\n\n• eliminating unnecessary administrative delays.\n\nENSURING JUSTICE IS CARRIED OUT FOR HEINOUS CRIMES: Far too often, capital sentences are delayed for years, if not decades, stalling the justice their victims’ families deserve.\n\n• A prolonged delay in carrying out a death sentence is a grave offense to the justice system that denies a victim ‘s family the closure they deserve.\n\n• Capital sentences imposed upon the worst of the worst criminals are too often frustrated by years, or even decades, of litigation.\n\n• The United States Department of Justice must take every step to ensure that those who commit the most heinous crimes promptly face the full consequences of their actions.\n\nMAKING AMERICA SAFE AGAIN: While Radical Democrat politicians want to defund the police, abolish prison, and let criminals flood the streets, President Trump has strengthened public safety, stood with law enforcement and innocent victims, and prioritized crime reduction nationwide. President Trump has made American families safer, and the numbers prove it.\n\n• The Trump Administration has achieved an unprecedented reduction in violent crime in less than two years back in office, including the largest drop in the murder rate ever recorded, saving thousands of lives. Additionally, violent crime arrests increased by 90 percent during the President’s first 20 months in office.\n\n• President Trump has made our southern border the most secure in its history, cutting the flow of drugs, human trafficking and criminal activity into the U.S, and taking hundreds of thousands of the worst of the worst criminal illegal alien drug dealers, rapists, and murderers off our streets.\n\n• President Trump deployed the National Guard to restore Law and Order to Memphis, New Orleans, and Washington, D.C., resulting in almost 80 percent less crime in those cities.\n\n• As a result of President Trump’s Tough on Crime and Back the Blue policies, last year, police officer deaths in the line of duty plummeted to the lowest level on record.\n\n• President Trump will always fight to restore law and order and deliver safer communities.",
    "analysis": {
-    "headline": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers",
-    "summary": "President Donald Trump joined families of murder victims to oppose California Governor Gavin Newsom's decision to commute the sentences of death row inmates. The article highlights testimony from victims' relatives and lists the criminal histories of several individuals on death row.",
-    "overall": "The article adopts a strongly partisan and emotionally charged tone designed to condemn Governor Newsom and the Democratic Party. While it effectively captures the grief and outrage of victims' family members, it frequently uses subjective epithets, broad political attacks, and sensationalized framing instead of offering a neutral news account.",
+    "headline": "Fact Sheet: President Donald J. Trump Ensures Expeditious Enforcements of Capital Sentences and the Pursuit of Justice for Victims of Heinous Crimes",
+    "summary": "President Donald J. Trump signed a memorandum directing the Attorney General to seek the death penalty for specific federal capital crimes and to expedite the enforcement of existing capital sentences. The document also highlights administration claims regarding public safety, violent crime reduction, and law enforcement support.",
+    "overall": "As an official government fact sheet and political release, the text naturally adopts a persuasive and promotional tone to highlight the administration's actions and statistics. It uses strong evaluative language and political framing to characterize opponents and praise its own policies. Readers should note that these claims reflect the administration's perspective rather than independent verification.",
     "flags": [
      {
-      "quote": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers",
-      "type": "headline",
-      "explanation": "The headline uses loaded descriptors like 'Depraved Killers' to provoke emotion and frame the political figures in a moral narrative rather than describing the event neutrally.",
-      "suggestion": "Trump Joins Victims' Families to Condemn Newsom's Death Row Commutations",
-      "severity": "high"
+      "quote": "Heinous Crimes",
+      "type": "loaded_term",
+      "explanation": "Describing the crimes as heinous in the headline injects emotional judgment into the title of an official policy document.",
+      "suggestion": "Federal Crimes",
+      "severity": "low"
      },
      {
-      "quote": "gutless decision",
-      "type": "loaded_term",
-      "explanation": "The word 'gutless' assigns a negative editorial judgment to the governor's action rather than reporting the fact of the policy change.",
-      "suggestion": "decision",
+      "quote": "stalling the justice their victims’ families deserve",
+      "type": "subjective_claim",
+      "explanation": "Characterizing legal appeals as a denial of deserved justice asserts a moral and legal interpretation as an absolute fact.",
+      "suggestion": "delaying the final execution of the sentences.",
       "severity": "medium"
      },
      {
-      "quote": "a shameful abdication of basic responsibility and integrity that defines today’s Democrat Party.",
+      "quote": "the worst of the worst criminals",
+      "type": "emotional_language",
+      "explanation": "This informal, highly pejorative phrase is designed to provoke strong negative feelings toward the defendants rather than maintain clinical legal neutrality.",
+      "suggestion": "convicted individuals",
+      "severity": "medium"
+     },
+     {
+      "quote": "Radical Democrat politicians want to defund the police, abolish prison, and let criminals flood the streets",
       "type": "political_framing",
-      "explanation": "This passage uses a single policy decision to make an expansive, derogatory generalization about an entire political party.",
-      "suggestion": "a move that drew strong condemnation from political opponents.",
-      "severity": "high"
-     },
-     {
-      "quote": "Meet the Monsters Newsom Is Fighting to Spare:",
-      "type": "sensationalism",
-      "explanation": "Using the term 'Monsters' relies on dehumanizing and dramatic language meant to evoke disgust rather than providing an objective heading.",
-      "suggestion": "Notable Inmates Affected by the Commutations:",
-      "severity": "high"
-     },
-     {
-      "quote": "That Newsom would even consider sparing these killers tells you everything you need to know about the sickness and depravity that runs through the Democrat Party.",
-      "type": "subjective_claim",
-      "explanation": "The author presents their personal conclusion regarding a political party's character as a proven fact.",
+      "explanation": "This passage uses partisan rhetoric and sweeping generalizations to characterize political opponents, which falls outside standard neutral reporting of policy facts.",
       "suggestion": "",
       "severity": "high"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "Trump Joins Victims' Families to Condemn Newsom's Death Row Commutations",
-    "body": "Today, President Donald J. Trump stood with the families of murder victims to condemn Gov. Gavin Newsom’s decision to change the death sentences of all 548 inmates on California’s death row. Two days after the election, Newsom granted clemency to the inmates, and the victims’ families say they were not informed, a move that drew strong condemnation from political opponents.\n\n• \"Face me, Gov. Newsom. Tell me Michael’s life doesn’t matter. Michael deserved a Governor who would stand with the victims, honor their justice, and respect the will of the people. You may have taken our justice, but you will never take Michael’s voice,\" said Sandy Friend, whose son, Michael Lyons, was kidnapped, tortured, and murdered at just 8-years-old.\n\n• \"For three decades, our family lived with the understanding that the justice system’s decision would stand. Today, I stand before you outraged — outraged — that Gov. Gavin Newsom unilaterally erased that sentence,\" said Marc Klaas, whose 12-year-old daughter, Polly, was abducted at knifepoint and strangled.\n\n• \"Gov. Newsom, under the cloak of darkness, unilaterally makes a decision to commute the sentences of the most serious criminals in our society. I am disgusted and frustrated. My brother did not die in vain,\" said Lt. Jason Davis, whose brother was killed in the line of duty by an undocumented immigrant.\n\n• \"My dad was more than a police officer. He was a loving father, a grandfather, a public servant, and a friend to many. I am incredibly proud to be his daughter, and his love, sacrifice, and legacy will stay with me forever,\" said Gloria Vega, whose father, Officer Jose “Gil” Vega, was murdered in the line of duty just months before he was set to retire.\n\nNotable Inmates Affected by the Commutations:\n\n• Marcus Wesson murdered nine of his own children and grandchildren — the youngest just a year old — and assaulted his daughters and nieces inside the group he controlled for years.\n\n• Richard Allen Davis snatched 12-year-old Polly Klaas at knifepoint from a slumber party in her own home and strangled her.\n\n• Isauro Aguirre tortured 8-year-old Gabriel Fernandez for months, then beat him to death — leaving him with a fractured skull, a dozen broken ribs, and burns.\n\n• David Westerfield kidnapped 7-year-old Danielle van Dam from her own San Diego bedroom and murdered her.\n\n• Charles Ng tortured and abused women on videotape at a remote Sierra foothills cabin and killed 11 people — including two baby boys.\n\n• Randy Kraft murdered 16 young men, mutilated them and dumped their bodies along Southern California freeways before police caught him with a dead Marine in his passenger seat.\n\n• Chester Turner raped and strangled 14 women in South Los Angeles over more than a decade, becoming the city’s most prolific serial killer.\n\n• Vincent Brothers killed his wife, Joanie, her mother, and their three children — Marques, 4, Lyndsey, 2, and 6-week-old Marshall — in their Bakersfield home.\n\n• Ramon Salcido slit the throats of his daughters Sofia, 4, and Teresa, 1, then murdered his wife, her mother, her two young sisters, and a co-worker.\n\n• Cary Stayner murdered Carole Sund, her 15-year-old daughter, Juli, and 16-year-old Silvina Pelosso near Yosemite in 1999.\n\n• Luis Bracamontes, a twice-deported killer, gunned down Sacramento County Deputy Danny Oliver and Placer County Detective Michael Davis, Jr., in 2014 — then told the court he wished he had killed more.\n\n• Daniel Wozniak shot his neighbor, 26-year-old Army veteran Sam Herr, to bankroll his own wedding, dismembered his body, then lured Herr’s friend Julie Kibuishi, 23, and murdered her to frame him.\n\nCritics argue that Newsom's decision to commute these sentences demonstrates poor judgment and a disregard for public safety."
-   },
-   "check": null
-  },
-  {
-   "id": "s3-1795616997000",
-   "topic": "Health Care",
-   "outlet": "Sen. Michael Bennet (D-Colo.)",
-   "side": "a",
-   "url": "https://www.bennet.senate.gov/2026/11/25/bennet-blumenthal-murray-schumer-takano-join-more-than-200-democrats-in-fight-to-overturn-the-trump-administrations-draconian-abortion-ban-at-va/",
-   "when": "Wed",
-   "date": 1795616997000,
-   "article": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Fight to Overturn the Trump Administration’s Draconian Abortion Ban at VA\n\nMore than 200 Senate and House Democrats filed an amicus brief challenging the Trump Department of Veterans Affairs ban on abortion care for veterans\n\nDenver — Colorado U.S. Senator Michael Bennet joined Senators Richard Blumenthal (D-Conn.), Patty Murray (D-Wash.), Democratic Leader Chuck Schumer (D-N.Y.), Mark Takano (D-Calif.), and more than 200 Senate and House Democrats in filing an amicus brief to Minority Veterans of America v. Secretary of Veterans Affairs , a lawsuit challenging the Trump Administration’s abortion ban at the U.S. Department of Veterans Affairs (VA).\n\nThe lawsuit, pending before the U.S. Court of Appeals for the Federal Circuit, seeks to overturn the VA’s 2025 ban on abortion care and counseling. In the brief, the lawmakers argue the Trump Administration’s policy banning abortion counseling and abortion care in almost all cases rests on a flawed legal premise.\n\n“VA’s Final Rule rests on a faulty interpretation of federal law that has significant negative consequences for our nation’s veterans. The issues presented in this case potentially reach roughly 462,000 women veterans of reproductive age who are enrolled in VA health care, along with an estimated 112,000 women of reproductive age enrolled in the Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA),” wrote the lawmakers.\n\n“For them, the Final Rule means a VA physician is prohibited from discussing the full range of a patient’s options during a pregnancy, prohibited from providing the full range of health care available to pregnant women, and is prohibited from intervening when a pregnancy threatens the patient’s health or is the result of rape or incest,” continued the lawmakers.\n\nVA’s abortion ban, implemented by the Trump Administration in December 2025, prohibits abortion counseling and care for veterans and CHAMPVA beneficiaries — even in cases of rape, incest, or if a veteran’s health is endangered. The lawmakers argue in the brief that the VA’s erroneous interpretation of federal law means these women now cannot receive abortion care or counseling even in the most harrowing circumstances. They also argue the Veterans’ Health Care Eligibility Reform Act of 1996 allows the VA to provide any medical services the Secretary “determines to be needed” and that the Veterans Health Care Act of 1992, which the VA used to justify its abortion ban, does not restrict the Secretary’s authority to add abortion care to its medical benefits package.\n\nAll 47 Democratic Senators signed the amicus brief, which 165 Democratic U.S. House Representatives also signed.\n\nIn March 2026, all present Democratic Senators voted in support of the Congressional Review Act (CRA) resolution to overturn the Trump Administration’s policy ending abortion counseling entirely and abortion care for veterans in cases of rape, incest, or health endangerment. Bennet co-sponsored this CRA resolution, which is an oversight tool Congress can use to overturn final rules issued by federal agencies with a simple majority vote. Republicans blocked the CRA resolution, leaving VA’s abortion ban in place.\n\nIn September 2022, the VA began to offer abortion counseling to all pregnant veterans and CHAMPVA beneficiaries, and abortion care in cases of rape, incest, or life or health endangerment of the veteran or CHAMPVA beneficiary. This was in response to the Dobbs v. Jackson Women’s Health Organization ruling, which created urgent risks to the lives and health of pregnant veterans and CHAMPVA beneficiaries in states that banned or otherwise severely restricted access to abortion. The Trump VA’s dangerous abortion ban means that veterans nationwide now face those same risks.\n\nMore than 462,000 veterans of reproductive age are enrolled in VA health care, and more than 112,000 women of reproductive age are enrolled in CHAMPVA. More than half of these women live in states that have enacted abortion bans or restrictions.\n\nBennet has worked tirelessly with Colorado’s military community to ensure veterans can access reproductive care. In January 2026, Bennet joined his Democratic colleagues on the Senate Veterans Affairs Committee to introduce the aforementioned CRA resolution to overturn the Trump Administration’s final rule that eliminates veterans’ and their families’ access to abortion care. In May 2023, Bennet introduced the Protecting Service Members and Military Families’ Access to Health Care Act to codify the Department of Defense’s February 2023 policy that ensures servicemembers and their families can access non-covered reproductive health care, including abortion services and Assisted Reproductive Technology like in vitro fertilization, regardless of the state in which they are stationed. In March 2023, Bennet wrote a CNN op-ed urging President Biden to defend the reproductive rights of women serving in the military by accounting for access to abortion care in basing decisions.\n\nThe text of the amicus brief is available HERE .",
-   "analysis": {
-    "headline": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Fight to Overturn the Trump Administration’s Draconian Abortion Ban at VA",
-    "summary": "More than 200 Democratic lawmakers filed an amicus brief challenging the Department of Veterans Affairs' recent rule prohibiting abortion care and counseling. The lawmakers argue that the policy relies on a flawed legal interpretation and harms thousands of women veterans of reproductive age.",
-    "overall": "The article is written from the perspective of supporting Democratic lawmakers, frequently adopting their framing and descriptive language regarding the VA's policy. While it clearly explains the legal and political actions taken by Democrats, it uses strong adjectives like 'draconian' and 'dangerous' in the author's voice rather than strictly attributing those characterizations to the lawmakers. However, it does accurately outline the underlying timeline, lawsuit details, and legislative history.",
-    "flags": [
+     },
      {
-      "quote": "Draconian Abortion Ban",
-      "type": "loaded_term",
-      "explanation": "Describing the policy as draconian in the headline introduces a strong value judgment from the publication.",
-      "suggestion": "Abortion Ban",
+      "quote": "unprecedented reduction in violent crime",
+      "type": "subjective_claim",
+      "explanation": "Presenting complex crime statistics as an unprecedented success without independent context or citation asks the reader to accept the administration's interpretation unquestioningly.",
+      "suggestion": "a reported reduction in violent crime",
       "severity": "medium"
+     },
+     {
+      "quote": "the worst of the worst criminal illegal alien drug dealers, rapists, and murderers",
+      "type": "sensationalism",
+      "explanation": "Stacking multiple loaded descriptors creates an emotionally charged image that goes beyond standard administrative summaries.",
+      "suggestion": "certain undocumented individuals convicted of serious crimes",
+      "severity": "high"
      }
     ]
    },
    "rewrite": {
-    "headline": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Challenge to Trump Administration’s Abortion Ban at VA",
-    "body": "More than 200 Senate and House Democrats filed an amicus brief challenging the Trump Department of Veterans Affairs ban on abortion care for veterans.\n\nDenver — Colorado U.S. Senator Michael Bennet joined Senators Richard Blumenthal (D-Conn.), Patty Murray (D-Wash.), Democratic Leader Chuck Schumer (D-N.Y.), Mark Takano (D-Calif.), and more than 200 Senate and House Democrats in filing an amicus brief to Minority Veterans of America v. Secretary of Veterans Affairs , a lawsuit challenging the Trump Administration’s abortion ban at the U.S. Department of Veterans Affairs (VA).\n\nThe lawsuit, pending before the U.S. Court of Appeals for the Federal Circuit, seeks to overturn the VA’s 2025 ban on abortion care and counseling. In the brief, the lawmakers argue the Trump Administration’s policy banning abortion counseling and abortion care in almost all cases rests on a flawed legal premise.\n\n“VA’s Final Rule rests on a faulty interpretation of federal law that has significant negative consequences for our nation’s veterans. The issues presented in this case potentially reach roughly 462,000 women veterans of reproductive age who are enrolled in VA health care, along with an estimated 112,000 women of reproductive age enrolled in the Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA),” wrote the lawmakers.\n\n“For them, the Final Rule means a VA physician is prohibited from discussing the full range of a patient’s options during a pregnancy, prohibited from providing the full range of health care available to pregnant women, and is prohibited from intervening when a pregnancy threatens the patient’s health or is the result of rape or incest,” continued the lawmakers.\n\nVA’s abortion ban, implemented by the Trump Administration in December 2025, prohibits abortion counseling and care for veterans and CHAMPVA beneficiaries — even in cases of rape, incest, or if a veteran’s health is endangered. The lawmakers argue in the brief that the VA’s interpretation of federal law means these women now cannot receive abortion care or counseling in these circumstances. They also argue the Veterans’ Health Care Eligibility Reform Act of 1996 allows the VA to provide any medical services the Secretary “determines to be needed” and that the Veterans Health Care Act of 1992, which the VA used to justify its abortion ban, does not restrict the Secretary’s authority to add abortion care to its medical benefits package.\n\nAll 47 Democratic Senators signed the amicus brief, which 165 Democratic U.S. House Representatives also signed.\n\nIn March 2026, all present Democratic Senators voted in support of the Congressional Review Act (CRA) resolution to overturn the Trump Administration’s policy ending abortion counseling entirely and abortion care for veterans in cases of rape, incest, or health endangerment. Bennet co-sponsored this CRA resolution, which is an oversight tool Congress can use to overturn final rules issued by federal agencies with a simple majority vote. Republicans blocked the CRA resolution, leaving VA’s abortion ban in place.\n\nIn September 2022, the VA began to offer abortion counseling to all pregnant veterans and CHAMPVA beneficiaries, and abortion care in cases of rape, incest, or life or health endangerment of the veteran or CHAMPVA beneficiary. This was in response to the Dobbs v. Jackson Women’s Health Organization ruling, which affected access to abortion in states that banned or otherwise restricted access to the procedure. The Trump VA’s abortion ban means that veterans nationwide now face restrictions on those services.\n\nMore than 462,000 veterans of reproductive age are enrolled in VA health care, and more than 112,000 women of reproductive age are enrolled in CHAMPVA. More than half of these women live in states that have enacted abortion bans or restrictions.\n\nBennet has worked with Colorado’s military community regarding veterans' access to reproductive care. In January 2026, Bennet joined his Democratic colleagues on the Senate Veterans Affairs Committee to introduce the aforementioned CRA resolution to overturn the Trump Administration’s final rule that eliminates veterans’ and their families’ access to abortion care. In May 2023, Bennet introduced the Protecting Service Members and Military Families’ Access to Health Care Act to codify the Department of Defense’s February 2023 policy that ensures servicemembers and their families can access non-covered reproductive health care, including abortion services and Assisted Reproductive Technology like in vitro fertilization, regardless of the state in which they are stationed. In March 2023, Bennet wrote a CNN op-ed urging President Biden to defend the reproductive rights of women serving in the military by accounting for access to abortion care in basing decisions.\n\nThe text of the amicus brief is available HERE ."
+    "headline": "Fact Sheet: President Donald J. Trump Directs Prompt Enforcement of Capital Sentences",
+    "body": "News\n\nENFORCING PROMPT CAPITAL SENTENCES: Today, President Donald J. Trump signed a Memorandum to pursue capital punishment for federal crimes and expedite the enforcement of capital sentences.\n\n• The Memorandum directs the Attorney General to pursue Federal jurisdiction and seek the death penalty for Federal capital crimes including: • murder in the first degree of a minor;\n\n• murder committed in the course of rape, sexual abuse, sexual exploitation of a child, or sex trafficking; and\n\n• murder committed in the course of kidnapping or human trafficking.\n\n• This Memorandum expands the list of crimes covered by President Trump’s Day One Executive Order that directed the Attorney General to pursue Federal jurisdiction and seek the death penalty for certain federal capital crimes involving the murder of a law-enforcement officer and capital crime committed by an alien illegally present in this country.\n\n• The Memorandum directs the Attorney General to ensure that federally imposed sentences of death are carried out as expeditiously as possible, including: • prioritizing the prompt resolution of direct appeals, petitions for writs of habeas corpus, and other post-conviction proceedings;\n\n• opposing dilatory litigation tactics;\n\n• seeking expedited judicial consideration wherever appropriate; and\n\n• eliminating unnecessary administrative delays.\n\nENSURING THE ENFORCEMENT OF SENTENCES: Capital sentences are often delayed for years, or decades, delaying the final execution of the sentences.\n\n• A prolonged delay in carrying out a death sentence affects the timeline of the legal process regarding a victim's family and closure.\n\n• Capital sentences imposed upon convicted individuals are often extended by years, or even decades, of litigation.\n\n• The United States Department of Justice must take steps to ensure that those who commit these crimes face the consequences of their actions.\n\nMAKING AMERICA SAFE AGAIN: While some political figures advocate for different law enforcement policies, President Trump has implemented measures regarding public safety, law enforcement support, and crime reduction nationwide. The administration states that these policies have affected public safety metrics.\n\n• The Trump Administration reports a reduction in violent crime in less than two years back in office, including a recorded drop in the murder rate. Additionally, violent crime arrests increased by 90 percent during the President’s first 20 months in office.\n\n• President Trump has focused on border security measures intended to reduce the flow of drugs, human trafficking, and criminal activity into the U.S., and removed certain undocumented individuals convicted of serious crimes from the country.\n\n• President Trump deployed the National Guard to Memphis, New Orleans, and Washington, D.C., resulting in reported lower crime rates in those cities.\n\n• Citing the administration's policies, police officer deaths in the line of duty reached a lower level last year.\n\n• President Trump continues to support law enforcement and community safety initiatives."
    },
    "check": null
   },
   {
-   "id": "s4-1795622635000",
-   "topic": "Taxes",
+   "id": "s4-1795558267000",
+   "topic": "Economy",
    "outlet": "House Ways and Means Republicans",
    "side": "c",
-   "url": "https://waysandmeans.house.gov/2026/11/25/republican-tax-relief-is-helping-working-families-fight-high-prices-and-growing-americas-economy/",
-   "when": "Wed",
-   "date": 1795622635000,
-   "article": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy\n\nWASHINGTON, D.C. – Ways and Means Committee Chairman Jason Smith (MO-08) issued the following statement after the release of the October 2026 reading of the Personal Consumption Expenditures (PCE) price index, showing core inflation at 3.3 percent, and the second estimate of Q3 2026 gross domestic product (GDP), showing GDP grew at 4.3 percent on an annualized basis:\n\n“Today’s news that the economy grew even faster than the so-called experts predicted is continued proof that President Trump’s and Republicans’ policies are helping Americans recover from the inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree. As Americans gather with their families for Thanksgiving, they are still paying the price for those policies that sparked the worst inflation crisis in a generation. Prices remain too high, and families feel that squeeze every time they go to the grocery store or pay their bills. Republicans answered the need for relief by protecting American workers and lowering taxes for working families and small businesses.\n\n“Delivery drivers and warehouse workers putting in long hours during the holiday rush are keeping more of their overtime pay. Servers and bartenders are keeping more tips on one of the busiest nights of the year. Seniors are keeping more of the Social Security benefits they earned through the new $6,000 deduction. Small businesses heading into their busiest season are keeping more of what they earn because Republicans made the 20 percent small business deduction permanent. All told, 97 percent of filers got a tax cut this year that will help cover both the everyday and holiday expenses. Republicans are the party of the working class, and we will fight efforts to return to the policies that caused the inflation crisis in the first place.”",
+   "url": "https://waysandmeans.house.gov/2026/11/24/ways-and-means-legislation-signed-into-law-to-crack-down-on-counterfeit-goods/",
+   "when": "Tue",
+   "date": 1795558267000,
+   "article": "Ways and Means Legislation Signed into Law to Crack Down on Counterfeit Goods\n\nWASHINGTON, D.C. — American workers, families, and businesses will have stronger protections against the importation of fake and pirated goods under bipartisan legislation advanced by the Ways and Means Committee and now signed into law by President Trump. The Counterfeit Notification Act (H.R. 4930), introduced by Representative Blake Moore (UT-01), gives U.S. Customs and Border Protection (CBP) explicit authority to share critical information about suspected counterfeit shipments with the businesses that can help identify fake products and stop them from reaching consumers, such as U.S. innovators who have developed safe products and trusted brands. Previously, CBP lacked certainty about what information it could share with outside partners, limiting the agency’s ability to harness the expertise of American businesses to identify counterfeit goods coming into our country that rip off consumers and hurt American workers.\n\nWays and Means Committee Chairman Jason Smith (MO-08) issued the following statement:\n\n“American workers and businesses should not have to compete against foreign criminals flooding our markets with cheap knockoffs, stealing American ideas, and ripping off consumers. Counterfeit goods rob American inventors of their hard work, threaten American jobs, and can put dangerous products in the hands of unsuspecting American families. For years, CBP has asked for clear authority to share information with the American businesses that can help identify fake products and keep them out of our markets. The Counterfeit Notification Act delivers clear authority to CBP officials so they can utilize the expertise of American businesses to catch counterfeiters and stop fraudulent goods from entering our country. Securing our ports of entry and standing up for the American innovators and workers who power our economy has long been a priority of the Ways and Means Committee and this Congress. Thanks to Representative Moore’s leadership and President Trump’s commitment to protecting Americans by signing this legislation into law, CBP can partner with American businesses in the fight against counterfeit goods.”\n\nRepresentative Blake Moore (UT-01) issued the following statement:\n\n“I am thrilled to see my bill, the Counterfeit Notification Act, signed into law. This bill gives CBP additional authority to stop counterfeit and pirated imports from making their way into the United States, protecting American businesses from counterfeiters, IP thieves, and black-market traders. I am proud to have worked with my Ways and Means colleagues, Representatives Adrian Smith and Brad Schneider, and Senators Grassley and Hassan to get this bill across the finish line.”\n\nThe bill passed the Ways and Means Committee by a vote of 40 to 0, passed the House by voice vote, and passed the Senate by unanimous consent.\n\nCounterfeit Notification Act (H.R. 4930):\n\n• In FY 2025, CBP seized nearly 79 million counterfeit products. The products would have been worth $7.3 billion had they been genuine.\n\n• The law expands the information CBP can share with relevant, trusted stakeholders to include images of suspected counterfeit products and their packaging, shipping labels, tracking numbers, and invoices – details that help trace counterfeit goods back to their source.\n\n• The law expands who can receive that information to include intellectual property rights holders, e-commerce platforms, and shipping carriers. These partners can help CBP confirm whether a shipment is legitimate and remove counterfeit products from American supply chains sooner.\n\nRead a fact sheet on the bill here .\n\nREAD: Innovators, Educators, Vulnerable Americans, Taxpayers, Faith Leaders, and Whistleblowers Receive Critical Relief and Support Under House-Approved Ways and Means Legislation\n\nREAD: Ways and Means Advances America’s Strategic Interests in Africa and Haiti, Expands Medicare Coverage, Fights Fraud, Strengthens Taxpayer Rights\n\nREAD: Chairman Smith Opening Statement: Bipartisan Legislation Offers Targeted Solutions for Real Problems Faced By Real Americans",
    "analysis": {
-    "headline": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy",
-    "summary": "This press release from House Ways and Means Committee Chairman Jason Smith argues that recent economic data showing GDP growth and ongoing inflation validate Republican tax and economic policies. It highlights specific tax provisions as vital relief for workers and small businesses facing high living costs.",
-    "overall": "The article uses strong partisan framing to attribute positive economic indicators entirely to one party's policies while blaming political opponents for ongoing economic challenges. It blends factual references to government economic data with partisan rhetoric and subjective claims about political intent. Readers should recognize this text is an official political statement designed to promote a specific legislative agenda rather than an objective news report.",
+    "headline": "Ways and Means Legislation Signed into Law to Crack Down on Counterfeit Goods",
+    "summary": "President Trump has signed the bipartisan Counterfeit Notification Act into law, granting U.S. Customs and Border Protection explicit authority to share information regarding suspected counterfeit shipments with outside businesses and stakeholders. The legislation passed with overwhelming bipartisan support in both chambers of Congress to help prevent fake products from entering the American market.",
+    "overall": "The article reports clearly on the passage and details of the Counterfeit Notification Act using official statements and factual statistics. While it relies heavily on supportive quotes from the bill's proponents, this reflects the unanimous bipartisan nature of the legislation's passage. The tone remains informative throughout, accurately outlining the mechanisms of the new law.",
     "flags": [
      {
-      "quote": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy",
-      "type": "headline",
-      "explanation": "The headline presents a political claim as an established fact before the reader even sees the supporting evidence.",
-      "suggestion": "Ways and Means Committee Attributes Economic Growth and Lower Prices to Republican Tax Policies",
-      "severity": "medium"
-     },
-     {
-      "quote": "so-called experts",
-      "type": "loaded_term",
-      "explanation": "Using quotation marks around experts diminishes their credibility and creates an adversarial tone.",
-      "suggestion": "forecasters",
+      "quote": "rip off consumers and hurt American workers",
+      "type": "emotional_language",
+      "explanation": "Colloquial and emotionally charged phrasing is used to describe the economic impact of counterfeit goods, reinforcing the article's supportive stance.",
+      "suggestion": "disadvantage consumers and negatively impact American workers",
       "severity": "low"
      },
      {
-      "quote": "inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree",
-      "type": "political_framing",
-      "explanation": "This phrasing attributes complex global economic phenomena entirely to the political opposition, presenting a contested political interpretation as absolute fact.",
-      "suggestion": "inflationary pressures experienced during the previous administration",
-      "severity": "high"
-     },
-     {
-      "quote": "Republicans are the party of the working class",
-      "type": "subjective_claim",
-      "explanation": "This is a political slogan and subjective assertion rather than a verifiable factual claim.",
+      "quote": "foreign criminals flooding our markets with cheap knockoffs, stealing American ideas, and ripping off consumers.",
+      "type": "emotional_language",
+      "explanation": "This quote from Chairman Jason Smith uses strong, evocative language to characterize those behind counterfeit goods, heightening the emotional stakes for the reader.",
       "suggestion": "",
       "severity": "medium"
+     },
+     {
+      "quote": "I am thrilled to see my bill",
+      "type": "subjective_claim",
+      "explanation": "Representative Blake Moore expresses personal excitement over his legislation, which is standard for a press release-style statement included in the reporting.",
+      "suggestion": "",
+      "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "Ways and Means Committee Attributes Economic Growth and Lower Prices to Republican Tax Policies",
-    "body": "WASHINGTON, D.C. – Ways and Means Committee Chairman Jason Smith (MO-08) issued the following statement after the release of the October 2026 reading of the Personal Consumption Expenditures (PCE) price index, showing core inflation at 3.3 percent, and the second estimate of Q3 2026 gross domestic product (GDP), showing GDP grew at 4.3 percent on an annualized basis:\n\n“Today’s news that the economy grew even faster than the forecasters predicted is continued proof that President Trump’s and Republicans’ policies are helping Americans recover from the inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree. As Americans gather with their families for Thanksgiving, they are still paying the price for those policies that sparked the worst inflation crisis in a generation. Prices remain too high, and families feel that squeeze every time they go to the grocery store or pay their bills. Republicans answered the need for relief by protecting American workers and lowering taxes for working families and small businesses.\n\n“Delivery drivers and warehouse workers putting in long hours during the holiday rush are keeping more of their overtime pay. Servers and bartenders are keeping more tips on one of the busiest nights of the year. Seniors are keeping more of the Social Security benefits they earned through the new $6,000 deduction. Small businesses heading into their busiest season are keeping more of what they earn because Republicans made the 20 percent small business deduction permanent. All told, 97 percent of filers got a tax cut this year that will help cover both the everyday and holiday expenses. Republicans are the party of the working class, and we will fight efforts to return to the policies that caused the inflation crisis in the first place.”"
+    "headline": "Ways and Means Legislation Signed into Law Concerning Counterfeit Goods",
+    "body": "WASHINGTON, D.C. — American workers, families, and businesses will have stronger protections against the importation of fake and pirated goods under bipartisan legislation advanced by the Ways and Means Committee and now signed into law by President Trump. The Counterfeit Notification Act (H.R. 4930), introduced by Representative Blake Moore (UT-01), gives U.S. Customs and Border Protection (CBP) explicit authority to share information about suspected counterfeit shipments with the businesses that can help identify fake products and stop them from reaching consumers, such as U.S. innovators who have developed safe products and trusted brands. Previously, CBP lacked certainty about what information it could share with outside partners, limiting the agency’s ability to harness the expertise of American businesses to identify counterfeit goods coming into the country that disadvantage consumers and negatively impact American workers.\n\nWays and Means Committee Chairman Jason Smith (MO-08) issued the following statement:\n\n“American workers and businesses should not have to compete against foreign criminals flooding our markets with cheap knockoffs, stealing American ideas, and ripping off consumers. Counterfeit goods rob American inventors of their hard work, threaten American jobs, and can put dangerous products in the hands of unsuspecting American families. For years, CBP has asked for clear authority to share information with the American businesses that can help identify fake products and keep them out of our markets. The Counterfeit Notification Act delivers clear authority to CBP officials so they can utilize the expertise of American businesses to catch counterfeiters and stop fraudulent goods from entering our country. Securing our ports of entry and standing up for the American innovators and workers who power our economy has long been a priority of the Ways and Means Committee and this Congress. Thanks to Representative Moore’s leadership and President Trump’s commitment to protecting Americans by signing this legislation into law, CBP can partner with American businesses in the fight against counterfeit goods.”\n\nRepresentative Blake Moore (UT-01) issued the following statement:\n\n“I am thrilled to see my bill, the Counterfeit Notification Act, signed into law. This bill gives CBP additional authority to stop counterfeit and pirated imports from making their way into the United States, protecting American businesses from counterfeiters, IP thieves, and black-market traders. I am proud to have worked with my Ways and Means colleagues, Representatives Adrian Smith and Brad Schneider, and Senators Grassley and Hassan to get this bill across the finish line.”\n\nThe bill passed the Ways and Means Committee by a vote of 40 to 0, passed the House by voice vote, and passed the Senate by unanimous consent.\n\nCounterfeit Notification Act (H.R. 4930):\n\nIn FY 2025, CBP seized nearly 79 million counterfeit products. The products would have been worth $7.3 billion had they been genuine.\n\nThe law expands the information CBP can share with relevant stakeholders to include images of suspected counterfeit products and their packaging, shipping labels, tracking numbers, and invoices – details that help trace counterfeit goods back to their source.\n\nThe law expands who can receive that information to include intellectual property rights holders, e-commerce platforms, and shipping carriers. These partners can help CBP confirm whether a shipment is legitimate and remove counterfeit products from American supply chains sooner.\n\nRead a fact sheet on the bill here.\n\nREAD: Innovators, Educators, Vulnerable Americans, Taxpayers, Faith Leaders, and Whistleblowers Receive Relief and Support Under House-Approved Ways and Means Legislation\n\nREAD: Ways and Means Advances America’s Strategic Interests in Africa and Haiti, Expands Medicare Coverage, Fights Fraud, Strengthens Taxpayer Rights\n\nREAD: Chairman Smith Opening Statement: Bipartisan Legislation Offers Solutions for Problems Addressed by the Committee"
    },
    "check": null
   },
   {
-   "id": "s5-1795622345000",
-   "topic": "Consumer Protection",
-   "outlet": "Sen. Jeff Merkley (D-Ore.)",
+   "id": "s5-1795450723000",
+   "topic": "World",
+   "outlet": "Sen. Kirsten Gillibrand (D-N.Y.)",
    "side": "a",
-   "url": "https://www.merkley.senate.gov/merkley-wyden-call-for-airline-passenger-bill-of-rights-to-protect-consumers-increase-airfare-transparency/",
-   "when": "Wed",
-   "date": 1795622345000,
-   "article": "Merkley, Wyden Call for Airline Passenger Bill of Rights to Protect Consumers & Increase Airfare Transparency\n\nWASHINGTON, D.C. – Oregon’s U.S. Senators Jeff Merkley and Ron Wyden put their support behind the Airline Passengers’ Bill of Rights , comprehensive legislation to expand protections for airline travelers. Led by Sens. Richard Blumenthal (D-CT) and Edward J. Markey (D-MA), the Airline Passengers’ Bill of Rights would ensure that airlines provide passengers with fair compensation, refunds, and recourse in the event of airline-caused flight delays and cancellations, require airlines to pay at least $1,350 to passengers denied boarding as a result of an oversold flight, mandate airlines to immediately refund bag fees for damaged or lost bags, and increase ticket price transparency.\n\n“As Americans rely on airlines to visit family for the holidays, travelers need strong consumer protections to make sure their journey matches the experience they expect,” said Merkley. “The Airline Passengers’ Bill of Rights is common-sense and sets clear rules for passengers when airlines cause flight delays and missed flights.”\n\n“During this holiday travel season and throughout the entire year, airline passengers deserve airtight consumer protections,” Wyden said. “By establishing this much-needed passenger bill of rights, this legislation would set those long-overdue standards that ensure fair treatment whenever people book their flights and those trips end up delayed or canceled.”\n\nBefore President Trump took office, the aviation industry was already struggling to satisfy the needs of American air travelers. In 2024, nearly one in four U.S. passengers experienced a flight delay or cancellation. In 2025, this trend continued and worsened. According to a survey of travelers who experienced significant disruptions in 2025, 42 percent incurred an out-of-pocket expense that was not reimbursed, 62 percent said they lost meaningful time, and 50 percent experienced additional stress or anxiety. Now, in 2026, passengers are continuing to face historic levels of delays and cancellations, especially in the aftermath of the November 13 FAA ground stop.\n\n“Air travel is more expensive and chaotic than ever. To make matters worse, the Trump Administration has prioritized airlines’ bottom line over consumers, rolling back consumer protections to make it easier for airlines to hide the true cost of airfare and harder to compensate passengers for cancellations and delays,” said Blumenthal. “My new report documents how actions like these are costing consumers time and money. These findings make the case for my Airline Passengers’ Bill of Rights to restore sanity to the skies and make air travel more predictable, affordable, and comfortable.”\n\n“Every day airlines find new ways to charge passengers for more while delivering less,” said Markey. “The Trump Administration’s answer is to launch a war that spiked plane ticket prices and to roll back consumer protections for flyers. The Airline Passenger Bill of Rights charts out a better future where working families can actually afford air travel and expect a hassle-free experience.”\n\nThe Airline Passengers’ Bill of Rights would:\n\n• Require airlines to refund tickets and compensate passengers for delays and cancellations caused by the airlines\n\n• Provide compensation for involuntary denied boarding\n\n• Stop airlines from endangering safety by shrinking seats\n\n• Bolster the transparency of passengers’ rights\n\n• Protect basic humanity on planes\n\n• Ground sky-high nickel-and-dime fees and increasing ticket price transparency\n\n• Restore consumers’ rights to pursue claims against airlines\n\n• Bolster Department of Transportation’s enforcement against the airline industry; and\n\n• Address the lack of meaningful competition in the airline industry.\n\nBill text of the Airline Passengers’ Bill of Rights is available here .",
+   "url": "https://www.gillibrand.senate.gov/news/press/release/gillibrand-jensen-huang-owes-americans-answers-must-testify/",
+   "when": "Mon",
+   "date": 1795450723000,
+   "article": "Gillibrand: Jensen Huang Owes Americans Answers, Must Testify\n\nGILLIBRAND: “Jensen Huang Must Answer To The American People About His Proximity To A Suspected Chinese Intelligence Operative And The Whereabouts Of Billions In Advanced AI Chips.”\n\nToday, U.S. Senator Kirsten Gillibrand, member of the Senate Intelligence and Armed Services Committees, released the following statement in response to Jensen Huang being reinstated as president, CEO, and board director of Nvidia:\n\n“A boardroom vote does not resolve a national security risk. Nvidia’s board may answer to shareholders, but Jensen Huang must answer to the American people about his proximity to a suspected Chinese intelligence operative and the whereabouts of billions in advanced AI chips.\n\n“Mr. Huang and Nvidia’s directors must testify to Congress publicly and under oath. I will continue to advocate bipartisan legislation to keep America’s most critical technology out of the CCP’s hands.”",
    "analysis": {
-    "headline": "Merkley, Wyden Call for Airline Passenger Bill of Rights to Protect Consumers & Increase Airfare Transparency",
-    "summary": "Oregon U.S. Senators Jeff Merkley and Ron Wyden have joined other lawmakers in supporting the Airline Passengers’ Bill of Rights legislation. The proposed bill aims to increase transparency, mandate compensation for delays and cancellations, and establish stricter regulations for the airline industry.",
-    "overall": "The article presents the details of the proposed legislation primarily through the perspective of supporting lawmakers, incorporating strong promotional and critical language from their statements. While it clearly outlines the provisions of the bill, it does not include perspectives from the airline industry or opposing lawmakers to balance the critique of the administration and carriers.",
+    "headline": "Gillibrand: Jensen Huang Owes Americans Answers, Must Testify",
+    "summary": "Senator Kirsten Gillibrand issued a statement demanding that Nvidia CEO Jensen Huang testify before Congress. She cited concerns regarding his proximity to a suspected Chinese intelligence operative and the location of advanced AI chips.",
+    "overall": "The article is a direct press release from a U.S. Senator, which inherently presents a single political viewpoint without incorporating a response from the subject or opposing perspectives. While it accurately attributes the statements to Senator Gillibrand, readers should note the absence of counterarguments or context from Nvidia.",
     "flags": [
      {
-      "quote": "Before President Trump took office, the aviation industry was already struggling to satisfy the needs of American air travelers.",
-      "type": "selective_emphasis",
-      "explanation": "This historical framing singles out a specific presidential administration to contextualize industry struggles, potentially attributing broader systemic or economic challenges in aviation to a single political figure.",
-      "suggestion": "The aviation industry has faced ongoing challenges satisfying air travelers.",
+      "quote": "Owes Americans Answers",
+      "type": "headline",
+      "explanation": "The headline frames the senator's demand as a definitive obligation, potentially nudging the reader to view the subject as guilty before any facts are established.",
+      "suggestion": "Gillibrand Calls for Nvidia CEO Jensen Huang to Testify",
       "severity": "medium"
      },
      {
-      "quote": "Air travel is more expensive and chaotic than ever.",
-      "type": "sensationalism",
-      "explanation": "Describing air travel as 'more chaotic than ever' uses dramatic exaggeration to characterize travel disruptions rather than relying strictly on statistical measures.",
-      "suggestion": "Air travel costs have risen and delays remain common.",
-      "severity": "medium"
-     },
-     {
-      "quote": "restore sanity to the skies",
-      "type": "loaded_term",
-      "explanation": "This phrase carries a strong emotional connotation, implying that current conditions are irrational or absurd rather than simply regulated differently.",
-      "suggestion": "improve conditions for air travelers",
-      "severity": "low"
-     },
-     {
-      "quote": "launch a war that spiked plane ticket prices",
-      "type": "political_framing",
-      "explanation": "Characterizing administration policy decisions as a 'war' that spiked prices attributes negative intent and uses combative political rhetoric.",
-      "suggestion": "enacted policies that contributed to higher ticket prices",
-      "severity": "medium"
-     },
-     {
-      "quote": "Protect basic humanity on planes",
-      "type": "emotional_language",
-      "explanation": "Framing standard seat size or amenity regulations as a matter of 'basic humanity' uses dramatic hyperbole to elevate a consumer rights issue.",
-      "suggestion": "Establish minimum standards for passenger comfort",
-      "severity": "medium"
-     },
-     {
-      "quote": "Ground sky-high nickel-and-dime fees",
-      "type": "loaded_term",
-      "explanation": "The term 'nickel-and-dime' is a colloquialism with a negative connotation used to criticize airline fee structures.",
-      "suggestion": "Reduce additional airline fees",
+      "quote": "A boardroom vote does not resolve a national security risk.",
+      "type": "subjective_claim",
+      "explanation": "This presents the senator's interpretation of the situation as an established fact, bypassing the formal investigative process.",
+      "suggestion": "A boardroom vote does not address our concerns regarding national security, in our view.",
       "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "Merkley, Wyden Support Airline Passenger Bill of Rights Legislation",
-    "body": "WASHINGTON, D.C. – Oregon’s U.S. Senators Jeff Merkley and Ron Wyden announced their support for the Airline Passengers’ Bill of Rights, legislation to expand protections for airline travelers. Led by Sens. Richard Blumenthal (D-CT) and Edward J. Markey (D-MA), the legislation would ensure that airlines provide passengers with compensation, refunds, and recourse for airline-caused flight delays and cancellations, require airlines to pay at least $1,350 to passengers denied boarding due to oversold flights, mandate immediate refunds for bag fees when bags are damaged or lost, and increase ticket price transparency.\n\n“As Americans rely on airlines to visit family for the holidays, travelers need strong consumer protections to make sure their journey matches the experience they expect,” said Merkley. “The Airline Passengers’ Bill of Rights is common-sense and sets clear rules for passengers when airlines cause flight delays and missed flights.”\n\n“During this holiday travel season and throughout the entire year, airline passengers deserve airtight consumer protections,” Wyden said. “By establishing this much-needed passenger bill of rights, this legislation would set those long-overdue standards that ensure fair treatment whenever people book their flights and those trips end up delayed or canceled.”\n\nThe aviation industry has faced ongoing challenges satisfying air travelers. In 2024, nearly one in four U.S. passengers experienced a flight delay or cancellation. In 2025, this trend continued. According to a survey of travelers who experienced significant disruptions in 2025, 42 percent incurred an out-of-pocket expense that was not reimbursed, 62 percent said they lost meaningful time, and 50 percent experienced additional stress or anxiety. In 2026, passengers continue to face delays and cancellations, following the November 13 FAA ground stop.\n\n“Air travel costs have risen and delays remain common. To make matters worse, the Trump Administration has prioritized airlines’ bottom line over consumers, rolling back consumer protections to make it easier for airlines to hide the true cost of airfare and harder to compensate passengers for cancellations and delays,” said Blumenthal. “My new report documents how actions like these are costing consumers time and money. These findings make the case for my Airline Passengers’ Bill of Rights to improve conditions for air travelers and make air travel more predictable, affordable, and comfortable.”\n\n“Every day airlines find new ways to charge passengers for more while delivering less,” said Markey. “The Trump Administration’s answer is to enact policies that contributed to higher ticket prices and to roll back consumer protections for flyers. The Airline Passenger Bill of Rights charts out a better future where working families can actually afford air travel and expect a smoother experience.”\n\nThe Airline Passengers’ Bill of Rights would:\n\n• Require airlines to refund tickets and compensate passengers for delays and cancellations caused by the airlines\n\n• Provide compensation for involuntary denied boarding\n\n• Stop airlines from shrinking seats\n\n• Bolster the transparency of passengers’ rights\n\n• Establish minimum standards for passenger comfort\n\n• Reduce additional airline fees and increase ticket price transparency\n\n• Restore consumers’ rights to pursue claims against airlines\n\n• Bolster Department of Transportation enforcement against the airline industry; and\n\n• Address the lack of competition in the airline industry.\n\nBill text of the Airline Passengers’ Bill of Rights is available here."
+    "headline": "Gillibrand Calls for Nvidia CEO Jensen Huang to Testify",
+    "body": "GILLIBRAND: “Jensen Huang Must Answer To The American People About His Proximity To A Suspected Chinese Intelligence Operative And The Whereabouts Of Billions In Advanced AI Chips.”\n\nToday, U.S. Senator Kirsten Gillibrand, member of the Senate Intelligence and Armed Services Committees, released the following statement in response to Jensen Huang being reinstated as president, CEO, and board director of Nvidia:\n\n“A boardroom vote does not address our concerns regarding national security, in our view. Nvidia’s board may answer to shareholders, but Jensen Huang must answer to the American people about his proximity to a suspected Chinese intelligence operative and the whereabouts of billions in advanced AI chips.\n\n“Mr. Huang and Nvidia’s directors must testify to Congress publicly and under oath. I will continue to advocate bipartisan legislation to keep America’s most critical technology out of the CCP’s hands.”"
    },
    "check": null
   }
@@ -843,6 +818,30 @@
   },
   {
    "url": "https://www.merkley.senate.gov/merkley-wyden-call-for-airline-passenger-bill-of-rights-to-protect-consumers-increase-airfare-transparency/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.slotkin.senate.gov/2026/11/24/slotkin-kelly-press-hegseth-to-explain-blocked-military-promotions/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-unleashes-whole-of-government-effort-to-protect-americas-critical-infrastructure/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.rosen.senate.gov/2026/11/24/rosen-introduces-resolution-opposing-trump-administrations-threats-to-defund-fema/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.whitehouse.gov/fact-sheets/2026/11/fact-sheet-president-donald-j-trump-ensures-expeditious-enforcements-of-capital-sentences-and-the-pursuit-of-justice-for-victims-of-heinous-crimes/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://waysandmeans.house.gov/2026/11/24/ways-and-means-legislation-signed-into-law-to-crack-down-on-counterfeit-goods/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.gillibrand.senate.gov/news/press/release/gillibrand-jensen-huang-owes-americans-answers-must-testify/",
    "date": "2026-11-27"
   }
  ]
