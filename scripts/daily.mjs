@@ -36,49 +36,15 @@ const SOURCES = [
 ];
 
 // Extra feeds to try with --probe. Ones that work get moved into SOURCES.
+const D_SENATORS = "schumer durbin klobuchar warren murphy booker markey vanhollen kaine warner whitehouse blumenthal kelly gallego slotkin duckworth hirono schatz heinrich lujan coons shaheen hassan baldwin peters reed welch smith fetterman kim alsobrooks bluntrochester rosen cortezmasto cantwell murray gillibrand ossoff warnock hickenlooper bennet king padilla schiff".split(" ");
+const R_SENATORS = "thune barrasso cornyn cruz cotton rickscott lee blackburn kennedy graham grassley ernst tillis budd lankford mullin daines sheehy risch crapo ronjohnson marshall moran hagerty britt tuberville schmitt banks young scott capito justice ricketts fischer hoeven cramer rounds wicker hydesmith cassidy murkowski sullivan curtis mccormick moreno husted paul mcconnell collins boozman lummis moody".split(" ");
+const PATTERNS = ["/feed/", "/rss/feeds/?type=press", "/press-releases/feed/", "/news/press-releases/feed/"];
 const CANDIDATES = [
   ...SOURCES,
-  { name: "The White House (actions)", side: "c", url: "https://www.whitehouse.gov/presidential-actions/feed/" },
-  { name: "House Majority Leader", side: "c", url: "https://www.majorityleader.gov/feed/" },
-  { name: "House Majority Leader", side: "c", url: "https://www.majorityleader.gov/rss.xml" },
-  { name: "Sen. John Thune (R-S.D.)", side: "c", url: "https://www.thune.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Ted Cruz (R-Texas)", side: "c", url: "https://www.cruz.senate.gov/feed/" },
-  { name: "Sen. Ted Cruz (R-Texas)", side: "c", url: "https://www.cruz.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Tom Cotton (R-Ark.)", side: "c", url: "https://www.cotton.senate.gov/feed/" },
-  { name: "Sen. Josh Hawley (R-Mo.)", side: "c", url: "https://www.hawley.senate.gov/feed/" },
-  { name: "Sen. Rick Scott (R-Fla.)", side: "c", url: "https://www.rickscott.senate.gov/feed/" },
-  { name: "Sen. Tommy Tuberville (R-Ala.)", side: "c", url: "https://www.tuberville.senate.gov/feed/" },
-  { name: "Sen. Mike Lee (R-Utah)", side: "c", url: "https://www.lee.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Marsha Blackburn (R-Tenn.)", side: "c", url: "https://www.blackburn.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Roger Marshall (R-Kan.)", side: "c", url: "https://www.marshall.senate.gov/feed/" },
-  { name: "Sen. John Kennedy (R-La.)", side: "c", url: "https://www.kennedy.senate.gov/rss/feeds/?type=press" },
-  { name: "House Judiciary Republicans", side: "c", url: "https://judiciary.house.gov/rss.xml" },
-  { name: "House Ways and Means Republicans", side: "c", url: "https://waysandmeans.house.gov/feed/" },
-  { name: "House Energy and Commerce Republicans", side: "c", url: "https://energycommerce.house.gov/rss.xml" },
-  { name: "House Homeland Security Republicans", side: "c", url: "https://homeland.house.gov/feed/" },
-  { name: "House Budget Republicans", side: "c", url: "https://budget.house.gov/rss.xml" },
-  { name: "Senate Democrats", side: "a", url: "https://www.democrats.senate.gov/newsroom/press-releases/feed" },
-  { name: "Senate Democrats", side: "a", url: "https://www.democrats.senate.gov/category/press-releases/feed" },
-  { name: "House Democrats", side: "a", url: "https://www.dems.gov/feed" },
-  { name: "House Democrats", side: "a", url: "https://www.dems.gov/rss.xml" },
-  { name: "House Democratic Whip", side: "a", url: "https://democraticwhip.house.gov/rss.xml" },
-  { name: "House Democratic Whip", side: "a", url: "https://democraticwhip.house.gov/feed" },
-  { name: "House Judiciary Democrats", side: "a", url: "https://democrats-judiciary.house.gov/rss.xml" },
-  { name: "House Energy and Commerce Democrats", side: "a", url: "https://democrats-energycommerce.house.gov/rss.xml" },
-  { name: "House Oversight Democrats", side: "a", url: "https://oversightdemocrats.house.gov/rss.xml" },
-  { name: "House Budget Democrats", side: "a", url: "https://democrats-budget.house.gov/rss.xml" },
-  { name: "Sen. Chuck Schumer (D-N.Y.)", side: "a", url: "https://www.schumer.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Elizabeth Warren (D-Mass.)", side: "a", url: "https://www.warren.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Chris Murphy (D-Conn.)", side: "a", url: "https://www.murphy.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Cory Booker (D-N.J.)", side: "a", url: "https://www.booker.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Ron Wyden (D-Ore.)", side: "a", url: "https://www.wyden.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Dick Durbin (D-Ill.)", side: "a", url: "https://www.durbin.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Chris Van Hollen (D-Md.)", side: "a", url: "https://www.vanhollen.senate.gov/rss/feeds/?type=press" },
-  { name: "Sen. Alex Padilla (D-Calif.)", side: "a", url: "https://www.padilla.senate.gov/feed/" },
-  { name: "Sen. Adam Schiff (D-Calif.)", side: "a", url: "https://www.schiff.senate.gov/feed/" },
-  { name: "Sen. Jeff Merkley (D-Ore.)", side: "a", url: "https://www.merkley.senate.gov/feed/" },
-  { name: "Sen. Ed Markey (D-Mass.)", side: "a", url: "https://www.markey.senate.gov/rss/feeds/?type=press" },
-  { name: "Rep. Alexandria Ocasio-Cortez (D-N.Y.)", side: "a", url: "https://ocasio-cortez.house.gov/rss.xml" },
+  ...D_SENATORS.flatMap((s) => PATTERNS.map((p) => ({ name: "Sen. " + s, side: "a", url: "https://www." + s + ".senate.gov" + p }))),
+  ...R_SENATORS.flatMap((s) => PATTERNS.map((p) => ({ name: "Sen. " + s, side: "c", url: "https://www." + s + ".senate.gov" + p }))),
+  ...["jeffries", "aguilar", "pelosi", "raskin", "neal", "delauro", "pallone", "garcia", "lieu", "crockett", "khanna", "frost"].map((s) => ({ name: "Rep. " + s, side: "a", url: "https://" + s + ".house.gov/rss.xml" })),
+  ...["scalise", "emmer", "jordan", "comer", "smith", "arrington", "guthrie", "stefanik", "donalds", "roy"].map((s) => ({ name: "Rep. " + s, side: "c", url: "https://" + s + ".house.gov/rss.xml" })),
 ];
 
 // Skip things that aren't real statements, and things that usually reprint copyrighted news
@@ -240,21 +206,26 @@ async function candidates(sources) {
 }
 
 async function probe() {
-  const cutoff = Date.now() - MAX_AGE_DAYS * 86400000;
-  for (const src of CANDIDATES) {
+  const cutoff = Date.now() - MAX_AGE_DAYS * 86400000, fresh = Date.now() - 21 * 86400000;
+  const queue = [...CANDIDATES], tally = { ok: 0, fail: 0 };
+  async function one(src) {
     let items;
     try { items = parseFeed(await fetchText(src.url), src); }
-    catch (e) { console.log("PROBE FAIL |", src.side, "|", src.name, "|", src.url, "|", e.message); continue; }
+    catch (e) { tally.fail++; return; }
+    if (!items.length) { tally.fail++; return; }
+    tally.ok++;
     const recent = items.filter((x) => x.when && x.when > cutoff);
     const good = recent.filter(usable);
     const newest = items.reduce((m, x) => Math.max(m, x.when || 0), 0);
-    const lens = good.map((x) => x.body.length).sort((a, b) => a - b);
-    let page = "";
-    if (good[0] && good[0].body.length < MIN_CHARS) { const t = await fullText(good[0]); page = " | page text " + t.length; }
+    if (newest < fresh) { console.log("PROBE STALE |", src.side, "|", src.url, "| newest", newest ? new Date(newest).toISOString().slice(0, 10) : "none"); return; }
+    const sample = good[0] || items.filter(usable)[0];
+    let len = sample ? sample.body.length : 0, how = "feed";
+    if (sample && len < MIN_CHARS) { len = (await fullText(sample)).length; how = "page"; }
     console.log("PROBE OK |", src.side, "|", src.name, "|", src.url, "| items", items.length, "| recent", recent.length, "| usable", good.length,
-      "| newest", newest ? new Date(newest).toISOString().slice(0, 10) : "none", "| median body", lens.length ? lens[lens.length >> 1] : 0, page,
-      "|", good[0] ? good[0].title.slice(0, 70) : "");
+      "| newest", new Date(newest).toISOString().slice(0, 10), "| sample text", len, how, "|", sample ? sample.title.slice(0, 60) : "");
   }
+  await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await one(queue.shift()); }));
+  console.log("PROBE DONE", tally);
 }
 
 export async function main() {
