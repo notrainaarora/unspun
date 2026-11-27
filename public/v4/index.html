@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-v="e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspun · Highlighter design</title>
+<meta name="description" content="See how outlets on the left, center and right headline the same story, with the loaded words highlighted and explained. Read official statements from both parties in full.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=Archivo+Black&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/base.css">
+<style>
+/* Highlighter: editorial magazine, yellow highlighter brand, top menu, outlet dots on a left-to-right ruler. */
+:root{--bg:#fbfaf5;--panel:#fff;--panel2:#f2f0e8;--ink:#121212;--muted:#6b6a63;--line:rgba(0,0,0,.12);--y:#ffe94d;
+--L:#2457d6;--C:#a2a29c;--R:#d7263d;--Ltx:#2457d6;--Rtx:#c41f35;--head:"Newsreader",Georgia,serif;--serif:"Newsreader",Georgia,serif;--rad:0px;--maxw:1180px;--disp2:"Archivo Black",Impact,sans-serif}
+.hx-top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--ink)}
+.hx-row{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:26px;padding:14px 28px 10px}
+.hx-logo{font:400 30px/1 var(--disp2);letter-spacing:-.02em}
+.hx-logo mark{cursor:inherit}
+.hx-nav{display:flex;gap:20px;flex:1;overflow-x:auto;scrollbar-width:none}
+.hx-nav a{font:700 12.5px var(--sans);text-transform:uppercase;letter-spacing:.09em;white-space:nowrap;padding:4px 0;border-bottom:3px solid transparent}
+.hx-nav a.on,.hx-nav a:hover{border-color:var(--y)}
+.hx-search input{border:0;border-bottom:1.5px solid var(--ink);background:none;font:inherit;font-size:14px;padding:5px 0;width:190px;outline:0}
+.hx-strip{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:18px;padding:0 28px 10px}
+.hx-date{font:600 12px var(--sans);color:var(--muted);white-space:nowrap}
+.hx-topics{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.hx-topics a{display:inline-flex;align-items:center;gap:5px;font:600 12.5px var(--sans);padding:3px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.hx-topics a.on,.hx-topics a:hover{background:var(--y);border-color:var(--y)}
+.hx-topics .ico{width:12px;height:12px}.hx-topics a,.hx-topics a>*,.hx-nav a{flex:none}.hx-topics em{font-style:normal;color:var(--muted)}
+.hx-label,.hx-arrow{display:inline-block;font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.12em;background:var(--ink);color:var(--bg);padding:3px 9px;margin-bottom:12px}
+.hx-arrow{background:var(--y);color:var(--ink);margin:22px 0 8px}
+.hx-hero{max-width:980px;padding:26px 0 18px;border-bottom:2px solid var(--ink)}
+.hx-orig{font:600 clamp(36px,5.4vw,70px)/1.03 var(--serif);letter-spacing:-.02em}
+.hx-who{font:700 13px var(--sans);margin:10px 0 12px;color:var(--muted)}
+.hx-why{display:grid;gap:4px;font:15px/1.45 var(--serif);max-width:760px}
+.hx-clean{font:400 clamp(28px,3.8vw,48px)/1.12 var(--disp2);letter-spacing:-.015em;text-transform:none}
+.hx-clean a,.hx-clean.big{background:linear-gradient(transparent 55%,var(--y) 55% 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hx-cta{display:inline-block;margin-top:16px;font:700 15px var(--sans);border-bottom:3px solid var(--y)}
+.hx-sec{border-top:5px solid var(--ink);padding-top:10px;margin:36px 0 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.hx-sec h2{font:400 24px/1.1 var(--disp2);text-transform:uppercase;letter-spacing:-.01em}
+.hx-sec p{margin:0;color:var(--muted);font-size:14.5px}
+.hx-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.hx-item{display:grid;grid-template-columns:58px 1fr;gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.hx-num{font:400 38px/1 var(--disp2);color:#d9d6cb}
+.hx-item:hover .hx-num{color:var(--ink)}
+.hx-kick{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
+.hx-kick em{font-style:normal;background:var(--ink);color:var(--bg);padding:1px 6px;margin-left:4px}
+.hx-item h3{font:600 23px/1.18 var(--serif);margin-bottom:10px}
+.hx-item:hover h3{text-decoration:underline;text-decoration-color:var(--y);text-decoration-thickness:4px}
+.hx-q{font:italic 15px/1.4 var(--serif);margin:8px 0 0}.hx-q span{font:600 12px var(--sans);font-style:normal;color:var(--muted)}
+.ruler{position:relative;margin:6px 0 2px}
+.r-dots{position:relative}
+.dot-o{position:absolute;width:12px;height:12px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--bg);background:var(--C)}
+.dot-o.L{background:var(--L)}.dot-o.R{background:var(--R)}
+.ruler.big .dot-o{width:28px;height:28px;display:grid;place-items:center;font:800 9.5px var(--sans);color:#fff}
+.ruler.big .dot-o.C{color:#222}
+.r-line{height:4px;background:linear-gradient(90deg,var(--L),var(--C) 50%,var(--R))}
+.r-ticks{display:flex;justify-content:space-between;font:600 11px var(--sans);color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+.ruler.big{margin:22px 0 10px;max-width:760px}
+.hx-two{display:grid;grid-template-columns:1.25fr 1fr;gap:36px}
+.hx-index ol{list-style:none;margin:0;padding:0}
+.hx-index li a{display:grid;grid-template-columns:130px 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font:600 16px/1.3 var(--serif)}
+.hx-blocks{display:flex;gap:2px;flex-wrap:wrap}.hx-blocks i{width:9px;height:18px;background:var(--y);border:1.5px solid var(--ink)}
+.hx-blind a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font:600 16px/1.3 var(--serif)}
+.hx-side{display:inline-block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:#fff;padding:2px 7px;margin-right:8px;vertical-align:2px}
+.hx-side.L{background:var(--L)}.hx-side.R{background:var(--R)}
+.hx-stms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.hx-stm{display:block;border-top:3px solid var(--ink);padding-top:12px;position:relative}
+.hx-party{position:absolute;right:0;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--sans);color:#fff;background:var(--C)}
+.hx-party.a{background:var(--L)}.hx-party.c{background:var(--R)}
+.hx-stm blockquote{margin:0 36px 10px 0;padding-left:12px;border-left:6px solid var(--y);font:italic 500 23px/1.2 var(--serif)}
+.hx-stm h3{font:600 17px/1.3 var(--sans);margin:12px 0 6px}
+.hx-stm small{color:var(--muted)}
+.hx-story{max-width:880px}
+.hx-sum{font:19px/1.5 var(--serif);color:var(--muted);margin-top:12px}
+.hx-callout{background:var(--y);padding:16px 18px;font:17px/1.45 var(--serif);margin:18px 0}
+.hx-callout b{display:block;font:800 12px var(--sans);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.hx-h2{font:400 22px var(--disp2);text-transform:uppercase;border-top:5px solid var(--ink);padding-top:10px;margin:30px 0 6px}
+.hx-head{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.hx-mini{position:relative;height:4px;margin-top:12px;background:linear-gradient(90deg,var(--L),var(--C) 50%,var(--R))}
+.hx-mini i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);transform:translateX(-50%)}
+.hx-src{font:600 13px var(--sans);color:var(--muted)}.hx-src b{color:var(--ink)}
+.hx-head h3{font:600 22px/1.25 var(--serif);margin:4px 0}
+.hx-read{display:inline-block;font:700 13.5px var(--sans);margin-top:6px;border-bottom:2px solid var(--y)}
+.hx-foot{max-width:var(--maxw);margin:0 auto;padding:22px 28px 36px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.hx-designs a{margin-left:10px;font-weight:600}.hx-designs a.on{background:var(--y);color:var(--ink);padding:1px 5px}
+.narrow h1,.score,.idle b,.spinbar .lvl,.statbig b,.bcard .big{font-family:var(--disp2);font-weight:400;letter-spacing:-.02em}
+.btn{border-radius:0}.card{border-radius:0}
+@media (max-width:900px){.hx-row{flex-wrap:wrap;gap:10px 18px;padding:12px 16px 8px}.hx-nav{order:3;flex-basis:100%}.hx-search{margin-left:auto}.hx-search input{width:130px}.hx-strip{padding:0 16px 8px}.hx-date{display:none}
+.hx-list,.hx-two,.hx-stms{grid-template-columns:1fr}.hx-head{grid-template-columns:1fr;gap:6px}.hx-mini{max-width:120px}}
+</style>
+</head>
+<body>
+<noscript>Unspun needs JavaScript to load today's stories.</noscript>
+<script>
+/* Highlighter: Unspun's own look. An editorial magazine built around the highlighter pen.
+   No sidebar: a top menu and a scrolling topic strip. Bias is shown as outlet dots on a left-to-right ruler. */
+window.UNSPUN_SKIN = (() => {
+  const POS = { "Left":7, "Lean Left":28, "Center":50, "Lean Right":72, "Right":93 };
+  const NAVS = [["home","Today"],["top","Stories"],["blind","Blindspots"],["statements","Read in full"],["analyze","Unspin"],["play","Play"],["mybias","My bias"]];
+
+  function ruler(U, n, big){
+    const slots = {};
+    const dots = n.items.map((x) => { const p = POS[x.rating] ?? 50, k = slots[p] = (slots[p] || 0) + 1;
+      return `<span class="dot-o ${x.lean}" style="left:${p}%;bottom:${(k - 1) * (big ? 30 : 16)}px" title="${U.esc(x.outlet)} · ${U.esc(x.rating)}">${big ? U.esc(U.initials(x.outlet)) : ""}</span>`; }).join("");
+    const h = Math.max(...Object.values(slots)) * (big ? 30 : 16) + (big ? 8 : 4);
+    return `<div class="ruler ${big ? "big" : ""}"><div class="r-dots" style="height:${h}px">${dots}</div><div class="r-line"></div><div class="r-ticks"><span>Left</span><span>Center</span><span>Right</span></div></div>`;
+  }
+  const allHeads = (U) => U.FEED.top.flatMap((n) => n.items.map((x) => ({ n, x })));
+  function mostSpun(U){ return allHeads(U).sort((a, b) => b.x.flags.length - a.x.flags.length)[0]; }
+
+  return {
+    chrome: ({ DESIGNS, BASE, V, dateLong }) => `
+<a class="skip" href="#main">Skip to content</a>
+<header class="hx-top"><div class="hx-row"><a class="hx-logo" href="#home">un<mark>spun</mark></a>
+  <nav class="hx-nav">${NAVS.map(([r, l]) => `<a href="#${r}" data-nav="${r}">${l}</a>`).join("")}</nav>
+  <form class="hx-search" id="searchF" role="search"><input id="q" type="search" placeholder="Search today's news" aria-label="Search"></form></div>
+  <div class="hx-strip"><span class="hx-date">${dateLong}</span><div class="hx-topics" id="topics"></div></div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="hx-foot"><div><b>un<mark>spun</mark></b> · the news, with the spin highlighted. Outlet leans are AllSides Media Bias Ratings. Highlights are written by AI and can be wrong.</div>
+  <div class="hx-designs">Designs: ${DESIGNS.map(([k, n]) => `<a href="${BASE[k]}" class="${k === V ? "on" : ""}">${n}</a>`).join("")}</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>`,
+
+    home(U){
+      const top = U.FEED.top, ms = mostSpun(U), ranked = top.slice().sort((a, b) => U.flagCount(b) - U.flagCount(a));
+      const blind = top.filter((n) => n.blindspot);
+      const hero = ms && ms.x.flags.length ? `<section class="hx-hero"><div class="hx-label">The most spun headline today</div>
+          <h1 class="hx-orig">${U.markTitle(ms.x.title, ms.x.flags)}</h1><div class="hx-who">${U.esc(ms.x.outlet)} · ${U.esc(ms.x.rating)}</div>
+          <div class="hx-why">${ms.x.flags.map((f) => `<span><b style="color:${(U.TYPES[f.type] || {}).c || "inherit"}">“${U.esc(f.quote)}”</b> ${U.esc(f.explanation)}</span>`).join("")}</div>
+          <div class="hx-arrow">Without the spin</div><h2 class="hx-clean"><a href="${U.newsHref(ms.n)}">${U.esc(ms.n.headline)}</a></h2>
+          <a class="hx-cta" href="${U.newsHref(ms.n)}">See how all ${ms.n.items.length} outlets put it →</a></section>` : "";
+      return `<div class="hx-home">${hero}
+        ${top.length ? `<section><div class="hx-sec"><h2>Today's stories, from left to right</h2><p>Each dot is an outlet that covered the story, placed by its AllSides rating.</p></div>
+          <div class="hx-list">${top.map((n, i) => { const ml = U.mostLoaded(n); return `<a class="hx-item" href="${U.newsHref(n)}"><span class="hx-num">${String(i + 1).padStart(2, "0")}</span><div><div class="hx-kick">${U.esc(n.topic)} · ${n.items.length} outlets ${n.blindspot ? `<em>Blindspot</em>` : ""}</div><h3>${U.esc(n.headline)}</h3>${ruler(U, n)}${ml && ml.flags.length ? `<p class="hx-q">“${U.markTitle(ml.title, ml.flags)}” <span>${U.esc(ml.outlet)}</span></p>` : ""}</div></a>`; }).join("")}</div></section>` : U.emptyTop()}
+        <div class="hx-two">
+          ${ranked.length ? `<section class="hx-index"><div class="hx-sec"><h2>Spin index</h2><p>Stories ranked by loaded words in their headlines.</p></div><ol>${ranked.slice(0, 6).map((n) => { const k = U.flagCount(n); return `<li><a href="${U.newsHref(n)}"><span class="hx-blocks">${"<i></i>".repeat(Math.min(k, 12)) || "<b>0</b>"}</span><span>${U.esc(n.headline)}</span></a></li>`; }).join("")}</ol></section>` : ""}
+          ${blind.length ? `<section class="hx-blind"><div class="hx-sec"><h2>Only one side covered these</h2></div>${blind.map((n) => `<a href="${U.newsHref(n)}"><span class="hx-side ${n.blindspot === "L" ? "R" : "L"}">${n.blindspot === "L" ? "Right only" : "Left only"}</span>${U.esc(n.headline)}</a>`).join("")}</section>` : ""}
+        </div>
+        <section><div class="hx-sec"><h2>Read in full</h2><p>Statements from both parties, every word, with the spin marked.</p></div>
+          <div class="hx-stms">${U.FEED.stm.slice(0, 6).map((p) => { const f = p.analysis && p.analysis.flags[0], s = U.sideOf(p); return `<a class="hx-stm" href="${U.stmHref(p)}"><span class="hx-party ${s}">${s === "a" ? "D" : s === "c" ? "R" : "·"}</span>${f ? `<blockquote>“${U.esc(f.quote)}”</blockquote>` : ""}<h3>${U.esc(U.head(p))}</h3><small>${U.esc(p.outlet)} · ${U.mins(p)} min read</small></a>`; }).join("")}</div></section></div>`;
+    },
+
+    news(U, id, base){
+      const n = U.FEED.top.find((x) => x.id === id); if (!n) return base(id);
+      U.logRead({ id:n.id, kind:"story", topic:n.topic, blind:n.blindspot });
+      const items = n.items.slice().sort((a, b) => (POS[a.rating] ?? 50) - (POS[b.rating] ?? 50));
+      U.main.innerHTML = `<article class="hx-story"><div class="hx-kick">${U.esc(n.topic)} · ${n.items.length} outlets ${n.blindspot ? `<em>Blindspot: ${n.blindspot === "L" ? "no left-leaning coverage" : "no right-leaning coverage"}</em>` : ""}</div>
+        <div class="hx-label">The story, without the spin</div><h1 class="hx-clean big">${U.esc(n.headline)}</h1>${n.summary ? `<p class="hx-sum">${U.esc(n.summary)}</p>` : ""}
+        ${ruler(U, n, true)}
+        ${n.compare ? `<div class="hx-callout"><b>The spin, in one sentence</b>${U.esc(n.compare)}</div>` : ""}
+        <h2 class="hx-h2">How each outlet put it, from left to right</h2>
+        <div class="hx-heads">${items.map((x) => `<div class="hx-head" data-j="${n.items.indexOf(x)}"><div class="hx-mini"><i style="left:${POS[x.rating] ?? 50}%"></i></div><div><div class="hx-src"><b>${U.esc(x.outlet)}</b> ${U.esc(x.rating)}</div><h3>${U.markTitle(x.title, x.flags)}</h3><div class="whys"></div><a class="hx-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read it at ${U.esc(x.outlet)} ↗</a></div></div>`).join("")}</div>
+        <p class="fine">News articles belong to their publishers, so Unspun shows headlines and links to the full story. Statements by government officials have no copyright, so <a href="#statements">those are shown in full</a>.</p>
+        <div class="acts"><button class="btn ghost" id="cp">Copy link</button></div></article>`;
+      U.main.querySelectorAll(".hx-head").forEach((c) => { const x = n.items[+c.dataset.j];
+        c.querySelectorAll("mark").forEach((mk) => mk.onclick = () => { const f = x.flags[+mk.dataset.f]; const on = mk.classList.toggle("on"); c.querySelector(".whys").innerHTML = on ? `<div class="why"><b>${(U.TYPES[f.type] || { label:"Loaded wording" }).label}.</b> ${U.esc(f.explanation)}</div>` : ""; });
+        c.querySelector(".hx-read").onclick = () => U.logRead({ id:n.id + "|" + x.outlet, kind:"src", lean:x.lean, outlet:x.outlet, topic:n.topic }); });
+      U.main.querySelector("#cp").onclick = () => U.copyLink(U.newsHref(n));
+    },
+  };
+})();
+</script>
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
