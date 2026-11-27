@@ -49,6 +49,16 @@ a.more,.fine a{color:var(--accent)}
 .bf-who-row.L .bf-lab{color:var(--Ltx)}.bf-who-row.R .bf-lab{color:var(--Rtx)}
 .ochip b{display:none}.ochip{padding-left:10px}
 .bcard .big{display:none}.bcard{grid-template-columns:1fr}
+.bf-side .sidex{margin:4px 0 0}.bf-side .sx-angle{font-size:14px;margin-bottom:8px}.bf-side .sx-slant{display:table;margin:0 0 5px}
+.bf-side .sx-ev{gap:6px;margin:0}.bf-side .sx-ev li{font-size:13px;padding-left:9px}
+.bf-sides{align-items:start}
+.bf-side,.bf-side p,.bf-side li{color:var(--ink)}.bf-side.L .bf-lab{color:var(--Ltx)}.bf-side.R .bf-lab{color:var(--Rtx)}
+.sidex.L,.sidex.R,.sidex.L p,.sidex.R p,.sidex li{color:var(--ink)}
+.bf-more{margin-top:34px}.bf-topic{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:6px 22px 8px;margin:14px 0}
+.bf-topic-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 0 6px}.bf-topic-h h3{font-size:20px;margin:0}.bf-topic-h .more{margin:0;font-size:14px}
+.bf-row{display:block;padding:12px 0;border-top:1px solid var(--line)}.bf-row b{font:600 17px/1.35 var(--serif)}.bf-row:hover b{text-decoration:underline;text-underline-offset:3px}
+.bf-row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:5px;font-size:13px;color:var(--muted)}.bf-row-meta .bf-cov{margin:0;font-size:13px;gap:12px}
+@media (max-width:900px){.bf-sides{grid-template-columns:1fr}}
 .bf-foot .more{margin:0}
 .bf-stm{margin:16px 0}
 .bf .rail{margin-top:56px}
@@ -72,7 +82,8 @@ window.UNSPUN_SKIN = (() => {
   };
   const brief = (U, n, i) => {
     const sides = ["L","C","R"].map((k) => { const x = U.pickSide(n, k), txt = n.sides && n.sides[k];
-      return `<div class="bf-side ${k}"><span class="bf-lab">${U.LEAN[k].name}</span>${txt ? `<p>${U.esc(txt)}</p>` : x ? `<p class="hd">“${U.markTitle(x.title, x.flags)}”<small> ${U.esc(x.outlet)}</small></p>` : `<p class="muted">Didn't cover it.</p>`}</div>`; }).join("");
+      const body = !x ? `<p class="muted">Didn't cover it.</p>` : txt && typeof txt === "object" ? U.sideBlock(n, k, { short:true, max:2 }) : txt ? `<p>${U.esc(txt)}</p>` : `<p class="hd">“${U.markTitle(x.title, x.flags)}”<small> ${U.esc(x.outlet)}</small></p>`;
+      return `<div class="bf-side ${k}"><span class="bf-lab">${U.LEAN[k].name}</span>${body}</div>`; }).join("");
     const st = n.story || [];
     const body = st.length ? `<div class="bf-story">${st.slice(0, 2).map((p) => `<p>${U.esc(p)}</p>`).join("")}${st.length > 2 ? `<details><summary>Keep reading</summary>${st.slice(2).map((p) => `<p>${U.esc(p)}</p>`).join("")}</details>` : ""}</div>` : (n.summary ? `<div class="bf-story"><p>${U.esc(n.summary)}</p></div>` : "");
     return `<article class="bf-card"><div class="bf-num">${i + 1}</div><div class="bf-main"><span class="kick">${U.esc(n.topic)} ${oneSided(U, n)}</span>
@@ -96,8 +107,14 @@ window.UNSPUN_SKIN = (() => {
     home(U){
       const top = U.FEED.top, miss = top.filter((n) => n.blindspot);
       const cards = []; let si = 0;
-      top.forEach((n, i) => { cards.push(brief(U, n, i)); if (i % 3 === 2 && U.FEED.stm[si]) cards.push(`<div class="bf-stm">${U.stmCard(U.FEED.stm[si++])}</div>`); });
-      return `<div class="bf"><div class="bf-feed"><header class="bf-hello"><span class="kick">${new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" })}</span><h1>Today's briefing</h1><p>${top.length} stories, each told in full, shown from the left, center and right, with the spin pointed out.</p></header>
+      const LEAD = 10;
+      top.slice(0, LEAD).forEach((n, i) => { cards.push(brief(U, n, i)); if (i % 3 === 2 && U.FEED.stm[si]) cards.push(`<div class="bf-stm">${U.stmCard(U.FEED.stm[si++])}</div>`); });
+      const rest = top.slice(LEAD), byTopic = {};
+      rest.forEach((n) => (byTopic[n.topic] = byTopic[n.topic] || []).push(n));
+      const row = (n) => { const k = U.flagCount(n); return `<a class="bf-row" href="${U.newsHref(n)}"><b>${U.esc(n.headline)}</b>${oneSided(U, n)}<span class="bf-row-meta">${counts(U, n.coverage)}<span>${k ? `${k} loaded word${k === 1 ? "" : "s"}` : "Plain headlines"}</span></span></a>`; };
+      if (rest.length) cards.push(`<section class="bf-more">${U.sectionHead("More of today's stories", `${rest.length} more stories, by topic. Each one opens with the full story and how every side covered it.`)}
+        ${Object.entries(byTopic).sort((a, b) => b[1].length - a[1].length).map(([t, ns]) => { const all = U.ALLN().filter((x) => x.topic === t).length; return `<div class="bf-topic"><div class="bf-topic-h"><h3>${U.esc(t)}</h3><a class="more" href="#topic-${U.enc(t)}">All ${all} ${U.esc(t.toLowerCase())} stories →</a></div>${ns.map(row).join("")}</div>`; }).join("")}</section>`);
+      return `<div class="bf"><div class="bf-feed"><header class="bf-hello"><span class="kick">${new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" })}</span><h1>Today's briefing</h1><p>${top.length} stories today, each told in full, shown from the left, center and right, with the spin pointed out.</p></header>
         ${cards.join("") || U.emptyTop()}
         ${U.sectionHead("Read in full", "Official statements from both parties, every word.", ["#statements", "All statements"])}<div class="grid">${U.FEED.stm.slice(si, si + 4).map(U.stmCard).join("")}</div></div>
         <aside class="rail">${miss.length ? `<section class="card railbox"><span class="kick">One-sided stories</span><p class="muted">Stories only one side really covered.</p>${miss.slice(0, 4).map((n) => `<a class="bf-mrow" href="${U.newsHref(n)}"><span class="bf-miss">Missed by the ${n.blindspot === "L" ? "left" : "right"}</span><b>${U.esc(n.headline)}</b>${counts(U, n.coverage)}</a>`).join("")}<a class="more" href="#blind">See all →</a></section>` : ""}${U.myBiasMini()}
