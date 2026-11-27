@@ -2,8 +2,8 @@
    Version a = main (light, Ground-style sidebar). b = Night desk (dark). c = Broadsheet (newspaper). d = Spectrum (feed app). */
 (() => {
 const V = document.documentElement.dataset.v || "a";
-const BASE = { a:"/", b:"/v1/", c:"/v2/", d:"/v3/", e:"/v4/", f:"/v5/", g:"/v6/" };
-const DESIGNS = [["a","Main"],["b","Night"],["c","Paper"],["d","Spectrum"],["e","Highlighter"],["f","Face-off"],["g","Desk"]];
+const BASE = { a:"/", b:"/v1/", c:"/v2/", d:"/v3/", e:"/v4/", f:"/v5/", g:"/v6/", h:"/v7/", i:"/v8/", j:"/v9/" };
+const DESIGNS = [["a","Main"],["b","Night"],["c","Paper"],["d","Spectrum"],["e","Highlighter"],["f","Face-off"],["g","Desk"],["h","Reader"],["i","Briefing"],["j","Slate"]];
 const SKIN = window.UNSPUN_SKIN || {}; // a version can supply its own chrome, home page and story page
 const FEED = { live:false, kind:"", top:[], updated:null, topUpdated:null, stm:[] };
 const LEAN = { L:{ name:"Left", c:"var(--L)" }, C:{ name:"Center", c:"var(--C)" }, R:{ name:"Right", c:"var(--R)" } };
@@ -123,7 +123,7 @@ function sideTabs(n){
 function sidePane(n, k){
   const its = n.items.filter((x) => x.lean === k);
   if (!its.length) return `<p class="empty">No ${LEAN[k].name.toLowerCase()}-leaning outlet we read covered this.</p>`;
-  return its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
+  return (n.sides && n.sides[k] ? `<p class="sidesum">${esc(n.sides[k])}</p>` : "") + its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
 }
 function wireSideTabs(root = main){
   $$(".sidetabs", root).forEach((box) => {
@@ -264,6 +264,14 @@ ROUTE.search = (q) => {
   main.innerHTML = `<div class="page">${sectionHead(`Results for “${esc(q)}”`, `${n.length + s.length} found in today's stories and statements.`)}${n.length ? `<div class="grid">${n.map(storyCard).join("")}</div>` : ""}${s.length ? `<h3 class="subh">Read in full</h3><div class="grid">${s.map(stmCard).join("")}</div>` : ""}${!n.length && !s.length ? `<p class="empty">No matches. Try another word, or <a href="#analyze">paste an article to unspin it</a>.</p>` : ""}</div>`;
 };
 
+/* ---------- the full story: written by the AI from every outlet's report, each claim credited ---------- */
+function fullStory(n){
+  if (n.story && n.story.length) return `<section class="fullstory"><h2>The full story</h2>${n.story.map((p) => `<p>${esc(p)}</p>`).join("")}<p class="fs-note">Written by Unspun's AI in neutral words from the reports of all ${n.items.length} outlets below, with each claim credited. It can make mistakes, so check the original articles for details.</p></section>`;
+  const d = n.items.filter((x) => x.desc);
+  if (d.length) return `<section class="fullstory"><h2>What the outlets reported</h2>${d.map((x) => `<p><b class="${x.lean}">${esc(x.outlet)}:</b> ${esc(x.desc)}</p>`).join("")}</section>`;
+  return "";
+}
+
 /* ---------- story page (top story compared across outlets) ---------- */
 ROUTE.news = (id) => {
   const n = FEED.top.find((x) => x.id === id);
@@ -280,6 +288,7 @@ ROUTE.news = (id) => {
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : n.headlineFrom ? `<p class="sum muted">Headline as written by ${esc(n.headlineFrom)}, a center-rated outlet.</p>` : ""}
       ${sideTabs(n)}
       ${n.compare ? `<div class="cmp"><b>How each side framed it</b>${esc(n.compare)}</div>` : ""}
+      ${fullStory(n)}
       <div class="acts"><button class="btn ghost" id="nShare">${ico("share")}Share card</button><button class="btn ghost" id="nCopy">${ico("link")}Copy link</button></div>
       <div class="srchead"><h2>${t} Articles</h2><div class="pills filter" id="sf"><button class="on" data-k="">All <span>${t}</span></button>${["L","C","R"].map((k) => `<button data-k="${k}" class="${k}">${LEAN[k].name} <span>${n.coverage[k]}</span></button>`).join("")}</div></div>
       <div id="srcList" class="srclist"></div>
@@ -295,7 +304,7 @@ ROUTE.news = (id) => {
     </aside></div>`;
   wireSideTabs();
   const draw = (k) => {
-    $("#srcList").innerHTML = srcs(k).map((x, j) => `<article class="card src" data-j="${n.items.indexOf(x)}"><div class="src-top">${outletChip(x.outlet, x.lean)}<span class="rate ${x.lean}">${esc(x.rating)}</span>${x.when ? `<small class="muted">${ago(x.when)}</small>` : ""}</div><h3>${markTitle(x.title, x.flags)}</h3><div class="whys"></div>${x.flags.length ? `<small class="muted">${x.flags.length} loaded word${x.flags.length === 1 ? "" : "s"} marked. Tap to see why.</small>` : `<small class="muted">No loaded wording flagged.</small>`}<a class="out" href="${esc(x.url)}" target="_blank" rel="noopener" data-lean="${x.lean}">Read full article at ${esc(x.outlet)} ${ico("ext")}</a></article>`).join("");
+    $("#srcList").innerHTML = srcs(k).map((x, j) => `<article class="card src" data-j="${n.items.indexOf(x)}"><div class="src-top">${outletChip(x.outlet, x.lean)}<span class="rate ${x.lean}">${esc(x.rating)}</span>${x.when ? `<small class="muted">${ago(x.when)}</small>` : ""}</div><h3>${markTitle(x.title, x.flags)}</h3>${x.desc ? `<p class="desc">${esc(x.desc)}</p>` : ""}<div class="whys"></div>${x.flags.length ? `<small class="muted">${x.flags.length} loaded word${x.flags.length === 1 ? "" : "s"} marked. Tap to see why.</small>` : `<small class="muted">No loaded wording flagged.</small>`}<a class="out" href="${esc(x.url)}" target="_blank" rel="noopener" data-lean="${x.lean}">Read full article at ${esc(x.outlet)} ${ico("ext")}</a></article>`).join("");
     $$("#srcList .src").forEach((c) => {
       const x = n.items[+c.dataset.j];
       $$("mark", c).forEach((mk) => mk.onclick = () => { const f = x.flags[+mk.dataset.f], on = mk.classList.toggle("on"); $$("mark", c).forEach((o) => o !== mk && o.classList.remove("on"));
@@ -510,7 +519,7 @@ async function shareCard(o){
 /* ---------- what a version's own layout can use ---------- */
 const U = { FEED, LEAN, PARTY, OUTLETS, BASE, DESIGNS, V, main, pct, enc, ago, esc, initials, leanOf, ico, toast, covBar, covLine, blindTag, markTitle, mostLoaded, flagCount, pickSide,
   newsHref, stmHref, head, stmTitle, words, mins, partyDot, outletChip, storyRow, storyCard, blindCard, stmCard, leadStory, sideTabs, sidePane, wireSideTabs, briefCard,
-  myBiasMini, topicCounts, sectionHead, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf };
+  myBiasMini, topicCounts, sectionHead, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf, fullStory };
 window.UNSPUN = U;
 if (SKIN.news) { const base = ROUTE.news; ROUTE.news = (id) => SKIN.news(U, id, base); }
 
