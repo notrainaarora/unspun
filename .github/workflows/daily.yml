@@ -9,6 +9,10 @@ on:
         description: "Only test the feeds (does not change the site)"
         type: boolean
         default: false
+      top_only:
+        description: "Only refresh the top stories (keeps today's statements)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,7 +29,7 @@ jobs:
       - name: Build today's stories
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/daily.mjs ${{ inputs.probe && '--probe' || '' }}
+        run: node scripts/daily.mjs ${{ inputs.probe && '--probe' || '' }} ${{ inputs.top_only && '--top-only' || '' }}
       - name: Save them to the site
         run: |
           if git diff --quiet -- public/stories.json && ! git ls-files --others --exclude-standard -- public/stories.json | grep -q .; then
