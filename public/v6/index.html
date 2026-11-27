@@ -10,13 +10,15 @@
 <link rel="stylesheet" href="/base.css">
 <style>
 /* Desk: a playful dashboard of rounded tiles in soft colours, coverage rings, floating dock. */
-:root{--bg:#f4efe7;--panel:#fff;--panel2:#f2ece2;--ink:#2a2420;--muted:#7b7168;--line:rgba(42,36,32,.1);--y:#ffd86b;
---L:#4f7cff;--C:#cfc7bb;--R:#ff6b5b;--Ltx:#3d68e8;--Rtx:#e8503f;--head:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--serif:"Fraunces",Georgia,serif;--rad:26px;--maxw:1320px}
+
+/* Calmer palette, after real news sites: warm paper, charcoal text, muted navy and brick, pale tints. */
+:root{--bg:#f6f3ec;--panel:#fff;--panel2:#f0ece4;--ink:#26231f;--muted:#76706a;--line:rgba(38,35,31,.1);--y:#f3e4a4;
+--L:#5b77a8;--C:#c9c2b6;--R:#b5615a;--Ltx:#47659a;--Rtx:#a1514a;--head:"Fraunces",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif;--serif:"Fraunces",Georgia,serif;--rad:26px;--maxw:1320px}
 h1,h2,h3{font-weight:700;letter-spacing:-.015em}
 .dk-dock{position:fixed;left:18px;top:50%;transform:translateY(-50%);z-index:40;width:80px;background:#fff;border-radius:28px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 10px 40px rgba(42,36,32,.12)}
-.dk-logo{width:46px;height:46px;border-radius:16px;background:var(--ink);color:var(--y);display:grid;place-items:center;font:800 26px var(--serif);margin-bottom:8px}
+.dk-logo{width:46px;height:46px;border-radius:16px;background:var(--panel2);color:var(--ink);display:grid;place-items:center;font:800 26px var(--serif);margin-bottom:8px}
 .dk-dock a:not(.dk-logo){display:flex;flex-direction:column;align-items:center;gap:3px;width:64px;padding:8px 2px;border-radius:16px;font:600 10.5px var(--sans);color:var(--muted)}
-.dk-dock a.on{background:#f1e9ff;color:var(--ink)}.dk-dock a:hover:not(.on):not(.dk-logo){background:var(--panel2)}
+.dk-dock a.on{background:var(--panel2);color:var(--ink)}.dk-dock a:hover:not(.on):not(.dk-logo){background:var(--panel2)}
 .dk-wrap{margin-left:118px}
 .dk-head{max-width:var(--maxw);margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:24px 28px 6px}
 .dk-date{font:600 13px var(--sans);color:var(--muted)}
@@ -25,11 +27,11 @@ h1,h2,h3{font-weight:700;letter-spacing:-.015em}
 .dk-search input{border:0;outline:0;background:none;font:inherit;width:100%;color:var(--ink)}
 .dk-topics{max-width:var(--maxw);margin:0 auto;padding:10px 28px 0;display:flex;gap:6px;flex-wrap:wrap}
 .dk-topics a{display:inline-flex;align-items:center;gap:5px;font:600 13px var(--sans);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.7)}
-.dk-topics a.on,.dk-topics a:hover{background:var(--ink);color:#fff}.dk-topics .ico{display:none}.dk-topics a>*{flex:none}.dk-topics em{font-style:normal;opacity:.55}
+.dk-topics a.on,.dk-topics a:hover{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.dk-topics .ico{display:none}.dk-topics a>*{flex:none}.dk-topics em{font-style:normal;opacity:.55}
 .dk-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-flow:dense}
-.tile{display:block;background:#fff;border-radius:var(--rad);padding:22px 24px;box-shadow:0 1px 2px rgba(42,36,32,.04),0 10px 30px rgba(42,36,32,.05)}
-a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-3px) rotate(-.3deg)}
-.lilac{background:#ece6ff}.butter{background:#fff3c8}.mint{background:#dcf3e3}.peach{background:#ffe3d3}.blue{background:#e4ebff}.rose{background:#ffe4e1}
+.tile{display:block;background:#fff;border-radius:var(--rad);padding:22px 24px;border:1px solid var(--line)}
+a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-2px)}
+.lilac{background:#f1eff6}.butter{background:#f8f4e4}.mint{background:#eef3ee}.peach{background:#f7efe8}.blue{background:#edf0f6}.rose{background:#f6eeec}
 .dk-k{font:700 12px var(--sans);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .dk-lead{grid-column:span 8;grid-row:span 2}
 .dk-leadrow{display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
@@ -45,7 +47,7 @@ a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-3px) rotate(
 .dk-numgrid b{display:block;font:800 42px/1 var(--serif);color:var(--ink)}
 .dk-quiz{grid-column:span 4}
 .dk-qh{font:600 19px/1.3 var(--serif);margin:6px 0 12px}
-.dk-qb{display:flex;gap:6px}.dk-qb button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:8px 6px;font:700 13.5px var(--sans)}
+.dk-qb{display:flex;gap:6px}.dk-qb button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 6px;font:700 13.5px var(--sans)}
 .dk-qb button.right.L{background:var(--L);border-color:var(--L);color:#fff}.dk-qb button.right.R{background:var(--R);border-color:var(--R);color:#fff}.dk-qb button.right.C{background:var(--ink);color:#fff}
 .dk-qb button:disabled:not(.right){opacity:.4}
 .dk-qr{font-size:14px;margin-top:10px}.dk-qr a{text-decoration:underline}
@@ -71,7 +73,7 @@ a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-3px) rotate(
 .dk-fine{grid-column:span 12}
 .dk-foot{max-width:var(--maxw);margin:0 auto;padding:16px 28px 40px;font-size:13px;color:var(--muted)}
 .dk-foot a{text-decoration:underline}
-.dk-designs{margin-top:8px}.dk-designs a{text-decoration:none;font-weight:700;margin-right:8px}.dk-designs a.on{background:var(--ink);color:#fff;padding:2px 9px;border-radius:999px}
+.dk-designs{margin-top:8px}.dk-designs a{text-decoration:none;font-weight:700;margin-right:8px}.dk-designs a.on{background:var(--panel2);color:var(--ink);padding:2px 9px;border-radius:999px}
 .narrow h1,.score,.idle b,.spinbar .lvl,.statbig b,.bcard .big,.sechead h2,.storyp h1{font-family:var(--serif);font-weight:800;text-transform:none;letter-spacing:-.02em}
 .card{border:0;box-shadow:0 1px 2px rgba(42,36,32,.04),0 10px 30px rgba(42,36,32,.05)}
 @media (max-width:1200px){.dk-lead{grid-column:span 12;grid-row:auto}.dk-nums,.dk-quiz,.dk-blind,.dk-me,.dk-story,.dk-cov,.dk-side{grid-column:span 6}.dk-cloud,.dk-stm,.dk-cmp,.dk-cloud.sm{grid-column:span 12}.dk-grid.story .dk-lead{grid-column:span 12}}
