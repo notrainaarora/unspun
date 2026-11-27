@@ -2,7 +2,9 @@
    Version a = main (light, Ground-style sidebar). b = Night desk (dark). c = Broadsheet (newspaper). d = Spectrum (feed app). */
 (() => {
 const V = document.documentElement.dataset.v || "a";
-const BASE = { a:"/", b:"/v1/", c:"/v2/", d:"/v3/" };
+const BASE = { a:"/", b:"/v1/", c:"/v2/", d:"/v3/", e:"/v4/", f:"/v5/", g:"/v6/" };
+const DESIGNS = [["a","Main"],["b","Night"],["c","Paper"],["d","Spectrum"],["e","Highlighter"],["f","Face-off"],["g","Desk"]];
+const SKIN = window.UNSPUN_SKIN || {}; // a version can supply its own chrome, home page and story page
 const FEED = { live:false, kind:"", top:[], updated:null, topUpdated:null, stm:[] };
 const LEAN = { L:{ name:"Left", c:"var(--L)" }, C:{ name:"Center", c:"var(--C)" }, R:{ name:"Right", c:"var(--R)" } };
 const PARTY = { a:{ name:"Democratic side", short:"Democrat", c:"var(--L)" }, c:{ name:"Republican side", short:"Republican", c:"var(--R)" } };
@@ -31,7 +33,7 @@ const TOOLS = [["analyze","Unspin an article","pen"],["play","Spot the spin","ga
 const MORE = [["sources","Sources & ratings","src"],["method","How it works","info"]];
 const navLink = ([r, label, ic]) => `<a href="#${r}" data-nav="${r}">${ico(ic)}<span>${label}</span></a>`;
 const dateLong = new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
-document.body.innerHTML = `
+const DEFAULT_CHROME = () => `
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <aside class="side" id="side" aria-label="Sections">
@@ -41,7 +43,7 @@ document.body.innerHTML = `
     <div class="navh">Tools</div><nav class="nav">${TOOLS.map(navLink).join("")}</nav>
     <div class="navh">Topics</div><nav class="nav topics" id="topics"></nav>
     <div class="navh">More</div><nav class="nav">${MORE.map(navLink).join("")}</nav>
-    <div class="side-foot"><div class="navh">Try a design</div><div class="vers">${[["a","Main"],["b","Night"],["c","Paper"],["d","Spectrum"]].map(([k, n]) => `<a href="${BASE[k]}" class="${k === V ? "on" : ""}">${n}</a>`).join("")}</div><div class="upd" id="upd"></div></div>
+    <div class="side-foot"><div class="navh">Try a design</div><div class="vers">${DESIGNS.map(([k, n]) => `<a href="${BASE[k]}" class="${k === V ? "on" : ""}">${n}</a>`).join("")}</div><div class="upd" id="upd"></div></div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="content">
@@ -53,10 +55,12 @@ document.body.innerHTML = `
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
+document.body.innerHTML = SKIN.chrome ? SKIN.chrome({ NAV, TOOLS, MORE, DESIGNS, BASE, V, ico, navLink, dateLong }) : DEFAULT_CHROME();
 const main = $("#main");
 const openSide = (on) => document.body.classList.toggle("side-open", on);
-$("#openSide").onclick = () => openSide(true); $("#closeSide").onclick = $("#scrim").onclick = () => openSide(false);
-$("#searchF").onsubmit = (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) location.hash = "search-" + enc(q); };
+if ($("#openSide")) $("#openSide").onclick = () => openSide(true);
+if ($("#closeSide")) $("#closeSide").onclick = $("#scrim").onclick = () => openSide(false);
+if ($("#searchF")) $("#searchF").onsubmit = (e) => { e.preventDefault(); const q = $("#q").value.trim(); if (q) location.hash = "search-" + enc(q); };
 
 /* ---------- small building blocks ---------- */
 function covBar(cov, opts = {}){
@@ -225,7 +229,7 @@ function show(){
 }
 window.addEventListener("hashchange", show);
 
-ROUTE.home = () => { main.innerHTML = HOME[V](); wireSideTabs(); };
+ROUTE.home = () => { main.innerHTML = SKIN.home ? SKIN.home(U) : HOME[V](); wireSideTabs(); if (SKIN.afterHome) SKIN.afterHome(U); };
 
 ROUTE.top = () => {
   const ts = [...new Set(FEED.top.map((n) => n.topic))];
@@ -256,7 +260,7 @@ ROUTE.search = (q) => {
   const ql = q.toLowerCase(), hit = (s) => (s || "").toLowerCase().includes(ql);
   const n = FEED.top.filter((x) => hit(x.headline) || hit(x.summary) || x.items.some((i) => hit(i.title) || hit(i.outlet)));
   const s = FEED.stm.filter((p) => hit(p.article) || hit(p.outlet) || hit(p.topic));
-  $("#q").value = q;
+  if ($("#q")) $("#q").value = q;
   main.innerHTML = `<div class="page">${sectionHead(`Results for “${esc(q)}”`, `${n.length + s.length} found in today's stories and statements.`)}${n.length ? `<div class="grid">${n.map(storyCard).join("")}</div>` : ""}${s.length ? `<h3 class="subh">Read in full</h3><div class="grid">${s.map(stmCard).join("")}</div>` : ""}${!n.length && !s.length ? `<p class="empty">No matches. Try another word, or <a href="#analyze">paste an article to unspin it</a>.</p>` : ""}</div>`;
 };
 
@@ -503,6 +507,13 @@ async function shareCard(o){
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast("Share card downloaded");
 }
 
+/* ---------- what a version's own layout can use ---------- */
+const U = { FEED, LEAN, PARTY, OUTLETS, BASE, DESIGNS, V, main, pct, enc, ago, esc, initials, leanOf, ico, toast, covBar, covLine, blindTag, markTitle, mostLoaded, flagCount, pickSide,
+  newsHref, stmHref, head, stmTitle, words, mins, partyDot, outletChip, storyRow, storyCard, blindCard, stmCard, leadStory, sideTabs, sidePane, wireSideTabs, briefCard,
+  myBiasMini, topicCounts, sectionHead, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf };
+window.UNSPUN = U;
+if (SKIN.news) { const base = ROUTE.news; ROUTE.news = (id) => SKIN.news(U, id, base); }
+
 /* ---------- data ---------- */
 function useFeed(d){
   FEED.updated = d.updated; FEED.topUpdated = d.topUpdated;
@@ -519,9 +530,10 @@ function useFeed(d){
 }
 function ready(){
   if (!FEED.stm.length) FEED.stm = PRESETS.slice();
-  $("#topics").innerHTML = topicCounts().slice(0, 12).map(([t, k]) => `<a href="#topic-${enc(t)}" data-t="${esc(t)}">${ico("hash")}<span>${esc(t)}</span><em>${k}</em></a>`).join("") || `<span class="muted small">Topics appear after the daily update.</span>`;
+  if ($("#topics")) $("#topics").innerHTML = topicCounts().slice(0, 12).map(([t, k]) => `<a href="#topic-${enc(t)}" data-t="${esc(t)}">${ico("hash")}<span>${esc(t)}</span><em>${k}</em></a>`).join("") || `<span class="muted small">Topics appear after the daily update.</span>`;
   const u = FEED.updated ? new Date(FEED.updated) : null;
-  $("#upd").textContent = u ? "Updated " + u.toLocaleString("en-US", { weekday:"short", hour:"numeric", minute:"2-digit" }) + " · new every morning" : "";
+  if ($("#upd")) $("#upd").textContent = u ? "Updated " + u.toLocaleString("en-US", { weekday:"short", hour:"numeric", minute:"2-digit" }) + " · new every morning" : "";
+  if (SKIN.ready) SKIN.ready(U);
   show();
 }
 main.innerHTML = `<div class="page"><p class="muted">Loading today's stories…</p></div>`;
