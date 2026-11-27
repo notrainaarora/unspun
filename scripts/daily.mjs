@@ -23,7 +23,8 @@ const HOW_MANY = 6;
 const PER_SIDE = 3;            // never more than half the page from one side
 const MAX_AGE_DAYS = 5;        // government offices post less often than newsrooms
 const REUSE_AFTER_DAYS = 14;   // don't show the same statement again for two weeks
-const MIN_CHARS = 500, MAX_CHARS = 12000;
+const MIN_CHARS = 500, MAX_CHARS = 8000;
+const TIME_BUDGET_MS = 22 * 60 * 1000; // stop starting new stories after this, so the job always saves before GitHub's 30-minute limit
 
 // side "a" = Democratic offices, side "c" = Republican offices and the current (Republican) White House.
 // When the White House changes party, move it to the other side. Feeds that stop posting are simply skipped.
@@ -148,9 +149,9 @@ async function fullText(it) {
 const usable = (it) => !SKIP.test(it.title) && !/(^|\/)(video|watch|live)(\/|$)/i.test(it.url);
 
 // Call one of the website's API handlers directly, as if the browser had.
-// The free Gemini tier allows 5 requests a minute, so space every call out.
+// The free Gemini tier allows about 5 requests a minute, so space every call out generously.
 let n = 0, last = 0;
-const GAP = Number(process.env.UNSPUN_GAP ?? 13000);
+const GAP = Number(process.env.UNSPUN_GAP ?? 20000);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function pace() { const wait = last + GAP - Date.now(); if (wait > 0) await sleep(wait); last = Date.now(); }
 async function callApi(fn, body) {
@@ -251,6 +252,7 @@ async function probe() {
 }
 
 export async function main() {
+  const started = Date.now();
   const prev = previous();
   const reuseCutoff = Date.now() - REUSE_AFTER_DAYS * 86400000;
   const used = (prev.used || []).filter((u) => Date.parse(u.date) > reuseCutoff);
@@ -264,6 +266,7 @@ export async function main() {
   const stories = [], perSide = {};
   for (const p of picks) {
     if (stories.length >= HOW_MANY) break;
+    if (Date.now() - started > TIME_BUDGET_MS) { console.log("time budget reached, saving what we have"); break; }
     const it = items[p.index];
     if ((perSide[it.side] || 0) >= PER_SIDE) continue;
     const body = await fullText(it);
@@ -277,7 +280,7 @@ export async function main() {
       const check = await callApi(checkHandler, { article, revised });
       stories.push({
         id: "s" + stories.length + "-" + (it.when || Date.now()),
-        topic: p.topic || "Politics", outlet: it.source, url: it.url,
+        topic: p.topic || "Politics", outlet: it.source, side: it.side, url: it.url,
         when: DAY[new Date(it.when || Date.now()).getDay()],
         article, analysis, rewrite, check,
       });
