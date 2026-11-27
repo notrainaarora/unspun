@@ -69,6 +69,7 @@ const SOURCES = [
 
 // To try new feeds, add them here and run the workflow with "Only test the feeds" ticked.
 const CANDIDATES = [...SOURCES];
+const newsCandidates = () => NEWS.map((n) => ({ name: n.outlet, side: n.lean, url: n.url }));
 
 // Skip things that aren't real statements, and things that usually reprint copyrighted news
 // articles or op-eds published in newspapers.
@@ -230,7 +231,7 @@ async function candidates(sources) {
 
 async function probe() {
   const cutoff = Date.now() - MAX_AGE_DAYS * 86400000, fresh = Date.now() - 21 * 86400000;
-  const queue = [...CANDIDATES], tally = { ok: 0, fail: 0 };
+  const queue = [...CANDIDATES, ...newsCandidates()], tally = { ok: 0, fail: 0 };
   async function one(src) {
     let items;
     try { items = parseFeed(await fetchText(src.url), src); }
@@ -251,6 +252,149 @@ async function probe() {
   console.log("PROBE DONE", tally);
 }
 
+
+/* ---------- Today's top stories: how outlets across the spectrum headlined the same events ---------- */
+// Leans are AllSides Media Bias Ratings (allsides.com/media-bias): L = Left or Lean Left, C = Center, R = Right or Lean Right.
+// Only headlines and links are shown on the site; summaries are written by Gemini in its own words.
+const N = (outlet, rating, url) => ({ outlet, rating, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", url });
+const NEWS = [
+  N("NPR", "Lean Left", "https://feeds.npr.org/1001/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1014/rss.xml"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us-news/rss"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/main"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/news"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/topstories"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/US.xml"),
+  N("Politico", "Lean Left", "https://rss.politico.com/politics-news.xml"),
+  N("The Washington Post", "Lean Left", "https://feeds.washingtonpost.com/rss/national"),
+  N("The Hill", "Center", "https://thehill.com/homenews/feed/"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"),
+  N("The Wall Street Journal", "Center", "https://feeds.a.dj.com/rss/RSSWorldNews.xml"),
+  N("Newsweek", "Center", "https://www.newsweek.com/rss"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/latest.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/politics.xml"),
+  N("New York Post", "Right", "https://nypost.com/news/feed/"),
+  N("Breitbart", "Right", "https://feeds.feedburner.com/breitbart"),
+  N("Washington Examiner", "Lean Right", "https://www.washingtonexaminer.com/feed"),
+  N("The Washington Times", "Lean Right", "https://www.washingtontimes.com/rss/headlines/news/"),
+  N("Newsmax", "Right", "https://www.newsmax.com/rss/Newsfront/16/"),
+];
+const TOP_MAX = 8;
+
+const clusterSchema = {
+  type: "object",
+  properties: {
+    stories: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          topic: { type: "string", description: "One or two words, e.g. Politics, Economy, Weather, Courts, World, Health, Sports, Holidays." },
+          members: { type: "array", items: { type: "integer" }, description: "Numbers of the headlines about this same event, one per outlet, up to 8." },
+          headline: { type: "string", description: "A neutral headline in your own words: facts only, no loaded words." },
+          summary: { type: "string", description: "Two short neutral sentences in your own words saying what happened. Do not copy outlet wording." },
+        },
+        required: ["topic", "members", "headline", "summary"],
+      },
+    },
+  },
+  required: ["stories"],
+};
+const framingSchema = {
+  type: "object",
+  properties: {
+    headlines: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          id: { type: "string" },
+          flags: { type: "array", items: { type: "object", properties: {
+            quote: { type: "string", description: "Exact words copied from that headline." },
+            type: { type: "string", enum: ["emotional_language", "loaded_term", "subjective_claim", "political_framing", "sensationalism", "selective_emphasis", "unequal_attribution", "headline"] },
+            explanation: { type: "string", description: "One short sentence: why this wording pushes the reader." },
+          }, required: ["quote", "type", "explanation"] } },
+        },
+        required: ["id", "flags"],
+      },
+    },
+    stories: {
+      type: "array",
+      items: { type: "object", properties: {
+        k: { type: "integer" },
+        compare: { type: "string", description: "One or two sentences on how the framing differs between the left-, center- and right-leaning headlines. Name outlets, describe word choices, stay neutral." },
+      }, required: ["k", "compare"] },
+    },
+  },
+  required: ["headlines", "stories"],
+};
+
+async function newsItems() {
+  const all = (await Promise.all(NEWS.map(async (n) => {
+    try {
+      const items = parseFeed(await fetchText(n.url), { name: n.outlet, side: n.lean });
+      console.log("news ok", n.outlet, items.length);
+      return items.map((x) => ({ ...x, outlet: n.outlet, rating: n.rating, lean: n.lean }));
+    } catch (e) { console.log("news failed", n.outlet, n.url, e.message); return []; }
+  }))).flat();
+  const cutoff = Date.now() - 30 * 3600000, seen = new Set();
+  return all.filter((x) => (!x.when || x.when > cutoff) && !/^(watch|live|video|opinion|podcast|quiz)\b/i.test(x.title))
+    .filter((x) => { const k = x.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+export async function topStories() {
+  let items = await newsItems();
+  // Keep the list a manageable size while giving every outlet a fair share.
+  const byOutlet = {};
+  items.forEach((x) => (byOutlet[x.outlet] = byOutlet[x.outlet] || []).push(x));
+  items = Object.values(byOutlet).flatMap((list) => list.slice(0, 14)).slice(0, 240);
+  console.log("news candidates", items.length, "from", Object.keys(byOutlet).length, "outlets");
+  if (items.length < 30) throw new Error("Not enough news headlines today.");
+
+  const list = items.map((x, i) => i + ". [" + x.outlet + "] " + x.title + (x.body ? " | " + x.body.slice(0, 110).replace(/\s+/g, " ") : "")).join("\n");
+  await pace();
+  const c = await callModel({
+    system: PRINCIPLES, schema: clusterSchema,
+    user: "These are today's headlines from news outlets across the political spectrum. Find the " + (TOP_MAX + 2) + " biggest news events that at least 3 different outlets covered. " +
+      "Prefer events covered by outlets on different sides, and include a mix of topics (politics, world, economy, and big general news such as holidays, weather or major incidents). " +
+      "For each event list the headlines about that exact event (one per outlet), then write a neutral headline and a two-sentence neutral summary in your own words.\n\nHeadlines:\n" + list,
+  });
+  let stories = (c.stories || []).map((st) => {
+    const seenOutlet = new Set();
+    const valid = (st.members || []).filter((i) => Number.isInteger(i) && items[i] && !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
+    // Up to 8 outlets per story, taking turns between left, center and right so no side crowds the others out.
+    const byLean = { L: [], C: [], R: [] }; valid.forEach((i) => byLean[items[i].lean].push(i));
+    const members = [];
+    while (members.length < 8 && (byLean.L.length || byLean.C.length || byLean.R.length)) for (const l of ["L", "C", "R"]) if (byLean[l].length && members.length < 8) members.push(byLean[l].shift());
+    return { ...st, members };
+  }).filter((st) => st.members.length >= 3 && st.headline).slice(0, TOP_MAX);
+  if (stories.length < 3) throw new Error("Couldn't group enough stories today.");
+
+  const hl = [];
+  stories.forEach((st, k) => st.members.forEach((i, j) => hl.push({ id: k + "-" + j, k, i })));
+  await pace();
+  const f = await callModel({
+    system: PRINCIPLES, schema: framingSchema,
+    user: "Below are headlines grouped by news event, each labeled with its outlet and that outlet's AllSides lean. For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly. Many headlines are plain; give those an empty list. " +
+      "Then, for each event, write one or two sentences on how the framing differs across the left-, center- and right-leaning headlines.\n\n" +
+      stories.map((st, k) => "Event " + k + ": " + st.headline + "\n" + st.members.map((i, j) => "  id " + k + "-" + j + " [" + items[i].outlet + ", " + items[i].rating + "] " + items[i].title).join("\n")).join("\n\n"),
+  });
+  const flagsById = {}, compareByK = {};
+  (f.headlines || []).forEach((h) => flagsById[h.id] = h.flags || []);
+  (f.stories || []).forEach((s2) => compareByK[s2.k] = s2.compare || "");
+
+  return stories.map((st, k) => {
+    const its = st.members.map((i, j) => {
+      const x = items[i];
+      const flags = (flagsById[k + "-" + j] || []).filter((fl) => fl.quote && x.title.includes(fl.quote)).slice(0, 4);
+      return { outlet: x.outlet, rating: x.rating, lean: x.lean, title: x.title, url: x.url, when: x.when, flags };
+    });
+    const cov = { L: 0, C: 0, R: 0 }; its.forEach((x) => cov[x.lean]++);
+    const blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null; // which side barely covered it
+    return { id: "n" + k + "-" + Date.now().toString(36), topic: st.topic || "News", headline: st.headline, summary: st.summary, compare: compareByK[k] || "", coverage: cov, blindspot, items: its };
+  });
+}
+
 export async function main() {
   const started = Date.now();
   const prev = previous();
@@ -258,11 +402,13 @@ export async function main() {
   const used = (prev.used || []).filter((u) => Date.parse(u.date) > reuseCutoff);
   const usedUrls = new Set(used.map((u) => u.url));
 
+  let top = null;
+  try { top = await topStories(); console.log("top stories:", top.map((t) => t.headline + " (" + t.items.length + ")").join(" | ")); }
+  catch (e) { console.log("top stories failed, keeping yesterday's:", e.message); }
+
   const items = (await candidates(SOURCES)).filter((x) => !usedUrls.has(x.url)).slice(0, 150);
   console.log("candidates", items.length, "| a:", items.filter((x) => x.side === "a").length, "| c:", items.filter((x) => x.side === "c").length);
-  if (items.length < 4) throw new Error("Not enough new statements today; keeping yesterday's stories.");
-
-  const picks = balance(await pickStories(items), items);
+  const picks = items.length >= 4 ? balance(await pickStories(items), items) : [];
   const stories = [], perSide = {};
   for (const p of picks) {
     if (stories.length >= HOW_MANY) break;
@@ -288,11 +434,17 @@ export async function main() {
       console.log("done:", it.side, "|", it.source, "|", it.title, "|", body.length, "chars |", analysis.flags.length, "flags");
     } catch (e) { console.log("story failed:", it.title, e.message); if (/used up/i.test(e.message)) break; }
   }
-  if (stories.length < 3) throw new Error("Only " + stories.length + " stories worked today; keeping yesterday's stories.");
   const today = new Date().toISOString().slice(0, 10);
-  const nextUsed = [...used, ...stories.map((s) => ({ url: s.url, date: today }))].slice(-200);
-  fs.writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), kind: "statements", stories, used: nextUsed }, null, 1));
-  console.log("wrote", OUT, stories.length, "stories");
+  const okStories = stories.length >= 3;
+  if (!okStories) console.log("Only " + stories.length + " statements worked today; keeping yesterday's statements.");
+  if (!okStories && !top) throw new Error("Nothing new worked today; keeping yesterday's page.");
+  const nextUsed = okStories ? [...used, ...stories.map((s) => ({ url: s.url, date: today }))].slice(-200) : (prev.used || []);
+  fs.writeFileSync(OUT, JSON.stringify({
+    updated: new Date().toISOString(), kind: "statements",
+    top: top || prev.top || [], topUpdated: top ? new Date().toISOString() : (prev.topUpdated || null),
+    stories: okStories ? stories : (prev.stories || []), used: nextUsed,
+  }, null, 1));
+  console.log("wrote", OUT, (top || []).length, "top stories,", stories.length, "statements");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
