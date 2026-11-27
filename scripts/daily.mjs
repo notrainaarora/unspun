@@ -274,6 +274,18 @@ async function probe() {
   }
   await Promise.all(Array.from({ length: 8 }, async () => { while (queue.length) await one(queue.shift()); }));
   console.log("PROBE DONE", tally);
+  // News feeds for the top stories.
+  const nt = { ok: 0, stale: 0, failed: 0 };
+  await Promise.all(NEWS.map(async (n) => {
+    try {
+      const items = parseFeed(await fetchText(n.url), { name: n.outlet, side: n.lean });
+      const newest = Math.max(0, ...items.map((x) => x.when || 0));
+      const fresh = items.filter((x) => x.when && x.when > Date.now() - 36 * 3600000).length;
+      if (!items.length || (newest && newest < Date.now() - 4 * 86400000)) { nt.stale++; console.log("NEWS STALE |", n.outlet, "|", n.url, "|", items.length, "items"); return; }
+      nt.ok++; console.log("NEWS OK |", n.outlet, "|", n.url, "|", items.length, "items,", fresh, "in 36h");
+    } catch (e) { nt.failed++; console.log("NEWS FAILED |", n.outlet, "|", n.url, "|", e.message); }
+  }));
+  console.log("NEWS PROBE DONE", nt);
 }
 
 
@@ -282,26 +294,125 @@ async function probe() {
 // Only headlines and links are shown on the site; summaries are written by Gemini in its own words.
 const N = (outlet, rating, url) => ({ outlet, rating, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", url });
 const NEWS = [
+  // Left / Lean Left
   N("NPR", "Lean Left", "https://feeds.npr.org/1001/rss.xml"),
   N("NPR", "Lean Left", "https://feeds.npr.org/1014/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1004/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1006/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1019/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1128/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1007/rss.xml"),
+  N("NPR", "Lean Left", "https://feeds.npr.org/1055/rss.xml"),
   N("The Guardian", "Left", "https://www.theguardian.com/us-news/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us-news/us-politics/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/world/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us/business/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us/technology/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us/environment/rss"),
+  N("The Guardian", "Left", "https://www.theguardian.com/us/sport/rss"),
   N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/main"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/politics"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/world"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/moneywatch"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/health"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/technology"),
+  N("CBS News", "Lean Left", "https://www.cbsnews.com/latest/rss/science"),
   N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/news"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/politics"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/world"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/business"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/health"),
+  N("NBC News", "Lean Left", "https://feeds.nbcnews.com/nbcnews/public/tech"),
   N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/topstories"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/politicsheadlines"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/internationalheadlines"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/moneyheadlines"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/healthheadlines"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/technologyheadlines"),
+  N("ABC News", "Lean Left", "https://abcnews.go.com/abcnews/sportsheadlines"),
   N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/US.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Climate.xml"),
+  N("The New York Times", "Lean Left", "https://rss.nytimes.com/services/xml/rss/nyt/Sports.xml"),
   N("Politico", "Lean Left", "https://rss.politico.com/politics-news.xml"),
+  N("Politico", "Lean Left", "https://rss.politico.com/congress.xml"),
+  N("Politico", "Lean Left", "https://rss.politico.com/healthcare.xml"),
+  N("Politico", "Lean Left", "https://rss.politico.com/economy.xml"),
+  N("Politico", "Lean Left", "https://rss.politico.com/defense.xml"),
   N("The Washington Post", "Lean Left", "https://feeds.washingtonpost.com/rss/national"),
+  N("The Washington Post", "Lean Left", "https://feeds.washingtonpost.com/rss/politics"),
+  N("The Washington Post", "Lean Left", "https://feeds.washingtonpost.com/rss/world"),
+  N("The Washington Post", "Lean Left", "https://feeds.washingtonpost.com/rss/business"),
+  N("Axios", "Lean Left", "https://api.axios.com/feed/"),
+  N("CNN", "Left", "http://rss.cnn.com/rss/cnn_topstories.rss"),
+  N("CNN", "Left", "http://rss.cnn.com/rss/cnn_allpolitics.rss"),
+  N("Vox", "Left", "https://www.vox.com/rss/index.xml"),
+  N("HuffPost", "Left", "https://www.huffpost.com/section/front-page/feed"),
+  N("The Atlantic", "Left", "https://www.theatlantic.com/feed/all/"),
+  N("Time", "Lean Left", "https://time.com/feed/"),
+  // Center
   N("The Hill", "Center", "https://thehill.com/homenews/feed/"),
+  N("The Hill", "Center", "https://thehill.com/policy/healthcare/feed/"),
+  N("The Hill", "Center", "https://thehill.com/policy/technology/feed/"),
+  N("The Hill", "Center", "https://thehill.com/policy/international/feed/"),
+  N("The Hill", "Center", "https://thehill.com/policy/energy-environment/feed/"),
+  N("The Hill", "Center", "https://thehill.com/business/feed/"),
+  N("The Hill", "Center", "https://thehill.com/regulation/court-battles/feed/"),
+  N("The Hill", "Center", "https://thehill.com/homenews/senate/feed/"),
+  N("The Hill", "Center", "https://thehill.com/homenews/house/feed/"),
   N("BBC News", "Center", "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/technology/rss.xml"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/health/rss.xml"),
+  N("BBC News", "Center", "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
   N("The Wall Street Journal", "Center", "https://feeds.a.dj.com/rss/RSSWorldNews.xml"),
+  N("The Wall Street Journal", "Center", "https://feeds.a.dj.com/rss/WSJcomUSBusiness.xml"),
+  N("The Wall Street Journal", "Center", "https://feeds.a.dj.com/rss/RSSMarketsMain.xml"),
+  N("The Wall Street Journal", "Center", "https://feeds.a.dj.com/rss/RSSWSJD.xml"),
   N("Newsweek", "Center", "https://www.newsweek.com/rss"),
+  N("Bloomberg", "Center", "https://feeds.bloomberg.com/politics/news.rss"),
+  N("Bloomberg", "Center", "https://feeds.bloomberg.com/markets/news.rss"),
+  N("Bloomberg", "Center", "https://feeds.bloomberg.com/technology/news.rss"),
+  N("NewsNation", "Center", "https://www.newsnationnow.com/feed/"),
+  N("Christian Science Monitor", "Center", "https://rss.csmonitor.com/feeds/all"),
+  // Right / Lean Right
   N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/latest.xml"),
   N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/politics.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/us.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/world.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/health.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/tech.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/science.xml"),
+  N("Fox News", "Right", "https://moxie.foxnews.com/google-publisher/sports.xml"),
   N("New York Post", "Right", "https://nypost.com/news/feed/"),
+  N("New York Post", "Right", "https://nypost.com/us-news/feed/"),
+  N("New York Post", "Right", "https://nypost.com/world-news/feed/"),
+  N("New York Post", "Right", "https://nypost.com/business/feed/"),
+  N("New York Post", "Right", "https://nypost.com/tech/feed/"),
+  N("New York Post", "Right", "https://nypost.com/sports/feed/"),
   N("Breitbart", "Right", "https://feeds.feedburner.com/breitbart"),
+  N("Breitbart", "Right", "https://www.breitbart.com/politics/feed/"),
+  N("Breitbart", "Right", "https://www.breitbart.com/economy/feed/"),
+  N("Breitbart", "Right", "https://www.breitbart.com/world-news/feed/"),
   N("Washington Examiner", "Lean Right", "https://www.washingtonexaminer.com/feed"),
   N("The Washington Times", "Lean Right", "https://www.washingtontimes.com/rss/headlines/news/"),
+  N("The Washington Times", "Lean Right", "https://www.washingtontimes.com/rss/headlines/news/politics/"),
+  N("The Washington Times", "Lean Right", "https://www.washingtontimes.com/rss/headlines/news/world/"),
+  N("The Washington Times", "Lean Right", "https://www.washingtontimes.com/rss/headlines/news/business-economy/"),
   N("Newsmax", "Right", "https://www.newsmax.com/rss/Newsfront/16/"),
+  N("Newsmax", "Right", "https://www.newsmax.com/rss/Politics/1/"),
+  N("Newsmax", "Right", "https://www.newsmax.com/rss/US/18/"),
+  N("The Daily Caller", "Lean Right", "https://dailycaller.com/feed/"),
+  N("National Review", "Right", "https://www.nationalreview.com/news/feed/"),
+  N("The Daily Wire", "Right", "https://www.dailywire.com/feeds/rss.xml"),
+  N("The Federalist", "Right", "https://thefederalist.com/feed/"),
+  N("Washington Free Beacon", "Right", "https://freebeacon.com/feed/"),
+  N("Reason", "Lean Right", "https://reason.com/feed/"),
 ];
 const TOP_MAX = 8;
 
