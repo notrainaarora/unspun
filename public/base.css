@@ -272,3 +272,16 @@ textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:
   .seg button{padding:6px 10px}
   .sechead:first-child h2{font-size:26px}
 }
+
+/* how one side covered a story */
+.sidex{margin:2px 0 12px}
+.sx-angle{font-size:15.5px;line-height:1.5;margin:0 0 10px}
+.sx-slant{display:inline-block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;border-radius:5px;padding:2px 7px;margin-right:8px;vertical-align:1px;background:var(--panel2);color:var(--muted)}
+.sx-slant.clear{background:#f6e2d6;color:#8c3d22}.sx-slant.some{background:#f6ecc9;color:#7a5d12}.sx-slant.none{background:#e3eee3;color:#2f6a3a}
+.sx-ev{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.sx-ev li{font-size:14.5px;line-height:1.5;padding-left:12px;border-left:2px solid var(--line)}
+.sx-ev li b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:1px}
+.sx-ev q{font-family:var(--serif);background:var(--y);padding:0 2px;quotes:"\201C" "\201D"}
+.sx-miss{font-size:14.5px;line-height:1.5;margin:0 0 8px}.sx-miss b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sx-why{font-size:12.5px;line-height:1.5;color:var(--muted);margin:6px 0 12px}
+.sidex p,.sidex li,.sidex .sx-angle{color:var(--ink)}.sidex .sx-why{color:var(--muted)}
