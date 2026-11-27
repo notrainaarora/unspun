@@ -132,11 +132,12 @@ window.UNSPUN_SKIN = (() => {
       const n = U.FEED.top.find((x) => x.id === id); if (!n) return base(id);
       U.logRead({ id:n.id, kind:"story", topic:n.topic, blind:n.blindspot });
       const col = (k, name) => { const its = n.items.filter((x) => x.lean === k);
-        return `<section class="fo-col ${k}"><h2>${name}<span>${its.length}</span></h2>${its.map((x) => `<div class="fo-h" data-j="${n.items.indexOf(x)}"><div class="fo-src">${U.esc(x.outlet)} · ${U.esc(x.rating)}</div><p>${U.markTitle(x.title, x.flags)}</p><div class="whys"></div><a class="fo-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read full article ↗</a></div>`).join("") || `<p class="fo-none">Didn't cover it.</p>`}</section>`; };
+        return `<section class="fo-col ${k}"><h2>${name}<span>${its.length}</span></h2>${its.map((x) => `<div class="fo-h" data-j="${n.items.indexOf(x)}"><div class="fo-src">${U.esc(x.outlet)} · ${U.esc(x.rating)}</div><p>${U.markTitle(x.title, x.flags)}</p>${x.desc ? `<p class="desc">${U.esc(x.desc)}</p>` : ""}<div class="whys"></div><a class="fo-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read full article ↗</a></div>`).join("") || `<p class="fo-none">Didn't cover it.</p>`}</section>`; };
       U.main.innerHTML = `<article class="fo-story"><div class="fo-tag">${U.esc(n.topic)} · ${n.items.length} outlets</div>
         <div class="fo-factbox"><span>The facts</span><h1>${U.esc(n.headline)}</h1>${n.summary ? `<p>${U.esc(n.summary)}</p>` : ""}</div>
         <div class="fo-score"><div class="L"><b>${loaded(n, "L")}</b>loaded words<br>from the left</div><div class="mid">SPIN<br>SCORE</div><div class="R"><b>${loaded(n, "R")}</b>loaded words<br>from the right</div></div>
         ${n.compare ? `<div class="fo-ref"><b>Ref's call:</b> ${U.esc(n.compare)}</div>` : ""}
+        ${U.fullStory(n)}
         <div class="fo-cols">${col("L", "Left")}${col("C", "Center")}${col("R", "Right")}</div>
         <p class="fine">Tap a highlighted word to see why it was flagged. Articles belong to their publishers, so we link to them. <a href="#statements">Government statements are shown in full.</a></p>
         <div class="acts"><button class="btn ghost" id="cp">Copy link</button></div></article>`;
