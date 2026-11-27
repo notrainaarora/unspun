@@ -5,7 +5,8 @@ const V = document.documentElement.dataset.v || "a";
 const BASE = { a:"/", b:"/v1/", c:"/v2/", d:"/v3/", e:"/v4/", f:"/v5/", g:"/v6/", h:"/v7/", i:"/v8/", j:"/v9/" };
 const DESIGNS = [["a","Main"],["b","Night"],["c","Paper"],["d","Spectrum"],["e","Highlighter"],["f","Face-off"],["g","Desk"],["h","Reader"],["i","Briefing"],["j","Slate"]];
 const SKIN = window.UNSPUN_SKIN || {}; // a version can supply its own chrome, home page and story page
-const FEED = { live:false, kind:"", top:[], updated:null, topUpdated:null, stm:[] };
+const FEED = { live:false, kind:"", top:[], archive:[], updated:null, topUpdated:null, stm:[] };
+const ALLN = () => FEED.top.concat(FEED.archive); // today's stories, then the last few days'
 const LEAN = { L:{ name:"Left", c:"var(--L)" }, C:{ name:"Center", c:"var(--C)" }, R:{ name:"Right", c:"var(--R)" } };
 const PARTY = { a:{ name:"Democratic side", short:"Democrat", c:"var(--L)" }, c:{ name:"Republican side", short:"Republican", c:"var(--R)" } };
 const pct = (n, t) => t ? Math.round(100 * n / t) : 0;
@@ -15,7 +16,7 @@ const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList
 const initials = (s) => s.replace(/^The /, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
 
 /* Outlets we read, with AllSides Media Bias Ratings (allsides.com/media-bias). */
-const OUTLETS = [["NPR","Lean Left"],["The Guardian","Left"],["CBS News","Lean Left"],["NBC News","Lean Left"],["ABC News","Lean Left"],["The New York Times","Lean Left"],["Politico","Lean Left"],["The Washington Post","Lean Left"],["The Hill","Center"],["BBC News","Center"],["The Wall Street Journal","Center"],["Newsweek","Center"],["Fox News","Right"],["New York Post","Right"],["Breitbart","Right"],["Washington Examiner","Lean Right"],["The Washington Times","Lean Right"],["Newsmax","Right"]];
+const OUTLETS = [["NPR","Lean Left"],["The New York Times","Lean Left"],["The Washington Post","Lean Left"],["CBS News","Lean Left"],["NBC News","Lean Left"],["ABC News","Lean Left"],["Politico","Lean Left"],["Axios","Lean Left"],["Time","Lean Left"],["The Guardian","Left"],["Vox","Left"],["The Atlantic","Left"],["The Hill","Center"],["BBC News","Center"],["Newsweek","Center"],["Bloomberg","Center"],["NewsNation","Center"],["Christian Science Monitor","Center"],["Washington Examiner","Lean Right"],["The Washington Times","Lean Right"],["The Daily Caller","Lean Right"],["Reason","Lean Right"],["Fox News","Right"],["New York Post","Right"],["Breitbart","Right"],["Newsmax","Right"],["National Review","Right"],["The Daily Wire","Right"],["The Federalist","Right"],["Washington Free Beacon","Right"]];
 const leanOf = (rating) => /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C";
 
 /* ---------- reading history (this browser only) for My news bias ---------- */
@@ -120,14 +121,28 @@ function sideTabs(n){
   const first = ["L","C","R"].find((k) => pickSide(n, k)) || "C";
   return `<div class="sidetabs" data-n="${esc(n.id)}"><div class="seg" role="tablist">${["L","C","R"].map((k) => `<button role="tab" class="${k} ${k === first ? "on" : ""}" data-k="${k}" aria-selected="${k === first}">${LEAN[k].name}<span>${n.coverage[k]}</span></button>`).join("")}</div><div class="sidepane">${sidePane(n, first)}</div></div>`;
 }
+const SLANT = { clear:"Clear slant", some:"Some slant", none:"Straight coverage" };
+const KIND = { word_choice:"Word choice", what_leads:"What comes first", sources_quoted:"Who gets quoted", left_out:"Left out", added_context:"Added context", tone:"Tone" };
+// How one side covered the story: its angle, the evidence for it, what it left out, and why its outlets count as that side.
+function sideBlock(n, k, opts = {}){
+  const sd = n.sides && n.sides[k];
+  if (!sd) return "";
+  if (typeof sd === "string") return `<p class="sidesum">${esc(sd)}</p>`;
+  const ev = (sd.evidence || []).slice(0, opts.max || 4);
+  const rated = n.items.filter((x) => x.lean === k).map((x) => `${esc(x.outlet)} (${esc(x.rating)})`);
+  return `<div class="sidex ${k}">${sd.angle ? `<p class="sx-angle"><span class="sx-slant ${esc(sd.slant)}">${SLANT[sd.slant] || "Slant"}</span>${esc(sd.angle)}</p>` : ""}
+    ${ev.length ? `<ul class="sx-ev">${ev.map((e) => `<li><b>${KIND[e.kind] || "Evidence"}</b>${esc(e.detail)}${e.quote ? ` <q>${esc(e.quote)}</q>` : ""}</li>`).join("")}</ul>` : ""}
+    ${sd.missing && !opts.short ? `<p class="sx-miss"><b>What it leaves out</b>${esc(sd.missing)}</p>` : ""}
+    ${!opts.short && rated.length ? `<p class="sx-why">Why these count as ${LEAN[k].name.toLowerCase()}: AllSides rates ${[...new Set(rated)].join(", ")} from each outlet's overall coverage, not from this one article. The points above are what shows up in this story.</p>` : ""}</div>`;
+}
 function sidePane(n, k){
   const its = n.items.filter((x) => x.lean === k);
   if (!its.length) return `<p class="empty">No ${LEAN[k].name.toLowerCase()}-leaning outlet we read covered this.</p>`;
-  return (n.sides && n.sides[k] ? `<p class="sidesum">${esc(n.sides[k])}</p>` : "") + its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
+  return sideBlock(n, k) + its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
 }
 function wireSideTabs(root = main){
   $$(".sidetabs", root).forEach((box) => {
-    const n = FEED.top.find((x) => x.id === box.dataset.n); if (!n) return;
+    const n = ALLN().find((x) => x.id === box.dataset.n); if (!n) return;
     $$(".seg button", box).forEach((b) => b.onclick = (e) => { e.preventDefault();
       $$(".seg button", box).forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-selected", o === b); });
       $(".sidepane", box).innerHTML = sidePane(n, b.dataset.k); });
@@ -148,7 +163,7 @@ function myBiasMini(){
 }
 function topicCounts(){
   const c = {};
-  FEED.top.forEach((n) => c[n.topic] = (c[n.topic] || 0) + 1);
+  ALLN().forEach((n) => c[n.topic] = (c[n.topic] || 0) + 1);
   FEED.stm.forEach((p) => c[p.topic] = (c[p.topic] || 0) + 1);
   return Object.entries(c).filter(([t]) => t).sort((a, b) => b[1] - a[1]);
 }
@@ -252,13 +267,13 @@ ROUTE.statements = () => {
   draw(""); $$("#pf button").forEach((b) => b.onclick = () => { $$("#pf button").forEach((o) => o.classList.toggle("on", o === b)); draw(b.dataset.s); });
 };
 ROUTE.topic = (t) => {
-  const n = FEED.top.filter((x) => x.topic === t), s = FEED.stm.filter((p) => p.topic === t);
+  const n = ALLN().filter((x) => x.topic === t), s = FEED.stm.filter((p) => p.topic === t);
   main.innerHTML = `<div class="page">${sectionHead(esc(t), `${n.length} top stor${n.length === 1 ? "y" : "ies"} and ${s.length} statement${s.length === 1 ? "" : "s"} about ${esc(t.toLowerCase())}.`)}
     ${n.length ? `<div class="grid">${n.map(storyCard).join("")}</div>` : ""}${s.length ? `<h3 class="subh">Read in full</h3><div class="grid">${s.map(stmCard).join("")}</div>` : ""}${!n.length && !s.length ? `<p class="empty">Nothing on this topic today.</p>` : ""}</div>`;
 };
 ROUTE.search = (q) => {
   const ql = q.toLowerCase(), hit = (s) => (s || "").toLowerCase().includes(ql);
-  const n = FEED.top.filter((x) => hit(x.headline) || hit(x.summary) || x.items.some((i) => hit(i.title) || hit(i.outlet)));
+  const n = ALLN().filter((x) => hit(x.headline) || hit(x.summary) || x.items.some((i) => hit(i.title) || hit(i.outlet)));
   const s = FEED.stm.filter((p) => hit(p.article) || hit(p.outlet) || hit(p.topic));
   if ($("#q")) $("#q").value = q;
   main.innerHTML = `<div class="page">${sectionHead(`Results for “${esc(q)}”`, `${n.length + s.length} found in today's stories and statements.`)}${n.length ? `<div class="grid">${n.map(storyCard).join("")}</div>` : ""}${s.length ? `<h3 class="subh">Read in full</h3><div class="grid">${s.map(stmCard).join("")}</div>` : ""}${!n.length && !s.length ? `<p class="empty">No matches. Try another word, or <a href="#analyze">paste an article to unspin it</a>.</p>` : ""}</div>`;
@@ -274,11 +289,11 @@ function fullStory(n){
 
 /* ---------- story page (top story compared across outlets) ---------- */
 ROUTE.news = (id) => {
-  const n = FEED.top.find((x) => x.id === id);
+  const n = ALLN().find((x) => x.id === id);
   if (!n) { main.innerHTML = `<div class="page"><p class="empty">That story isn't in today's update. <a href="#top">See today's top stories →</a></p></div>`; return; }
   logRead({ id:n.id, kind:"story", topic:n.topic, blind:n.blindspot });
   const t = n.items.length, srcs = (k) => n.items.filter((x) => !k || x.lean === k);
-  const related = FEED.top.filter((x) => x !== n && x.topic === n.topic).slice(0, 3), relStm = FEED.stm.filter((p) => p.topic === n.topic).slice(0, 3);
+  const related = ALLN().filter((x) => x !== n && x.topic === n.topic).slice(0, 3), relStm = FEED.stm.filter((p) => p.topic === n.topic).slice(0, 3);
   const newest = Math.max(...n.items.map((x) => x.when || 0)), oldest = Math.min(...n.items.map((x) => x.when || Infinity));
   const first = n.items.find((x) => x.when === oldest);
   main.innerHTML = `<div class="storyp">
@@ -519,7 +534,7 @@ async function shareCard(o){
 /* ---------- what a version's own layout can use ---------- */
 const U = { FEED, LEAN, PARTY, OUTLETS, BASE, DESIGNS, V, main, pct, enc, ago, esc, initials, leanOf, ico, toast, covBar, covLine, blindTag, markTitle, mostLoaded, flagCount, pickSide,
   newsHref, stmHref, head, stmTitle, words, mins, partyDot, outletChip, storyRow, storyCard, blindCard, stmCard, leadStory, sideTabs, sidePane, wireSideTabs, briefCard,
-  myBiasMini, topicCounts, sectionHead, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf, fullStory };
+  myBiasMini, topicCounts, sectionHead, ALLN, sideBlock, SLANT, KIND, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf, fullStory };
 window.UNSPUN = U;
 if (SKIN.news) { const base = ROUTE.news; ROUTE.news = (id) => SKIN.news(U, id, base); }
 
@@ -527,6 +542,7 @@ if (SKIN.news) { const base = ROUTE.news; ROUTE.news = (id) => SKIN.news(U, id, 
 function useFeed(d){
   FEED.updated = d.updated; FEED.topUpdated = d.topUpdated;
   if (Array.isArray(d.top)) FEED.top = d.top.filter((n) => n && n.items && n.items.length >= 3);
+  if (Array.isArray(d.archive)) FEED.archive = d.archive.filter((n) => n && n.items && n.items.length >= 3);
   if (Array.isArray(d.stories) && d.stories.length >= 3) {
     FEED.live = true; FEED.kind = d.kind || "";
     // Alternate sides, and switch which side goes first each day so neither party always leads.
