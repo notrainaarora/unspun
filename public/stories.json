@@ -1,254 +1,849 @@
 {
- "updated": "2026-11-27T08:58:15.051Z",
+ "updated": "2026-11-27T20:36:03.014Z",
+ "kind": "statements",
+ "top": [
+  {
+   "id": "n0-mwzfstki",
+   "topic": "Weather",
+   "headline": "Severe Thanksgiving Storm Causes Flooding and Power Outages Across East Coast",
+   "headlineFrom": null,
+   "summary": "A powerful storm system brought heavy rain and high winds to the eastern United States during Thanksgiving. Hundreds of thousands of residents experienced power outages and travel disruptions.",
+   "compare": "Left-leaning outlets tended to use more vivid and dramatic action verbs such as 'batters', 'snarled', and 'wreaks havoc', whereas center outlets stuck strictly to factual counts of power outages.",
+   "coverage": {
+    "L": 7,
+    "C": 1,
+    "R": 0
+   },
+   "blindspot": "R",
+   "items": [
+    {
+     "outlet": "NPR",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Thanksgiving storm batters East Coast. And, Black Friday sales to hit record levels",
+     "url": "https://www.npr.org/2026/11/27/g-s1-156004/up-first-newsletter-thanksgiving-storm-black-friday-shopping-asylum-supreme-court",
+     "when": 1795780742000,
+     "flags": [
+      {
+       "quote": "batters",
+       "type": "sensationalism",
+       "explanation": "Uses dramatic action language to describe weather effects."
+      }
+     ]
+    },
+    {
+     "outlet": "BBC News",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Hundreds of thousands still without power after storms hit US on Thanksgiving",
+     "url": "https://www.bbc.co.uk/news/articles/cre3dj5n7dpwo?at_medium=RSS&at_campaign=rss",
+     "when": 1795805105000,
+     "flags": []
+    },
+    {
+     "outlet": "The Guardian",
+     "rating": "Left",
+     "lean": "L",
+     "title": "Eastern US recovers from storms that snarled Thanksgiving travel as flooding continues",
+     "url": "https://www.theguardian.com/us-news/2026/nov/27/heavy-rain-wind-flooding-us-thanksgiving",
+     "when": 1795796336000,
+     "flags": [
+      {
+       "quote": "snarled",
+       "type": "emotional_language",
+       "explanation": "Adds expressive framing to travel delays."
+      }
+     ]
+    },
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Powerful Thanksgiving Day storm causes flooding, power outages",
+     "url": "https://www.cbsnews.com/news/thanksgiving-day-storm-northeast-midwest-flooding-power-outages/",
+     "when": 1795809449000,
+     "flags": []
+    },
+    {
+     "outlet": "NBC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Severe Weather Wreaks Havoc on Thanksgiving Plans Across US",
+     "url": "https://www.today.com/video/severe-weather-wreaks-havoc-on-thanksgiving-plans-across-us-274257989613",
+     "when": 1795781431000,
+     "flags": [
+      {
+       "quote": "Wreaks Havoc",
+       "type": "sensationalism",
+       "explanation": "Employs intense language to describe weather impact."
+      }
+     ]
+    },
+    {
+     "outlet": "ABC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power",
+     "url": "https://abcnews.com/US/millions-clean-after-massive-thanksgiving-storms-flood-streets/story?id=138484179",
+     "when": 1795807380000,
+     "flags": [
+      {
+       "quote": "massive",
+       "type": "loaded_term",
+       "explanation": "Adds subjective intensity to storm descriptions."
+      }
+     ]
+    },
+    {
+     "outlet": "The New York Times",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Thanksgiving Storm Leaves More Than 400,000 Without Power on the East Coast",
+     "url": "https://www.nytimes.com/2026/11/27/us/thanksgiving-weather-east-coast-storm.html",
+     "when": 1795802231000,
+     "flags": []
+    },
+    {
+     "outlet": "The Washington Post",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Hundreds of thousands on East Coast remain without power after Thanksgiving storm",
+     "url": "https://www.washingtonpost.com/nation/2026/11/27/power-outages-heavy-rain-continue-east-coast-after-thanksgiving-day-storm/",
+     "when": 1795801889000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n1-mwzfstki",
+   "topic": "Books",
+   "headline": "First-Week Sales for Joe Biden's Memoir Trail Previous Presidential Books",
+   "headlineFrom": null,
+   "summary": "Former President Joe Biden's new memoir, titled 'Promise Me, America,' sold approximately 21,000 copies in its initial week. The figure is lower than first-week sales recorded by memoirs from former Presidents Barack Obama and Bill Clinton.",
+   "compare": "Outlets across the political spectrum emphasized the lower sales figures, though right-leaning outlets used more pronounced descriptors like 'lag way behind' and 'drastically low'.",
+   "coverage": {
+    "L": 2,
+    "C": 0,
+    "R": 2
+   },
+   "blindspot": null,
+   "items": [
+    {
+     "outlet": "The Guardian",
+     "rating": "Left",
+     "lean": "L",
+     "title": "Sales for Biden memoir fall far short of books by Obama and Clinton",
+     "url": "https://www.theguardian.com/us-news/2026/nov/27/biden-promise-me-america-memoir-sales-fall-short",
+     "when": 1795810438000,
+     "flags": [
+      {
+       "quote": "fall far short",
+       "type": "subjective_claim",
+       "explanation": "Characterizes sales comparison with emphasizing language."
+      }
+     ]
+    },
+    {
+     "outlet": "Fox News",
+     "rating": "Right",
+     "lean": "R",
+     "title": "Biden book sales lag way behind Obama, Clinton memoirs in first week",
+     "url": "https://www.foxnews.com/politics/biden-book-sales-lag-way-behind-obama-clinton-memoirs-first-week",
+     "when": 1795808303000,
+     "flags": [
+      {
+       "quote": "lag way behind",
+       "type": "loaded_term",
+       "explanation": "Emphasizes narrative of poor sales performance."
+      }
+     ]
+    },
+    {
+     "outlet": "ABC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Sales for Biden memoir fall far short of books by Obama, Clinton",
+     "url": "https://abcnews.com/US/wireStory/sales-biden-memoir-fall-short-books-obama-clinton-138481837",
+     "when": 1795796788000,
+     "flags": [
+      {
+       "quote": "fall far short",
+       "type": "subjective_claim",
+       "explanation": "Frames the sales gap with strong negative emphasis."
+      }
+     ]
+    },
+    {
+     "outlet": "New York Post",
+     "rating": "Right",
+     "lean": "R",
+     "title": "Sales for Biden memoir drastically low compared to books by Obama, Clinton",
+     "url": "https://nypost.com/2026/11/27/us-news/sales-for-biden-memoir-drastically-low-compared-to-books-by-obama-clinton/",
+     "when": 1795807834000,
+     "flags": [
+      {
+       "quote": "drastically low",
+       "type": "sensationalism",
+       "explanation": "Uses heightened language to emphasize low performance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n2-mwzfstki",
+   "topic": "Politics",
+   "headline": "Husband of Nebraska Senator Deb Fischer Dies by Suicide",
+   "headlineFrom": null,
+   "summary": "Bruce Fischer, the husband of Republican Senator Deb Fischer of Nebraska, has died by suicide. The senator's office confirmed the news in statements released on Friday.",
+   "compare": "Coverage was consistent across left-, center-, and right-leaning outlets, with all sources reporting the facts directly and citing official statements.",
+   "coverage": {
+    "L": 2,
+    "C": 2,
+    "R": 1
+   },
+   "blindspot": null,
+   "items": [
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Sen. Deb Fischer's husband died by suicide, her office says",
+     "url": "https://www.cbsnews.com/news/sen-deb-fischer-husband-bruce-suicide/",
+     "when": 1795800578000,
+     "flags": []
+    },
+    {
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Sen. Deb Fischer's office says her husband died by suicide",
+     "url": "https://thehill.com/homenews/senate/6245545-deb-fischer-nebraska/",
+     "when": 1795808356000,
+     "flags": []
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
+     "lean": "R",
+     "title": "Sen. Deb Fischer’s husband died by suicide, her office announces",
+     "url": "https://www.washingtonexaminer.com/news/senate/4816538/deb-fischer-husband-suicide/",
+     "when": 1795804120000,
+     "flags": []
+    },
+    {
+     "outlet": "NBC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Nebraska Sen. Deb Fischer’s husband died by suicide, spokesperson says",
+     "url": "https://www.nbcnews.com/news/us-news/nebraska-sen-deb-fischers-husband-died-suicide-spokesperson-says-rcna611591",
+     "when": 1795805433000,
+     "flags": []
+    },
+    {
+     "outlet": "Newsweek",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Republican Senator Deb Fischer's Husband Died by Suicide",
+     "url": "https://www.newsweek.com/republican-senator-deb-fischers-husband-died-by-suicide-12774672",
+     "when": 1795803918000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n3-mwzfstki",
+   "topic": "Politics",
+   "headline": "New York State Senate Majority Leader Andrea Stewart-Cousins Dies at 76",
+   "headlineFrom": null,
+   "summary": "Andrea Stewart-Cousins, the first female majority leader of the New York State Senate, has passed away at the age of 76. She had served in the state senate for two decades.",
+   "compare": "Left and center outlets highlighted Stewart-Cousins' historical role as New York's first female Senate Majority Leader, while right-leaning outlets emphasized her political party affiliation.",
+   "coverage": {
+    "L": 1,
+    "C": 1,
+    "R": 2
+   },
+   "blindspot": null,
+   "items": [
+    {
+     "outlet": "The New York Times",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Andrea Stewart-Cousins, New York’s First Female Senate Majority Leader, Dies",
+     "url": "https://www.nytimes.com/2026/11/27/us/andrea-stewart-cousins-dead.html",
+     "when": 1795808638000,
+     "flags": []
+    },
+    {
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "New York State Senate Majority Leader Andrea Stewart-Cousins dies at 76",
+     "url": "https://thehill.com/homenews/state-watch/6245597-new-york-state-senate-majority-leader-andrea-stewart-cousins-dies-at-76/",
+     "when": 1795808841000,
+     "flags": []
+    },
+    {
+     "outlet": "Fox News",
+     "rating": "Right",
+     "lean": "R",
+     "title": "Powerful NY Democrat Andrea Stewart-Cousins dead at 76, reports say",
+     "url": "https://www.foxnews.com/politics/powerful-ny-democrat-andrea-stewart-cousins-dead-76-reports-say",
+     "when": 1795806631000,
+     "flags": [
+      {
+       "quote": "Powerful NY Democrat",
+       "type": "political_framing",
+       "explanation": "Frames the official primarily by partisan identity and power status."
+      }
+     ]
+    },
+    {
+     "outlet": "New York Post",
+     "rating": "Right",
+     "lean": "R",
+     "title": "State Senate Majority Leader Andrea Stewart-Cousins dead at 76",
+     "url": "https://nypost.com/2026/11/27/us-news/state-assembly-majority-leader-andrea-stewart-cousins-dead-at-76-sources/",
+     "when": 1795804270000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n4-mwzfstki",
+   "topic": "World",
+   "headline": "U.S. Military Disables Commercial Vessel Attempting to Pass Iran Blockade",
+   "headlineFrom": null,
+   "summary": "American military forces struck and disabled a commercial ship in the Gulf of Oman that attempted to breach a naval blockade near Iran. President Donald Trump reiterated the administration's stance on military operations in the region.",
+   "compare": "Center and right-leaning outlets focused on the military's action against the vessel, whereas CBS News highlighted Trump's statements about ending the war.",
+   "coverage": {
+    "L": 2,
+    "C": 1,
+    "R": 1
+   },
+   "blindspot": null,
+   "items": [
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Trump says Iran war will end whenever he wants",
+     "url": "https://www.cbsnews.com/video/trump-says-iran-war-will-end-whenever-he-wants-to/",
+     "when": 1795800660000,
+     "flags": []
+    },
+    {
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Military says it disabled vessel that 'attempted to run the U.S. naval blockade' against Iran",
+     "url": "https://thehill.com/policy/defense/6245428-us-naval-blockade-iran-ship-disabled/",
+     "when": 1795801142000,
+     "flags": []
+    },
+    {
+     "outlet": "Washington Examiner",
+     "rating": "Lean Right",
+     "lean": "R",
+     "title": "US strikes commercial ship in Gulf of Oman for attempting to run naval blockade after leaving Iran",
+     "url": "https://www.washingtonexaminer.com/news/world/4816605/us-strikes-commercial-ship-gulf-of-oman/",
+     "when": 1795810721000,
+     "flags": []
+    },
+    {
+     "outlet": "ABC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Iran live updates: US military disables vessel while enforcing blockade",
+     "url": "https://abcnews.com/International/live-updates/iran-live-updates-tehran-strait-hormuz-safe-demands/?id=138369648",
+     "when": 1795799782000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n5-mwzfstki",
+   "topic": "Crime",
+   "headline": "Pregnant Inmate Escapes in Transport SUV in New Mexico",
+   "headlineFrom": null,
+   "summary": "An unrestrained pregnant inmate escaped after taking control of a prison transport vehicle during a stop in New Mexico. Authorities are searching for 26-year-old Rebecca Taylor, who was serving a sentence for theft and burglary charges.",
+   "compare": "Outlets across all leans reported the escape neutrally, though CBS News uniquely featured the fast-food location stop in its headline.",
+   "coverage": {
+    "L": 3,
+    "C": 1,
+    "R": 0
+   },
+   "blindspot": "R",
+   "items": [
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Pregnant inmate escapes in prison SUV after stop at Whataburger",
+     "url": "https://www.cbsnews.com/news/pregnant-prisoner-escapes-corrections-vehicle-new-mexico/",
+     "when": 1795806803000,
+     "flags": [
+      {
+       "quote": "stop at Whataburger",
+       "type": "selective_emphasis",
+       "explanation": "Highlights a specific fast-food detail not emphasized by other outlets."
+      }
+     ]
+    },
+    {
+     "outlet": "BBC News",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Pregnant US inmate escapes in prison vehicle after medical appointment",
+     "url": "https://www.bbc.co.uk/news/articles/c9m2jke85xzxo?at_medium=RSS&at_campaign=rss",
+     "when": 1795703722000,
+     "flags": []
+    },
+    {
+     "outlet": "The New York Times",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Pregnant Inmate Escapes in New Mexico Prison Transport Vehicle",
+     "url": "https://www.nytimes.com/2026/11/26/us/pregnant-inmate-escapes-new-mexico.html",
+     "when": 1795739038000,
+     "flags": []
+    },
+    {
+     "outlet": "The Washington Post",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Pregnant prisoner escapes from official vehicle in New Mexico",
+     "url": "https://www.washingtonpost.com/nation/2026/11/27/pregnant-inmate-rebecca-taylor-escapes-prison-vehicle-albuquerque/",
+     "when": 1795796100000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n6-mwzfstki",
+   "topic": "Economy",
+   "headline": "Black Friday Shoppers Seek Deals Amid Tight Budgets",
+   "headlineFrom": null,
+   "summary": "Shoppers across the United States turned out for Black Friday sales at retail stores and online outlets. Analysts note that consumers are focusing on savings and navigating higher prices during this holiday season.",
+   "compare": "Lean Left outlets emphasized economic difficulties and personal struggle with words like 'woes' and 'grapple', while NBC News reported neutrally on store traffic.",
+   "coverage": {
+    "L": 3,
+    "C": 0,
+    "R": 0
+   },
+   "blindspot": "R",
+   "items": [
+    {
+     "outlet": "NPR",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "From Thanksgiving blackouts to Black Friday, a holiday hit by wild weather and economic woes",
+     "url": "https://www.npr.org/2026/11/27/nx-s1-6054884/thanksgiving-weather-black-friday",
+     "when": 1795777176000,
+     "flags": [
+      {
+       "quote": "wild weather and economic woes",
+       "type": "sensationalism",
+       "explanation": "Uses poetic and emotionally charged terms to characterize broader conditions."
+      }
+     ]
+    },
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Black Friday shoppers grapple with tight budgets and higher prices",
+     "url": "https://www.cbsnews.com/video/black-friday-shoppers-grapple-with-tight-budgets-and-higher-prices/",
+     "when": 1795802900000,
+     "flags": [
+      {
+       "quote": "grapple",
+       "type": "emotional_language",
+       "explanation": "Framing economic choices as an emotional struggle."
+      }
+     ]
+    },
+    {
+     "outlet": "NBC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Black Friday shoppers head to brick-and-mortar stores across the U.S.",
+     "url": "https://www.nbcnews.com/news/us-news/black-friday-shoppers-head-brick-mortar-stores-us-rcna611564",
+     "when": 1795798712000,
+     "flags": []
+    }
+   ]
+  },
+  {
+   "id": "n7-mwzfstki",
+   "topic": "World",
+   "headline": "Ukrainian President Zelenskyy Responds to Trump's Comments About Putin",
+   "headlineFrom": null,
+   "summary": "Ukrainian President Volodymyr Zelenskyy publicly criticized President Donald Trump's description of Russian President Vladimir Putin as a friend. Zelenskyy called on the United States to maintain pressure on Russia amid the ongoing conflict.",
+   "compare": "Left-leaning outlets reported Zelenskyy's direct reactions and comments on Trump, while The Hill headlined an opinion piece drawing a historical comparison to Hitler.",
+   "coverage": {
+    "L": 2,
+    "C": 1,
+    "R": 0
+   },
+   "blindspot": "R",
+   "items": [
+    {
+     "outlet": "CBS News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Zelenskyy: Trump calling Putin a friend like calling Hitler a friend",
+     "url": "https://www.cbsnews.com/news/zelenskyy-trump-calling-putin-friend-like-hitler-viewed-friend-wwii/",
+     "when": 1795793549000,
+     "flags": []
+    },
+    {
+     "outlet": "The Hill",
+     "rating": "Center",
+     "lean": "C",
+     "title": "Chamberlain appeased Hitler — Zelensky will not and should not appease Putin",
+     "url": "https://thehill.com/opinion/national-security/6241558-witkoff-courtship-russia-ukraine-war/",
+     "when": 1795791600000,
+     "flags": [
+      {
+       "quote": "Zelensky will not and should not appease Putin",
+       "type": "subjective_claim",
+       "explanation": "Presents a prescriptive opinion as a factual assertion."
+      }
+     ]
+    },
+    {
+     "outlet": "ABC News",
+     "rating": "Lean Left",
+     "lean": "L",
+     "title": "Zelenskyy urges the US to pressure Putin, calling Trump’s 'my friend' remark strange",
+     "url": "https://abcnews.com/International/wireStory/zelenskyy-urges-us-pressure-putin-calling-trumps-friend-138478386",
+     "when": 1795794376000,
+     "flags": []
+    }
+   ]
+  }
+ ],
+ "topUpdated": "2026-11-27T20:36:03.014Z",
  "stories": [
   {
-   "id": "s0-1795734374000",
-   "topic": "Politics",
-   "outlet": "NPR",
-   "url": "https://www.npr.org/2026/11/26/nx-s1-6036795-e1/after-democrats-midterm-wins-some-hope-attacks-on-dei-will-ease",
-   "when": "Thu",
-   "article": "After Democrats' midterm wins, some hope attacks on DEI will ease\n\nAfter the midterms, a Democratic congressman declared that DEI is back. What does Democrats' ascendance portend for diversity initiatives that the Trump administration relentlessly attacked?",
+   "id": "s0-1795631953000",
+   "topic": "Economy",
+   "outlet": "Sen. Jacky Rosen (D-Nev.)",
+   "side": "a",
+   "url": "https://www.rosen.senate.gov/2026/11/25/new-report-trumps-economy-is-gobbling-up-nevada-families-thanksgiving-budgets/",
+   "when": "Wed",
+   "date": 1795631953000,
+   "article": "NEW REPORT: Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets\n\nWASHINGTON, DC – Ahead of Thanksgiving, U.S. Senator Jacky Rosen (D-NV) released a new report outlining the higher prices for holiday meal staples caused by Donald Trump’s tariffs and war with Iran. Overall Thanksgiving meal costs are up 11% from last year – three times the overall rate of inflation. These higher costs come as six million Americans have lost SNAP benefits due to Trump and Washington Republicans’ cuts, and another six million could lose benefits due to Trump’s latest push to take away SNAP.\n\n“As families gather for Thanksgiving this year, everyone is paying more to put food on the table as a result of Donald Trump’s reckless economic policies,” said Senator Rosen. “It’s not just groceries that are up; the costs of gas, health care, and housing are all up and they’re squeezing families’ budgets even more. I’ll keep working to bring down costs for Nevadans, including by passing my bill to exempt grocery products from Trump’s tariffs and reversing Washington Republicans’ cuts to SNAP.”\n\nPrices are up for Thanksgiving dinner staples:\n\n• Frozen turkeys are nearly 26% more expensive than last year.\n\n• Ham prices are up 3% , and beef prices surged 14% in the first half of the year.\n\n• The ingredients for a green bean casserole have seen some of the biggest price hikes, with green beans 36.7% more expensive, cream of mushroom soup up 22.5% , and cans of fried onions up almost 6% .\n\n• Russet potatoes are 6.8% more expensive.\n\n• Stuffing mix costs 8.5% more than last year and cornbread mix prices are up 9% .\n\n• Candied yams are 10.6% more expensive.\n\n• Macaroni pasta costs 40.2% more than last year, and shredded cheese prices are up almost 2% .\n\n• A two-pack of Pillsbury pie crusts costs 6.2% more than last year while popular pie fillings are all more expensive too – pecan halves cost 22.5% more, Granny Smith apples cost 10.2% more, and the price of cherry pie filling is up almost 5% .\n\n• Even wrapping up leftovers will cost more this year with the price of aluminum foil up 22.3% .",
    "analysis": {
-    "headline": "After Democrats' midterm wins, some hope attacks on DEI will ease",
-    "summary": "The excerpt discusses the potential impact of recent Democratic midterm election results on diversity, equity, and inclusion (DEI) initiatives. It raises questions about how the shift in political power might affect policies that faced opposition under the Trump administration.",
-    "overall": "The excerpt frames the ongoing debate around DEI policies by contrasting Democratic election outcomes with previous Republican executive actions. While it raises valid questions about future policy directions, it uses loaded phrasing to characterize opposition to DEI. Overall, the snippet provides a brief political preview, though its choice of words leans toward a critical portrayal of Trump administration actions.",
+    "headline": "NEW REPORT: Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets",
+    "summary": "U.S. Senator Jacky Rosen released a report detailing an 11% increase in Thanksgiving meal costs for Nevada families compared to last year. The report attributes these higher prices, along with cuts to SNAP benefits, to the economic policies and tariffs of Donald Trump and Republicans.",
+    "overall": "The article heavily relies on partisan framing by attributing general economic inflation and specific commodity prices directly to a single political figure and party. While it provides detailed statistics on food price increases, it omits broader macroeconomic factors that typically influence inflation and food costs, presenting a one-sided political narrative.",
     "flags": [
      {
-      "quote": "attacks on DEI",
+      "quote": "Trump’s Economy is Gobbling Up Nevada Families’ Thanksgiving Budgets",
+      "type": "headline",
+      "explanation": "The headline uses vivid, emotive language (\"gobbling up\") and directly attributes complex economic inflation to a single political figure.",
+      "suggestion": "Report Shows Nevada Thanksgiving Meal Costs Up 11% From Last Year",
+      "severity": "high"
+     },
+     {
+      "quote": "caused by Donald Trump’s tariffs and war with Iran",
+      "type": "subjective_claim",
+      "explanation": "Attributing complex international and economic trends directly to specific political actions states a disputed causal relationship as a matter of fact.",
+      "suggestion": "associated with recent tariffs and international tensions",
+      "severity": "medium"
+     },
+     {
+      "quote": "reckless economic policies",
       "type": "loaded_term",
-      "explanation": "Describing policy criticism or rollbacks as 'attacks' uses aggressive framing rather than neutral language.",
-      "suggestion": "opposition to DEI",
+      "explanation": "The term \"reckless\" is a value-judgment used to characterize political policies negatively rather than reporting neutrally.",
+      "suggestion": "economic policies",
+      "severity": "medium"
+     },
+     {
+      "quote": "squeezing families’ budgets",
+      "type": "emotional_language",
+      "explanation": "The phrase \"squeezing\" uses metaphorical imagery to evoke sympathy for consumers and heighten the emotional impact of rising prices.",
+      "suggestion": "impacting family budgets",
+      "severity": "low"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "NEW REPORT: Nevada Thanksgiving Meal Costs Up 11% From Last Year",
+    "body": "WASHINGTON, DC – Ahead of Thanksgiving, U.S. Senator Jacky Rosen (D-NV) released a new report outlining higher prices for holiday meal staples, attributing the increases to Donald Trump’s tariffs and conflict with Iran. Overall Thanksgiving meal costs are up 11% from last year – three times the overall rate of inflation. These higher costs come as six million Americans have lost SNAP benefits following cuts by Trump and Washington Republicans, and another six million could lose benefits under Trump's latest SNAP proposals.\n\n“As families gather for Thanksgiving this year, everyone is paying more to put food on the table as a result of Donald Trump’s reckless economic policies,” said Senator Rosen. “It’s not just groceries that are up; the costs of gas, health care, and housing are all up and they’re squeezing families’ budgets even more. I’ll keep working to bring down costs for Nevadans, including by passing my bill to exempt grocery products from Trump’s tariffs and reversing Washington Republicans’ cuts to SNAP.”\n\nPrices are up for Thanksgiving dinner staples:\n\n• Frozen turkeys are nearly 26% more expensive than last year.\n\n• Ham prices are up 3% , and beef prices surged 14% in the first half of the year.\n\n• The ingredients for a green bean casserole have seen some of the largest price increases, with green beans 36.7% more expensive, cream of mushroom soup up 22.5% , and cans of fried onions up almost 6% .\n\n• Russet potatoes are 6.8% more expensive.\n\n• Stuffing mix costs 8.5% more than last year and cornbread mix prices are up 9% .\n\n• Candied yams are 10.6% more expensive.\n\n• Macaroni pasta costs 40.2% more than last year, and shredded cheese prices are up almost 2% .\n\n• A two-pack of Pillsbury pie crusts costs 6.2% more than last year while popular pie fillings are also more expensive – pecan halves cost 22.5% more, Granny Smith apples cost 10.2% more, and the price of cherry pie filling is up almost 5% .\n\n• Wrapping up leftovers will also cost more this year with the price of aluminum foil up 22.3% ."
+   },
+   "check": null
+  },
+  {
+   "id": "s1-1795540720000",
+   "topic": "Economy",
+   "outlet": "The White House",
+   "side": "c",
+   "url": "https://www.whitehouse.gov/releases/2026/11/gas-prices-plunge-ahead-of-thanksgiving-just-as-president-trump-predicted/",
+   "when": "Tue",
+   "date": 1795540720000,
+   "article": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted\n\nNews\n\nJust as President Donald J. Trump predicted , gas prices are tumbling down — and American families are feeling the relief just in time for Thanksgiving. From coast to coast, prices at the pump are falling fast, with the national average falling to its lowest price in eight months after the biggest three-week dive since 2008. As millions of Americans hit the road to gather with the people they love, President Trump is delivering just what he promised: real relief at the pump and more money in families’ pockets this holiday season.\n\nThe drop is being felt across the country:\n\n• WBMA-TV (Birmingham, Alabama) : Birmingham gas prices drop 11.8 cents in a week\n\n• KSAZ-TV (Phoenix, Arizona) : Thanksgiving rush: 1.7 million Arizonans expected to travel as gas prices drop\n\n• KTLO (Mountain Home, Arkansas) : Arkansas gas prices see another big drop in past week\n\n• WFSB-TV (Hartford, Connecticut) : Gas prices ease in Connecticut ahead of Thanksgiving travel\n\n• Bay News 9 (Tampa, Florida) : Gas prices drop across Florida as Thanksgiving travel ramps up\n\n• WFLD-TV (Chicago, Illinois) : Gas prices drop ahead of Thanksgiving travel\n\n• WANF-TV (Atlanta, Georgia) : Georgia gas prices drop ahead of holiday travel\n\n• WGME-TV (Portland, Maine) : Gas prices continue to drop in Maine\n\n• WBZ-TV (Boston, Massachusetts) : Gas prices drop in Massachusetts ahead of holiday travel\n\n• KAAL-TV (Rochester, Minnesota) : Gas price averages continue to drop in Minnesota, Iowa\n\n• WXXV-TV (Gulfport, Mississippi) : Gas prices drop as Thanksgiving travel period approaches\n\n• Kirksville Daily Express (Kirksville, Missouri) : Missouri gas prices drop 19.3 cents per gallon ahead of Thanksgiving travel\n\n• KTVQ-TV (Billings, Montana) : Cheaper Thanksgiving road trips? Gas prices fall ahead of holiday travel\n\n• KOLN-TV (Lincoln, Nebraska) : Gas prices drop across Tri-State\n\n• KTNV-TV (Las Vegas, Nevada) : Falling gas prices bring some relief to Las Vegas drivers ahead of Thanksgiving travel\n\n• KOAT-TV (Albuquerque, New Mexico) : Gas prices down 18.6% from a month ago ahead of Thanksgiving\n\n• WGHP-TV (Greensboro, North Carolina) : Low gas prices save mountain travelers money ahead of Thanksgiving\n\n• WXIX-TV (Cincinnati, Ohio) : Drastic drop: Gas prices plummet overnight in time for Thanksgiving travel\n\n• KWTV-TV (Oklahoma City, Oklahoma) : Oklahoma City gas prices fall below $3 a gallon ahead of Thanksgiving\n\n• KOTV (Tulsa, Oklahoma) : Tulsa gas prices drop ahead of Thanksgiving, with some stations under $3 a gallon\n\n• WPVI-TV (Philadelphia, Pennsylvania) : Average gas prices in Philadelphia fall below $4 a gallon, just in time for Thanksgiving travel\n\n• WOLO-TV (Columbia, South Carolina) : Holiday gas prices falling at historic pace\n\n• Argus Leader (Sioux Falls, South Dakota) : A Thanksgiving treat in the offing: Lower gas prices\n\n• KDFW-TV (Dallas, Texas) : DFW gas prices drop below $3 ahead of Thanksgiving travel rush\n\n• KSL-TV (Salt Lake City, Utah) : Utah gas prices drop sharply over past month as economist predicts additional decline\n\n• Lynchburg Agenda (Lynchburg, Virginia) : Gas Prices Fall Across Virginia Ahead of Thanksgiving; Lynchburg Drops to $3.21\n\n• Columbia Basin Herald (Moses Lake, Washington) : Gas prices fall ahead of Thanksgiving as millions prepare to hit the road\n\n• WKBT-TV (La Crosse, Wisconsin) : Gas Prices Tumbling Down\n\n• Wyoming Tribune Eagle (Cheyenne, Wyoming) : Wyoming gas prices down nearly 18 cents in the past week",
+   "analysis": {
+    "headline": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted",
+    "summary": "Gas prices across the United States have fallen significantly leading up to Thanksgiving travel. The article provides a roundup of local news reports from numerous states detailing the drop in fuel prices.",
+    "overall": "The article uses a collection of local news headlines to document a widespread drop in gas prices nationwide. However, the introductory text presents a partisan political framing by directly attributing market-driven gas price changes to Donald Trump. It states political commentary as objective fact without providing broader economic context regarding global oil markets or price drivers.",
+    "flags": [
+     {
+      "quote": "Gas Prices Plunge Ahead of Thanksgiving — Just as President Trump Predicted",
+      "type": "headline",
+      "explanation": "The headline attributes general economic market shifts directly to a specific political figure's prediction, establishing a partisan frame before presenting factual market data.",
+      "suggestion": "Gas Prices Fall Nationwide Ahead of Thanksgiving",
+      "severity": "high"
+     },
+     {
+      "quote": "President Trump is delivering just what he promised: real relief at the pump and more money in families’ pockets this holiday season.",
+      "type": "subjective_claim",
+      "explanation": "This statement credits a political figure directly for lower fuel prices as a factual outcome, ignoring the complex global and domestic economic factors that dictate gas prices.",
+      "suggestion": "The price decline offers financial relief for drivers heading into the holiday travel season.",
+      "severity": "high"
+     },
+     {
+      "quote": "Just as President Donald J. Trump predicted , gas prices are tumbling down",
+      "type": "political_framing",
+      "explanation": "Framing routine market fluctuations as the direct realization of a politician's prediction serves to validate political narrative over neutral reporting.",
+      "suggestion": "Gas prices across the country are dropping",
+      "severity": "medium"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Gas Prices Fall Nationwide Ahead of Thanksgiving",
+    "body": "Gas prices are declining across the country, with averages falling ahead of Thanksgiving. From coast to coast, prices at the pump are decreasing, with the national average falling to its lowest price in eight months after a three-week decline. As millions of Americans travel for the holiday, the price decline offers financial relief for drivers.\n\nThe drop is being felt across the country:\n\n• WBMA-TV (Birmingham, Alabama) : Birmingham gas prices drop 11.8 cents in a week\n\n• KSAZ-TV (Phoenix, Arizona) : Thanksgiving rush: 1.7 million Arizonans expected to travel as gas prices drop\n\n• KTLO (Mountain Home, Arkansas) : Arkansas gas prices see another big drop in past week\n\n• WFSB-TV (Hartford, Connecticut) : Gas prices ease in Connecticut ahead of Thanksgiving travel\n\n• Bay News 9 (Tampa, Florida) : Gas prices drop across Florida as Thanksgiving travel ramps up\n\n• WFLD-TV (Chicago, Illinois) : Gas prices drop ahead of Thanksgiving travel\n\n• WANF-TV (Atlanta, Georgia) : Georgia gas prices drop ahead of holiday travel\n\n• WGME-TV (Portland, Maine) : Gas prices continue to drop in Maine\n\n• WBZ-TV (Boston, Massachusetts) : Gas prices drop in Massachusetts ahead of holiday travel\n\n• KAAL-TV (Rochester, Minnesota) : Gas price averages continue to drop in Minnesota, Iowa\n\n• WXXV-TV (Gulfport, Mississippi) : Gas prices drop as Thanksgiving travel period approaches\n\n• Kirksville Daily Express (Kirksville, Missouri) : Missouri gas prices drop 19.3 cents per gallon ahead of Thanksgiving travel\n\n• KTVQ-TV (Billings, Montana) : Cheaper Thanksgiving road trips? Gas prices fall ahead of holiday travel\n\n• KOLN-TV (Lincoln, Nebraska) : Gas prices drop across Tri-State\n\n• KTNV-TV (Las Vegas, Nevada) : Falling gas prices bring some relief to Las Vegas drivers ahead of Thanksgiving travel\n\n• KOAT-TV (Albuquerque, New Mexico) : Gas prices down 18.6% from a month ago ahead of Thanksgiving\n\n• WGHP-TV (Greensboro, North Carolina) : Low gas prices save mountain travelers money ahead of Thanksgiving\n\n• WXIX-TV (Cincinnati, Ohio) : Drastic drop: Gas prices plummet overnight in time for Thanksgiving travel\n\n• KWTV-TV (Oklahoma City, Oklahoma) : Oklahoma City gas prices fall below $3 a gallon ahead of Thanksgiving\n\n• KOTV (Tulsa, Oklahoma) : Tulsa gas prices drop ahead of Thanksgiving, with some stations under $3 a gallon\n\n• WPVI-TV (Philadelphia, Pennsylvania) : Average gas prices in Philadelphia fall below $4 a gallon, just in time for Thanksgiving travel\n\n• WOLO-TV (Columbia, South Carolina) : Holiday gas prices falling at historic pace\n\n• Argus Leader (Sioux Falls, South Dakota) : A Thanksgiving treat in the offing: Lower gas prices\n\n• KDFW-TV (Dallas, Texas) : DFW gas prices drop below $3 ahead of Thanksgiving travel rush\n\n• KSL-TV (Salt Lake City, Utah) : Utah gas prices drop sharply over past month as economist predicts additional decline\n\n• Lynchburg Agenda (Lynchburg, Virginia) : Gas Prices Fall Across Virginia Ahead of Thanksgiving; Lynchburg Drops to $3.21\n\n• Columbia Basin Herald (Moses Lake, Washington) : Gas prices fall ahead of Thanksgiving as millions prepare to hit the road\n\n• WKBT-TV (La Crosse, Wisconsin) : Gas Prices Tumbling Down\n\n• Wyoming Tribune Eagle (Cheyenne, Wyoming) : Wyoming gas prices down nearly 18 cents in the past week"
+   },
+   "check": null
+  },
+  {
+   "id": "s2-1795473230000",
+   "topic": "Courts",
+   "outlet": "The White House",
+   "side": "c",
+   "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-stands-with-victims-families-as-newsom-grants-mass-clemency-to-depraved-killers/",
+   "when": "Mon",
+   "date": 1795473230000,
+   "article": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers\n\nNews\n\nToday, President Donald J. Trump stood with the families of murder victims to condemn Gov. Gavin Newsom’s gutless decision to wipe out the death sentences of all 548 inmates on California’s death row. Two days after the election, Newsom handed blanket clemency to child killers, serial murderers, and cop killers, and the victims’ families say they were never even told — a shameful abdication of basic responsibility and integrity that defines today’s Democrat Party.\n\n• “Face me, Gov. Newsom. Tell me Michael’s life doesn’t matter. Michael deserved a Governor who would stand with the victims, honor their justice, and respect the will of the people. You may have taken our justice, but you will never take Michael’s voice,” said Sandy Friend, whose son, Michael Lyons, was kidnapped, tortured, and brutally murdered at just 8-years-old.\n\n• “For three decades, our family lived with the understanding that the justice system’s decision would stand. Today, I stand before you outraged — outraged — that Gov. Gavin Newsom unilaterally erased that sentence,” said Marc Klaas, whose 12-year-old daughter, Polly, was abducted at knifepoint and strangled.\n\n• “Gov. Newsom, under the cloak of darkness, unilaterally makes a decision to commute the sentences of the most heinous criminals in our society. I am disgusted and frustrated. My brother did not die in vain,” said Lt. Jason Davis, whose brother was killed in the line of duty by a depraved illegal alien.\n\n• “My dad was more than a police officer. He was a loving father, a grandfather, a public servant, and a friend to many. I am incredibly proud to be his daughter, and his love, sacrifice, and legacy will stay with me forever, ” said Gloria Vega, whose father, Officer Jose “Gil” Vega, was murdered in the line of duty just months before he was set to retire.\n\nMeet the Monsters Newsom Is Fighting to Spare:\n\n• Marcus Wesson murdered nine of his own children and grandchildren — the youngest just a year old — and raped and molested his daughters and nieces inside the cult-like family he controlled for years.\n\n• Richard Allen Davis snatched 12-year-old Polly Klaas at knifepoint from a slumber party in her own home and strangled her.\n\n• Isauro Aguirre tortured 8-year-old Gabriel Fernandez for months, then beat him to death — leaving him with a fractured skull, a dozen broken ribs, and burns.\n\n• David Westerfield kidnapped 7-year-old Danielle van Dam from her own San Diego bedroom and murdered her.\n\n• Charles Ng tortured and sexually abused women on videotape at a remote Sierra foothills cabin and slaughtered 11 people — including two baby boys.\n\n• Randy Kraft murdered 16 young men, sexually mutilating them and dumping their bodies along Southern California freeways before police caught him with a dead Marine in his passenger seat.\n\n• Chester Turner raped and strangled 14 women in South Los Angeles over more than a decade, becoming the city’s most prolific serial killer.\n\n• Vincent Brothers slaughtered his wife, Joanie, her mother, and their three children — Marques, 4, Lyndsey, 2, and 6-week-old Marshall — in their Bakersfield home.\n\n• Ramon Salcido slit the throats of his daughters Sofia, 4, and Teresa, 1, then murdered his wife, her mother, her two young sisters, and a co-worker.\n\n• Cary Stayner murdered Carole Sund, her 15-year-old daughter, Juli, and 16-year-old Silvina Pelosso near Yosemite in 1999.\n\n• Luis Bracamontes , a twice-deported killer, gunned down Sacramento County Deputy Danny Oliver and Placer County Detective Michael Davis, Jr., in 2014 — then told the court he wished he had killed more.\n\n• Daniel Wozniak shot his neighbor, 26-year-old Army veteran Sam Herr, to bankroll his own wedding, dismembered his body, then lured Herr’s friend Julie Kibuishi, 23, and murdered her to frame him.\n\nThat Newsom would even consider sparing these killers tells you everything you need to know about the sickness and depravity that runs through the Democrat Party.",
+   "analysis": {
+    "headline": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers",
+    "summary": "President Donald Trump joined families of murder victims to oppose California Governor Gavin Newsom's decision to commute the sentences of death row inmates. The article highlights testimony from victims' relatives and lists the criminal histories of several individuals on death row.",
+    "overall": "The article adopts a strongly partisan and emotionally charged tone designed to condemn Governor Newsom and the Democratic Party. While it effectively captures the grief and outrage of victims' family members, it frequently uses subjective epithets, broad political attacks, and sensationalized framing instead of offering a neutral news account.",
+    "flags": [
+     {
+      "quote": "President Trump Stands with Victims’ Families as Newsom Grants Mass Clemency to Depraved Killers",
+      "type": "headline",
+      "explanation": "The headline uses loaded descriptors like 'Depraved Killers' to provoke emotion and frame the political figures in a moral narrative rather than describing the event neutrally.",
+      "suggestion": "Trump Joins Victims' Families to Condemn Newsom's Death Row Commutations",
+      "severity": "high"
+     },
+     {
+      "quote": "gutless decision",
+      "type": "loaded_term",
+      "explanation": "The word 'gutless' assigns a negative editorial judgment to the governor's action rather than reporting the fact of the policy change.",
+      "suggestion": "decision",
+      "severity": "medium"
+     },
+     {
+      "quote": "a shameful abdication of basic responsibility and integrity that defines today’s Democrat Party.",
+      "type": "political_framing",
+      "explanation": "This passage uses a single policy decision to make an expansive, derogatory generalization about an entire political party.",
+      "suggestion": "a move that drew strong condemnation from political opponents.",
+      "severity": "high"
+     },
+     {
+      "quote": "Meet the Monsters Newsom Is Fighting to Spare:",
+      "type": "sensationalism",
+      "explanation": "Using the term 'Monsters' relies on dehumanizing and dramatic language meant to evoke disgust rather than providing an objective heading.",
+      "suggestion": "Notable Inmates Affected by the Commutations:",
+      "severity": "high"
+     },
+     {
+      "quote": "That Newsom would even consider sparing these killers tells you everything you need to know about the sickness and depravity that runs through the Democrat Party.",
+      "type": "subjective_claim",
+      "explanation": "The author presents their personal conclusion regarding a political party's character as a proven fact.",
+      "suggestion": "",
+      "severity": "high"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Trump Joins Victims' Families to Condemn Newsom's Death Row Commutations",
+    "body": "Today, President Donald J. Trump stood with the families of murder victims to condemn Gov. Gavin Newsom’s decision to change the death sentences of all 548 inmates on California’s death row. Two days after the election, Newsom granted clemency to the inmates, and the victims’ families say they were not informed, a move that drew strong condemnation from political opponents.\n\n• \"Face me, Gov. Newsom. Tell me Michael’s life doesn’t matter. Michael deserved a Governor who would stand with the victims, honor their justice, and respect the will of the people. You may have taken our justice, but you will never take Michael’s voice,\" said Sandy Friend, whose son, Michael Lyons, was kidnapped, tortured, and murdered at just 8-years-old.\n\n• \"For three decades, our family lived with the understanding that the justice system’s decision would stand. Today, I stand before you outraged — outraged — that Gov. Gavin Newsom unilaterally erased that sentence,\" said Marc Klaas, whose 12-year-old daughter, Polly, was abducted at knifepoint and strangled.\n\n• \"Gov. Newsom, under the cloak of darkness, unilaterally makes a decision to commute the sentences of the most serious criminals in our society. I am disgusted and frustrated. My brother did not die in vain,\" said Lt. Jason Davis, whose brother was killed in the line of duty by an undocumented immigrant.\n\n• \"My dad was more than a police officer. He was a loving father, a grandfather, a public servant, and a friend to many. I am incredibly proud to be his daughter, and his love, sacrifice, and legacy will stay with me forever,\" said Gloria Vega, whose father, Officer Jose “Gil” Vega, was murdered in the line of duty just months before he was set to retire.\n\nNotable Inmates Affected by the Commutations:\n\n• Marcus Wesson murdered nine of his own children and grandchildren — the youngest just a year old — and assaulted his daughters and nieces inside the group he controlled for years.\n\n• Richard Allen Davis snatched 12-year-old Polly Klaas at knifepoint from a slumber party in her own home and strangled her.\n\n• Isauro Aguirre tortured 8-year-old Gabriel Fernandez for months, then beat him to death — leaving him with a fractured skull, a dozen broken ribs, and burns.\n\n• David Westerfield kidnapped 7-year-old Danielle van Dam from her own San Diego bedroom and murdered her.\n\n• Charles Ng tortured and abused women on videotape at a remote Sierra foothills cabin and killed 11 people — including two baby boys.\n\n• Randy Kraft murdered 16 young men, mutilated them and dumped their bodies along Southern California freeways before police caught him with a dead Marine in his passenger seat.\n\n• Chester Turner raped and strangled 14 women in South Los Angeles over more than a decade, becoming the city’s most prolific serial killer.\n\n• Vincent Brothers killed his wife, Joanie, her mother, and their three children — Marques, 4, Lyndsey, 2, and 6-week-old Marshall — in their Bakersfield home.\n\n• Ramon Salcido slit the throats of his daughters Sofia, 4, and Teresa, 1, then murdered his wife, her mother, her two young sisters, and a co-worker.\n\n• Cary Stayner murdered Carole Sund, her 15-year-old daughter, Juli, and 16-year-old Silvina Pelosso near Yosemite in 1999.\n\n• Luis Bracamontes, a twice-deported killer, gunned down Sacramento County Deputy Danny Oliver and Placer County Detective Michael Davis, Jr., in 2014 — then told the court he wished he had killed more.\n\n• Daniel Wozniak shot his neighbor, 26-year-old Army veteran Sam Herr, to bankroll his own wedding, dismembered his body, then lured Herr’s friend Julie Kibuishi, 23, and murdered her to frame him.\n\nCritics argue that Newsom's decision to commute these sentences demonstrates poor judgment and a disregard for public safety."
+   },
+   "check": null
+  },
+  {
+   "id": "s3-1795616997000",
+   "topic": "Health Care",
+   "outlet": "Sen. Michael Bennet (D-Colo.)",
+   "side": "a",
+   "url": "https://www.bennet.senate.gov/2026/11/25/bennet-blumenthal-murray-schumer-takano-join-more-than-200-democrats-in-fight-to-overturn-the-trump-administrations-draconian-abortion-ban-at-va/",
+   "when": "Wed",
+   "date": 1795616997000,
+   "article": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Fight to Overturn the Trump Administration’s Draconian Abortion Ban at VA\n\nMore than 200 Senate and House Democrats filed an amicus brief challenging the Trump Department of Veterans Affairs ban on abortion care for veterans\n\nDenver — Colorado U.S. Senator Michael Bennet joined Senators Richard Blumenthal (D-Conn.), Patty Murray (D-Wash.), Democratic Leader Chuck Schumer (D-N.Y.), Mark Takano (D-Calif.), and more than 200 Senate and House Democrats in filing an amicus brief to Minority Veterans of America v. Secretary of Veterans Affairs , a lawsuit challenging the Trump Administration’s abortion ban at the U.S. Department of Veterans Affairs (VA).\n\nThe lawsuit, pending before the U.S. Court of Appeals for the Federal Circuit, seeks to overturn the VA’s 2025 ban on abortion care and counseling. In the brief, the lawmakers argue the Trump Administration’s policy banning abortion counseling and abortion care in almost all cases rests on a flawed legal premise.\n\n“VA’s Final Rule rests on a faulty interpretation of federal law that has significant negative consequences for our nation’s veterans. The issues presented in this case potentially reach roughly 462,000 women veterans of reproductive age who are enrolled in VA health care, along with an estimated 112,000 women of reproductive age enrolled in the Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA),” wrote the lawmakers.\n\n“For them, the Final Rule means a VA physician is prohibited from discussing the full range of a patient’s options during a pregnancy, prohibited from providing the full range of health care available to pregnant women, and is prohibited from intervening when a pregnancy threatens the patient’s health or is the result of rape or incest,” continued the lawmakers.\n\nVA’s abortion ban, implemented by the Trump Administration in December 2025, prohibits abortion counseling and care for veterans and CHAMPVA beneficiaries — even in cases of rape, incest, or if a veteran’s health is endangered. The lawmakers argue in the brief that the VA’s erroneous interpretation of federal law means these women now cannot receive abortion care or counseling even in the most harrowing circumstances. They also argue the Veterans’ Health Care Eligibility Reform Act of 1996 allows the VA to provide any medical services the Secretary “determines to be needed” and that the Veterans Health Care Act of 1992, which the VA used to justify its abortion ban, does not restrict the Secretary’s authority to add abortion care to its medical benefits package.\n\nAll 47 Democratic Senators signed the amicus brief, which 165 Democratic U.S. House Representatives also signed.\n\nIn March 2026, all present Democratic Senators voted in support of the Congressional Review Act (CRA) resolution to overturn the Trump Administration’s policy ending abortion counseling entirely and abortion care for veterans in cases of rape, incest, or health endangerment. Bennet co-sponsored this CRA resolution, which is an oversight tool Congress can use to overturn final rules issued by federal agencies with a simple majority vote. Republicans blocked the CRA resolution, leaving VA’s abortion ban in place.\n\nIn September 2022, the VA began to offer abortion counseling to all pregnant veterans and CHAMPVA beneficiaries, and abortion care in cases of rape, incest, or life or health endangerment of the veteran or CHAMPVA beneficiary. This was in response to the Dobbs v. Jackson Women’s Health Organization ruling, which created urgent risks to the lives and health of pregnant veterans and CHAMPVA beneficiaries in states that banned or otherwise severely restricted access to abortion. The Trump VA’s dangerous abortion ban means that veterans nationwide now face those same risks.\n\nMore than 462,000 veterans of reproductive age are enrolled in VA health care, and more than 112,000 women of reproductive age are enrolled in CHAMPVA. More than half of these women live in states that have enacted abortion bans or restrictions.\n\nBennet has worked tirelessly with Colorado’s military community to ensure veterans can access reproductive care. In January 2026, Bennet joined his Democratic colleagues on the Senate Veterans Affairs Committee to introduce the aforementioned CRA resolution to overturn the Trump Administration’s final rule that eliminates veterans’ and their families’ access to abortion care. In May 2023, Bennet introduced the Protecting Service Members and Military Families’ Access to Health Care Act to codify the Department of Defense’s February 2023 policy that ensures servicemembers and their families can access non-covered reproductive health care, including abortion services and Assisted Reproductive Technology like in vitro fertilization, regardless of the state in which they are stationed. In March 2023, Bennet wrote a CNN op-ed urging President Biden to defend the reproductive rights of women serving in the military by accounting for access to abortion care in basing decisions.\n\nThe text of the amicus brief is available HERE .",
+   "analysis": {
+    "headline": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Fight to Overturn the Trump Administration’s Draconian Abortion Ban at VA",
+    "summary": "More than 200 Democratic lawmakers filed an amicus brief challenging the Department of Veterans Affairs' recent rule prohibiting abortion care and counseling. The lawmakers argue that the policy relies on a flawed legal interpretation and harms thousands of women veterans of reproductive age.",
+    "overall": "The article is written from the perspective of supporting Democratic lawmakers, frequently adopting their framing and descriptive language regarding the VA's policy. While it clearly explains the legal and political actions taken by Democrats, it uses strong adjectives like 'draconian' and 'dangerous' in the author's voice rather than strictly attributing those characterizations to the lawmakers. However, it does accurately outline the underlying timeline, lawsuit details, and legislative history.",
+    "flags": [
+     {
+      "quote": "Draconian Abortion Ban",
+      "type": "loaded_term",
+      "explanation": "Describing the policy as draconian in the headline introduces a strong value judgment from the publication.",
+      "suggestion": "Abortion Ban",
+      "severity": "medium"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Bennet, Blumenthal, Murray, Schumer, Takano Join More Than 200 Democrats in Challenge to Trump Administration’s Abortion Ban at VA",
+    "body": "More than 200 Senate and House Democrats filed an amicus brief challenging the Trump Department of Veterans Affairs ban on abortion care for veterans.\n\nDenver — Colorado U.S. Senator Michael Bennet joined Senators Richard Blumenthal (D-Conn.), Patty Murray (D-Wash.), Democratic Leader Chuck Schumer (D-N.Y.), Mark Takano (D-Calif.), and more than 200 Senate and House Democrats in filing an amicus brief to Minority Veterans of America v. Secretary of Veterans Affairs , a lawsuit challenging the Trump Administration’s abortion ban at the U.S. Department of Veterans Affairs (VA).\n\nThe lawsuit, pending before the U.S. Court of Appeals for the Federal Circuit, seeks to overturn the VA’s 2025 ban on abortion care and counseling. In the brief, the lawmakers argue the Trump Administration’s policy banning abortion counseling and abortion care in almost all cases rests on a flawed legal premise.\n\n“VA’s Final Rule rests on a faulty interpretation of federal law that has significant negative consequences for our nation’s veterans. The issues presented in this case potentially reach roughly 462,000 women veterans of reproductive age who are enrolled in VA health care, along with an estimated 112,000 women of reproductive age enrolled in the Civilian Health and Medical Program of the Department of Veterans Affairs (CHAMPVA),” wrote the lawmakers.\n\n“For them, the Final Rule means a VA physician is prohibited from discussing the full range of a patient’s options during a pregnancy, prohibited from providing the full range of health care available to pregnant women, and is prohibited from intervening when a pregnancy threatens the patient’s health or is the result of rape or incest,” continued the lawmakers.\n\nVA’s abortion ban, implemented by the Trump Administration in December 2025, prohibits abortion counseling and care for veterans and CHAMPVA beneficiaries — even in cases of rape, incest, or if a veteran’s health is endangered. The lawmakers argue in the brief that the VA’s interpretation of federal law means these women now cannot receive abortion care or counseling in these circumstances. They also argue the Veterans’ Health Care Eligibility Reform Act of 1996 allows the VA to provide any medical services the Secretary “determines to be needed” and that the Veterans Health Care Act of 1992, which the VA used to justify its abortion ban, does not restrict the Secretary’s authority to add abortion care to its medical benefits package.\n\nAll 47 Democratic Senators signed the amicus brief, which 165 Democratic U.S. House Representatives also signed.\n\nIn March 2026, all present Democratic Senators voted in support of the Congressional Review Act (CRA) resolution to overturn the Trump Administration’s policy ending abortion counseling entirely and abortion care for veterans in cases of rape, incest, or health endangerment. Bennet co-sponsored this CRA resolution, which is an oversight tool Congress can use to overturn final rules issued by federal agencies with a simple majority vote. Republicans blocked the CRA resolution, leaving VA’s abortion ban in place.\n\nIn September 2022, the VA began to offer abortion counseling to all pregnant veterans and CHAMPVA beneficiaries, and abortion care in cases of rape, incest, or life or health endangerment of the veteran or CHAMPVA beneficiary. This was in response to the Dobbs v. Jackson Women’s Health Organization ruling, which affected access to abortion in states that banned or otherwise restricted access to the procedure. The Trump VA’s abortion ban means that veterans nationwide now face restrictions on those services.\n\nMore than 462,000 veterans of reproductive age are enrolled in VA health care, and more than 112,000 women of reproductive age are enrolled in CHAMPVA. More than half of these women live in states that have enacted abortion bans or restrictions.\n\nBennet has worked with Colorado’s military community regarding veterans' access to reproductive care. In January 2026, Bennet joined his Democratic colleagues on the Senate Veterans Affairs Committee to introduce the aforementioned CRA resolution to overturn the Trump Administration’s final rule that eliminates veterans’ and their families’ access to abortion care. In May 2023, Bennet introduced the Protecting Service Members and Military Families’ Access to Health Care Act to codify the Department of Defense’s February 2023 policy that ensures servicemembers and their families can access non-covered reproductive health care, including abortion services and Assisted Reproductive Technology like in vitro fertilization, regardless of the state in which they are stationed. In March 2023, Bennet wrote a CNN op-ed urging President Biden to defend the reproductive rights of women serving in the military by accounting for access to abortion care in basing decisions.\n\nThe text of the amicus brief is available HERE ."
+   },
+   "check": null
+  },
+  {
+   "id": "s4-1795622635000",
+   "topic": "Taxes",
+   "outlet": "House Ways and Means Republicans",
+   "side": "c",
+   "url": "https://waysandmeans.house.gov/2026/11/25/republican-tax-relief-is-helping-working-families-fight-high-prices-and-growing-americas-economy/",
+   "when": "Wed",
+   "date": 1795622635000,
+   "article": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy\n\nWASHINGTON, D.C. – Ways and Means Committee Chairman Jason Smith (MO-08) issued the following statement after the release of the October 2026 reading of the Personal Consumption Expenditures (PCE) price index, showing core inflation at 3.3 percent, and the second estimate of Q3 2026 gross domestic product (GDP), showing GDP grew at 4.3 percent on an annualized basis:\n\n“Today’s news that the economy grew even faster than the so-called experts predicted is continued proof that President Trump’s and Republicans’ policies are helping Americans recover from the inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree. As Americans gather with their families for Thanksgiving, they are still paying the price for those policies that sparked the worst inflation crisis in a generation. Prices remain too high, and families feel that squeeze every time they go to the grocery store or pay their bills. Republicans answered the need for relief by protecting American workers and lowering taxes for working families and small businesses.\n\n“Delivery drivers and warehouse workers putting in long hours during the holiday rush are keeping more of their overtime pay. Servers and bartenders are keeping more tips on one of the busiest nights of the year. Seniors are keeping more of the Social Security benefits they earned through the new $6,000 deduction. Small businesses heading into their busiest season are keeping more of what they earn because Republicans made the 20 percent small business deduction permanent. All told, 97 percent of filers got a tax cut this year that will help cover both the everyday and holiday expenses. Republicans are the party of the working class, and we will fight efforts to return to the policies that caused the inflation crisis in the first place.”",
+   "analysis": {
+    "headline": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy",
+    "summary": "This press release from House Ways and Means Committee Chairman Jason Smith argues that recent economic data showing GDP growth and ongoing inflation validate Republican tax and economic policies. It highlights specific tax provisions as vital relief for workers and small businesses facing high living costs.",
+    "overall": "The article uses strong partisan framing to attribute positive economic indicators entirely to one party's policies while blaming political opponents for ongoing economic challenges. It blends factual references to government economic data with partisan rhetoric and subjective claims about political intent. Readers should recognize this text is an official political statement designed to promote a specific legislative agenda rather than an objective news report.",
+    "flags": [
+     {
+      "quote": "Republican Tax Relief Is Helping Working Families Fight High Prices and Growing America’s Economy",
+      "type": "headline",
+      "explanation": "The headline presents a political claim as an established fact before the reader even sees the supporting evidence.",
+      "suggestion": "Ways and Means Committee Attributes Economic Growth and Lower Prices to Republican Tax Policies",
+      "severity": "medium"
+     },
+     {
+      "quote": "so-called experts",
+      "type": "loaded_term",
+      "explanation": "Using quotation marks around experts diminishes their credibility and creates an adversarial tone.",
+      "suggestion": "forecasters",
       "severity": "low"
      },
      {
-      "quote": "relentlessly attacked",
-      "type": "loaded_term",
-      "explanation": "Combining 'relentlessly' with 'attacked' adds subjective intensity to descriptions of executive and policy actions against DEI initiatives.",
-      "suggestion": "actively opposed",
-      "severity": "medium"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "After Democrats' midterm wins, some hope opposition to DEI will ease",
-    "body": "After the midterms, a Democratic congressman declared that DEI is back. What does the Democrats' ascendance portend for diversity initiatives that the Trump administration actively opposed?"
-   },
-   "check": {
-    "verdict": "preserved",
-    "summary": "The rewrite accurately preserves all facts and claims from the original text while using neutral language.",
-    "issues": []
-   }
-  },
-  {
-   "id": "s1-1795726710000",
-   "topic": "Immigration",
-   "outlet": "Fox News",
-   "url": "https://www.foxnews.com/politics/trump-takes-somali-welfare-dependency-thanksgiving-message-lays-who-should-stay-us",
-   "when": "Thu",
-   "article": "Trump takes on Somali welfare dependency in Thanksgiving message, lays out who should stay in US\n\nPresident Donald Trump says only 2% of Minnesota's Somali community should stay, claiming on Truth Social the rest should be thrown out to save the state.",
-   "analysis": {
-    "headline": "Trump takes on Somali welfare dependency in Thanksgiving message, lays out who should stay in US",
-    "summary": "President Donald Trump posted a Thanksgiving message on Truth Social addressing Minnesota's Somali community and welfare usage. He asserted that only a small percentage of the community should remain in the United States.",
-    "overall": "The article uses highly charged terms in both the headline and the body to summarize complex policy statements, adopting the subject's aggressive framing directly into the reporting. While it accurately attributes the statements to the platform they were made on, the lack of neutral explanatory context around the claims leaves the charged rhetoric unchallenged.",
-    "flags": [
-     {
-      "quote": "Trump takes on Somali welfare dependency",
-      "type": "headline",
-      "explanation": "The headline adopts the premise of welfare dependency as an established fact rather than framing it as a claim made by the politician.",
-      "suggestion": "Trump addresses Somali welfare usage in Thanksgiving message",
-      "severity": "medium"
+      "quote": "inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree",
+      "type": "political_framing",
+      "explanation": "This phrasing attributes complex global economic phenomena entirely to the political opposition, presenting a contested political interpretation as absolute fact.",
+      "suggestion": "inflationary pressures experienced during the previous administration",
+      "severity": "high"
      },
      {
-      "quote": "thrown out",
-      "type": "loaded_term",
-      "explanation": "This informal and harsh phrase carries strong negative connotations compared to standard administrative or legal terminology like deported or removed.",
-      "suggestion": "deported",
-      "severity": "medium"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "Trump addresses Somali welfare usage in Thanksgiving message",
-    "body": "President Donald Trump says only 2% of Minnesota's Somali community should stay, claiming on Truth Social the rest should be deported to save the state."
-   },
-   "check": {
-    "verdict": "minor_issues",
-    "summary": "The rewrite changes a colloquial phrase into a formal legal term, slightly shifting the specific phrasing of Trump's post.",
-    "issues": [
-     {
-      "kind": "altered",
-      "original": "thrown out",
-      "revised": "deported",
-      "note": "The informal phrase 'thrown out' was replaced with the formal term 'deported'."
-     }
-    ]
-   }
-  },
-  {
-   "id": "s2-1795670598000",
-   "topic": "Courts",
-   "outlet": "NPR",
-   "url": "https://www.npr.org/2026/11/26/nx-s1-6000576/fcc-disney-abc-first-amendment-trump-brendan-carr",
-   "when": "Thu",
-   "article": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump\n\nA federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets.",
-   "analysis": {
-    "headline": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
-    "summary": "A federal judge blocked the Trump administration from reviewing local broadcast licenses held by ABC in six major U.S. markets. The ruling addresses an ongoing legal dispute regarding the network's free speech rights.",
-    "overall": "The headline and short article attribute specific motives to the administration regarding its intentions toward ABC. While the body reports the factual outcome of the judge's blocking action, the headline includes an interpretive motivation not explicitly established as fact.",
-    "flags": [
-     {
-      "quote": "to please Trump",
+      "quote": "Republicans are the party of the working class",
       "type": "subjective_claim",
-      "explanation": "This phrase attributes a specific emotional or political motivation to the administration's actions without providing direct evidence or attribution.",
+      "explanation": "This is a political slogan and subjective assertion rather than a verifiable factual claim.",
       "suggestion": "",
       "severity": "medium"
      }
     ]
    },
    "rewrite": {
-    "headline": "Federal Judge Rules FCC Violated ABC's Free Speech Rights",
-    "body": "A federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets."
+    "headline": "Ways and Means Committee Attributes Economic Growth and Lower Prices to Republican Tax Policies",
+    "body": "WASHINGTON, D.C. – Ways and Means Committee Chairman Jason Smith (MO-08) issued the following statement after the release of the October 2026 reading of the Personal Consumption Expenditures (PCE) price index, showing core inflation at 3.3 percent, and the second estimate of Q3 2026 gross domestic product (GDP), showing GDP grew at 4.3 percent on an annualized basis:\n\n“Today’s news that the economy grew even faster than the forecasters predicted is continued proof that President Trump’s and Republicans’ policies are helping Americans recover from the inflation crisis ignited by Joe Biden and Washington Democrats’ $10 trillion spending spree. As Americans gather with their families for Thanksgiving, they are still paying the price for those policies that sparked the worst inflation crisis in a generation. Prices remain too high, and families feel that squeeze every time they go to the grocery store or pay their bills. Republicans answered the need for relief by protecting American workers and lowering taxes for working families and small businesses.\n\n“Delivery drivers and warehouse workers putting in long hours during the holiday rush are keeping more of their overtime pay. Servers and bartenders are keeping more tips on one of the busiest nights of the year. Seniors are keeping more of the Social Security benefits they earned through the new $6,000 deduction. Small businesses heading into their busiest season are keeping more of what they earn because Republicans made the 20 percent small business deduction permanent. All told, 97 percent of filers got a tax cut this year that will help cover both the everyday and holiday expenses. Republicans are the party of the working class, and we will fight efforts to return to the policies that caused the inflation crisis in the first place.”"
    },
-   "check": {
-    "verdict": "minor_issues",
-    "summary": "The rewrite omitted the phrase \"to please Trump\" from the headline.",
-    "issues": [
-     {
-      "kind": "omitted",
-      "original": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
-      "revised": "Federal Judge Rules FCC Violated ABC's Free Speech Rights",
-      "note": "The motivation \"to please Trump\" stated in the original headline was dropped."
-     }
-    ]
-   }
+   "check": null
   },
   {
-   "id": "s3-1795647623000",
-   "topic": "Politics",
-   "outlet": "Fox News",
-   "url": "https://www.foxnews.com/politics/socialists-blast-pledging-weed-money-out-politics-accepting-business-execs-checks-anyway",
+   "id": "s5-1795622345000",
+   "topic": "Consumer Protection",
+   "outlet": "Sen. Jeff Merkley (D-Ore.)",
+   "side": "a",
+   "url": "https://www.merkley.senate.gov/merkley-wyden-call-for-airline-passenger-bill-of-rights-to-protect-consumers-increase-airfare-transparency/",
    "when": "Wed",
-   "article": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway\n\nAn investigation of FEC records found 24 corporate executives gave $675,300 to DSA-endorsed candidates like Rashida Tlaib and progressive PACs.",
+   "date": 1795622345000,
+   "article": "Merkley, Wyden Call for Airline Passenger Bill of Rights to Protect Consumers & Increase Airfare Transparency\n\nWASHINGTON, D.C. – Oregon’s U.S. Senators Jeff Merkley and Ron Wyden put their support behind the Airline Passengers’ Bill of Rights , comprehensive legislation to expand protections for airline travelers. Led by Sens. Richard Blumenthal (D-CT) and Edward J. Markey (D-MA), the Airline Passengers’ Bill of Rights would ensure that airlines provide passengers with fair compensation, refunds, and recourse in the event of airline-caused flight delays and cancellations, require airlines to pay at least $1,350 to passengers denied boarding as a result of an oversold flight, mandate airlines to immediately refund bag fees for damaged or lost bags, and increase ticket price transparency.\n\n“As Americans rely on airlines to visit family for the holidays, travelers need strong consumer protections to make sure their journey matches the experience they expect,” said Merkley. “The Airline Passengers’ Bill of Rights is common-sense and sets clear rules for passengers when airlines cause flight delays and missed flights.”\n\n“During this holiday travel season and throughout the entire year, airline passengers deserve airtight consumer protections,” Wyden said. “By establishing this much-needed passenger bill of rights, this legislation would set those long-overdue standards that ensure fair treatment whenever people book their flights and those trips end up delayed or canceled.”\n\nBefore President Trump took office, the aviation industry was already struggling to satisfy the needs of American air travelers. In 2024, nearly one in four U.S. passengers experienced a flight delay or cancellation. In 2025, this trend continued and worsened. According to a survey of travelers who experienced significant disruptions in 2025, 42 percent incurred an out-of-pocket expense that was not reimbursed, 62 percent said they lost meaningful time, and 50 percent experienced additional stress or anxiety. Now, in 2026, passengers are continuing to face historic levels of delays and cancellations, especially in the aftermath of the November 13 FAA ground stop.\n\n“Air travel is more expensive and chaotic than ever. To make matters worse, the Trump Administration has prioritized airlines’ bottom line over consumers, rolling back consumer protections to make it easier for airlines to hide the true cost of airfare and harder to compensate passengers for cancellations and delays,” said Blumenthal. “My new report documents how actions like these are costing consumers time and money. These findings make the case for my Airline Passengers’ Bill of Rights to restore sanity to the skies and make air travel more predictable, affordable, and comfortable.”\n\n“Every day airlines find new ways to charge passengers for more while delivering less,” said Markey. “The Trump Administration’s answer is to launch a war that spiked plane ticket prices and to roll back consumer protections for flyers. The Airline Passenger Bill of Rights charts out a better future where working families can actually afford air travel and expect a hassle-free experience.”\n\nThe Airline Passengers’ Bill of Rights would:\n\n• Require airlines to refund tickets and compensate passengers for delays and cancellations caused by the airlines\n\n• Provide compensation for involuntary denied boarding\n\n• Stop airlines from endangering safety by shrinking seats\n\n• Bolster the transparency of passengers’ rights\n\n• Protect basic humanity on planes\n\n• Ground sky-high nickel-and-dime fees and increasing ticket price transparency\n\n• Restore consumers’ rights to pursue claims against airlines\n\n• Bolster Department of Transportation’s enforcement against the airline industry; and\n\n• Address the lack of meaningful competition in the airline industry.\n\nBill text of the Airline Passengers’ Bill of Rights is available here .",
    "analysis": {
-    "headline": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway",
-    "summary": "An analysis of Federal Election Commission records indicates that 24 corporate executives donated $675,300 to progressive PACs and Democratic Socialists of America-endorsed candidates. The text contrasts these donations with campaign commitments to reduce corporate financial influence in politics.",
-    "overall": "The article highlights campaign finance data from FEC filings involving progressive candidates and organizations. While the reported numbers reflect public records, the headline relies on loaded, informal language to create a confrontational tone. Additionally, the short text presents donor figures without including statements or context from the candidates or PACs mentioned.",
+    "headline": "Merkley, Wyden Call for Airline Passenger Bill of Rights to Protect Consumers & Increase Airfare Transparency",
+    "summary": "Oregon U.S. Senators Jeff Merkley and Ron Wyden have joined other lawmakers in supporting the Airline Passengers’ Bill of Rights legislation. The proposed bill aims to increase transparency, mandate compensation for delays and cancellations, and establish stricter regulations for the airline industry.",
+    "overall": "The article presents the details of the proposed legislation primarily through the perspective of supporting lawmakers, incorporating strong promotional and critical language from their statements. While it clearly outlines the provisions of the bill, it does not include perspectives from the airline industry or opposing lawmakers to balance the critique of the administration and carriers.",
     "flags": [
      {
-      "quote": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway",
-      "type": "headline",
-      "explanation": "The headline employs informal and provocative phrasing to criticize a broad group rather than presenting the campaign finance findings neutrally.",
-      "suggestion": "DSA-endorsed candidates face scrutiny over campaign contributions from business executives",
+      "quote": "Before President Trump took office, the aviation industry was already struggling to satisfy the needs of American air travelers.",
+      "type": "selective_emphasis",
+      "explanation": "This historical framing singles out a specific presidential administration to contextualize industry struggles, potentially attributing broader systemic or economic challenges in aviation to a single political figure.",
+      "suggestion": "The aviation industry has faced ongoing challenges satisfying air travelers.",
       "severity": "medium"
      },
      {
-      "quote": "on blast",
-      "type": "loaded_term",
-      "explanation": "The colloquial phrase \"on blast\" introduces a sensationalized tone instead of neutrally stating that candidates are facing criticism or scrutiny.",
-      "suggestion": "criticized",
-      "severity": "low"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "DSA-endorsed candidates face scrutiny over campaign contributions from business executives",
-    "body": "An investigation of FEC records found 24 corporate executives gave $675,300 to DSA-endorsed candidates like Rashida Tlaib and progressive PACs."
-   },
-   "check": {
-    "verdict": "preserved",
-    "summary": "The rewrite successfully captures the core facts and figures of the original article while adopting a more neutral tone.",
-    "issues": []
-   }
-  },
-  {
-   "id": "s4-1795720595000",
-   "topic": "Environment",
-   "outlet": "The Guardian",
-   "url": "https://www.theguardian.com/us-news/2026/nov/26/senate-permitting-bill-clean-water",
-   "when": "Thu",
-   "article": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects\n\nThe Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House An industry-backed “permitting bill” approved by the US Senate would gut key clean water protections with changes that would do little to speed up the development of major energy projects, advocates warn. The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a “permitting reform” bill that aims to reduce the time it takes federal agencies to approve major energy and infrastructure projects, like power",
-   "analysis": {
-    "headline": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects",
-    "summary": "The US Senate has passed the Bipartisan American Affordability and Jobs Act, a permitting reform bill aimed at speeding up energy and infrastructure projects. The legislation is now being debated in the House of Representatives amid concerns from advocates regarding its potential impact on clean water protections.",
-    "overall": "The article uses strong phrasing in its headline and early sentences, framing the legislation primarily as a threat to environmental protections rather than balancing that perspective with the bill's stated economic and energy goals. While it attributes concerns to advocates, the presentation leans toward a negative interpretation of the bill's outcomes before fully detailing its contents.",
-    "flags": [
-     {
-      "quote": "threatens clean water protections",
-      "type": "headline",
-      "explanation": "The headline presents the bill's impact on clean water as an absolute certainty rather than a debated outcome or the perspective of advocacy groups.",
-      "suggestion": "advocates warn permitting bill could impact clean water protections",
-      "severity": "medium"
-     },
-     {
-      "quote": "gut key clean water protections",
-      "type": "emotional_language",
-      "explanation": "The verb 'gut' is a vivid, informal term that carries a strong negative connotation, suggesting extreme destruction rather than a measured regulatory change.",
-      "suggestion": "reduce key clean water protections",
-      "severity": "medium"
-     },
-     {
-      "quote": "would do little to speed up the development of major energy projects",
-      "type": "subjective_claim",
-      "explanation": "This claim presents an assertion about the bill's practical effectiveness as a definitive fact, though the actual outcome of the legislation remains a subject of debate.",
-      "suggestion": "may have limited impact on speeding up the development of major energy projects",
-      "severity": "low"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "US Senate passes permitting bill amid debate over clean water protections and energy project timelines",
-    "body": "The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House. An industry-backed permitting bill approved by the US Senate would reduce key clean water protections with changes that may have limited impact on speeding up the development of major energy projects, advocates warn. The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a permitting reform bill that aims to reduce the time it takes federal agencies to approve major energy and infrastructure projects, like power"
-   },
-   "check": {
-    "verdict": "preserved",
-    "summary": "The rewrite successfully preserves all factual information, names, numbers, and context from the original text without introducing any substantive errors or omissions.",
-    "issues": []
-   }
-  },
-  {
-   "id": "s5-1795718525000",
-   "topic": "Politics",
-   "outlet": "New York Post",
-   "url": "https://nypost.com/2026/11/26/us-news/rep-elect-adam-hamawy-worked-at-al-qaeda-front-group-now-hes-speaking-at-alleged-hamas-tied-confab/",
-   "when": "Thu",
-   "article": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab\n\nIncoming New Jersey Democratic Rep. Adam Hamawy is scheduled to speak twice this weekend at a conference hosted by American Muslims for Palestine.",
-   "analysis": {
-    "headline": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab",
-    "summary": "Incoming New Jersey Democratic Representative Adam Hamawy is scheduled to speak at an upcoming conference hosted by American Muslims for Palestine. The article highlights his past employment and upcoming speaking engagements.",
-    "overall": "The headline and opening sentence use loaded and sensational terminology to connect an incoming lawmaker to extremist organizations. By linking past employment and a scheduled speaking engagement to groups labeled as front groups or alleged ties without deep context, the framing leans heavily on guilt-by-association. The reporting of the basic facts regarding his schedule is clear, but the framing strongly colors the reader's perception.",
-    "flags": [
-     {
-      "quote": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab",
-      "type": "headline",
-      "explanation": "The headline uses dramatic and provocative labels like al Qaeda front group and Hamas-tied confab to describe routine political appearances and past work, immediately establishing a hostile frame for the reader.",
-      "suggestion": "Incoming NJ Rep. Hamawy scheduled to speak at American Muslims for Palestine conference",
-      "severity": "high"
-     },
-     {
-      "quote": "al Qaeda front group",
-      "type": "loaded_term",
-      "explanation": "Describing a former workplace as a front group without providing the specific context, official legal designation, or the nature of his role uses a loaded characterization that implies active complicity.",
-      "suggestion": "a former employer",
-      "severity": "medium"
-     },
-     {
-      "quote": "alleged Hamas-tied confab",
+      "quote": "Air travel is more expensive and chaotic than ever.",
       "type": "sensationalism",
-      "explanation": "Using informal slang like confab combined with unverified or generalized allegations creates an exaggerated and dramatic tone rather than a purely factual description of a conference.",
-      "suggestion": "conference",
+      "explanation": "Describing air travel as 'more chaotic than ever' uses dramatic exaggeration to characterize travel disruptions rather than relying strictly on statistical measures.",
+      "suggestion": "Air travel costs have risen and delays remain common.",
       "severity": "medium"
+     },
+     {
+      "quote": "restore sanity to the skies",
+      "type": "loaded_term",
+      "explanation": "This phrase carries a strong emotional connotation, implying that current conditions are irrational or absurd rather than simply regulated differently.",
+      "suggestion": "improve conditions for air travelers",
+      "severity": "low"
+     },
+     {
+      "quote": "launch a war that spiked plane ticket prices",
+      "type": "political_framing",
+      "explanation": "Characterizing administration policy decisions as a 'war' that spiked prices attributes negative intent and uses combative political rhetoric.",
+      "suggestion": "enacted policies that contributed to higher ticket prices",
+      "severity": "medium"
+     },
+     {
+      "quote": "Protect basic humanity on planes",
+      "type": "emotional_language",
+      "explanation": "Framing standard seat size or amenity regulations as a matter of 'basic humanity' uses dramatic hyperbole to elevate a consumer rights issue.",
+      "suggestion": "Establish minimum standards for passenger comfort",
+      "severity": "medium"
+     },
+     {
+      "quote": "Ground sky-high nickel-and-dime fees",
+      "type": "loaded_term",
+      "explanation": "The term 'nickel-and-dime' is a colloquialism with a negative connotation used to criticize airline fee structures.",
+      "suggestion": "Reduce additional airline fees",
+      "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "Incoming New Jersey Rep. Adam Hamawy scheduled to speak at American Muslims for Palestine conference",
-    "body": "Incoming New Jersey Democratic Rep. Adam Hamawy is scheduled to speak twice this weekend at a conference hosted by American Muslims for Palestine."
+    "headline": "Merkley, Wyden Support Airline Passenger Bill of Rights Legislation",
+    "body": "WASHINGTON, D.C. – Oregon’s U.S. Senators Jeff Merkley and Ron Wyden announced their support for the Airline Passengers’ Bill of Rights, legislation to expand protections for airline travelers. Led by Sens. Richard Blumenthal (D-CT) and Edward J. Markey (D-MA), the legislation would ensure that airlines provide passengers with compensation, refunds, and recourse for airline-caused flight delays and cancellations, require airlines to pay at least $1,350 to passengers denied boarding due to oversold flights, mandate immediate refunds for bag fees when bags are damaged or lost, and increase ticket price transparency.\n\n“As Americans rely on airlines to visit family for the holidays, travelers need strong consumer protections to make sure their journey matches the experience they expect,” said Merkley. “The Airline Passengers’ Bill of Rights is common-sense and sets clear rules for passengers when airlines cause flight delays and missed flights.”\n\n“During this holiday travel season and throughout the entire year, airline passengers deserve airtight consumer protections,” Wyden said. “By establishing this much-needed passenger bill of rights, this legislation would set those long-overdue standards that ensure fair treatment whenever people book their flights and those trips end up delayed or canceled.”\n\nThe aviation industry has faced ongoing challenges satisfying air travelers. In 2024, nearly one in four U.S. passengers experienced a flight delay or cancellation. In 2025, this trend continued. According to a survey of travelers who experienced significant disruptions in 2025, 42 percent incurred an out-of-pocket expense that was not reimbursed, 62 percent said they lost meaningful time, and 50 percent experienced additional stress or anxiety. In 2026, passengers continue to face delays and cancellations, following the November 13 FAA ground stop.\n\n“Air travel costs have risen and delays remain common. To make matters worse, the Trump Administration has prioritized airlines’ bottom line over consumers, rolling back consumer protections to make it easier for airlines to hide the true cost of airfare and harder to compensate passengers for cancellations and delays,” said Blumenthal. “My new report documents how actions like these are costing consumers time and money. These findings make the case for my Airline Passengers’ Bill of Rights to improve conditions for air travelers and make air travel more predictable, affordable, and comfortable.”\n\n“Every day airlines find new ways to charge passengers for more while delivering less,” said Markey. “The Trump Administration’s answer is to enact policies that contributed to higher ticket prices and to roll back consumer protections for flyers. The Airline Passenger Bill of Rights charts out a better future where working families can actually afford air travel and expect a smoother experience.”\n\nThe Airline Passengers’ Bill of Rights would:\n\n• Require airlines to refund tickets and compensate passengers for delays and cancellations caused by the airlines\n\n• Provide compensation for involuntary denied boarding\n\n• Stop airlines from shrinking seats\n\n• Bolster the transparency of passengers’ rights\n\n• Establish minimum standards for passenger comfort\n\n• Reduce additional airline fees and increase ticket price transparency\n\n• Restore consumers’ rights to pursue claims against airlines\n\n• Bolster Department of Transportation enforcement against the airline industry; and\n\n• Address the lack of competition in the airline industry.\n\nBill text of the Airline Passengers’ Bill of Rights is available here."
    },
-   "check": {
-    "verdict": "preserved",
-    "summary": "The rewrite successfully preserves all core factual information from the original article, removing only the sensationalized headline framing.",
-    "issues": []
-   }
+   "check": null
+  }
+ ],
+ "used": [
+  {
+   "url": "https://www.rosen.senate.gov/2026/11/25/new-report-trumps-economy-is-gobbling-up-nevada-families-thanksgiving-budgets/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.whitehouse.gov/releases/2026/11/gas-prices-plunge-ahead-of-thanksgiving-just-as-president-trump-predicted/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.whitehouse.gov/releases/2026/11/president-trump-stands-with-victims-families-as-newsom-grants-mass-clemency-to-depraved-killers/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.bennet.senate.gov/2026/11/25/bennet-blumenthal-murray-schumer-takano-join-more-than-200-democrats-in-fight-to-overturn-the-trump-administrations-draconian-abortion-ban-at-va/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://waysandmeans.house.gov/2026/11/25/republican-tax-relief-is-helping-working-families-fight-high-prices-and-growing-americas-economy/",
+   "date": "2026-11-27"
+  },
+  {
+   "url": "https://www.merkley.senate.gov/merkley-wyden-call-for-airline-passenger-bill-of-rights-to-protect-consumers-increase-airfare-transparency/",
+   "date": "2026-11-27"
   }
  ]
 }
