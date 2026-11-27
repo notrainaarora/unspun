@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-v="b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspun · Night desk design</title>
+<meta name="description" content="See how outlets on the left, center and right headline the same story, with the loaded words highlighted and explained. Read official statements from both parties in full, and unspin any article you paste.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/base.css">
+<style>
+/* Night desk: a dark newsroom look, closest to Ground News. Dense three-column front page. */
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1c1f;--panel2:#26282c;--ink:#f1f2f4;--muted:#a0a5ae;--line:rgba(255,255,255,.09);
+--L:#3f74d6;--C:#c8ccd3;--R:#d6463f;--Ltx:#7ea6f0;--Rtx:#f07a74;--y:rgba(86,140,230,.5);--accent:#f1f2f4;--onaccent:#111214;
+--side:#0a0a0b;--side-ink:#e9eaec;--side-muted:#8a8f98;--side-line:rgba(255,255,255,.08);--side-on:#1f2024;--head:var(--sans);--rad:10px;--maxw:1400px}
+h1,h2,h3{letter-spacing:-.01em}
+.brief{background:var(--panel2);color:var(--ink)}
+.brief li{border-color:var(--line)}
+.tag.blind{background:#f1f2f4;color:#111}
+a.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.seg button.on{background:#3a3c42;color:#fff}
+.nav a.on{background:var(--side-on)}
+.logo{letter-spacing:2px}
+.home-b{display:grid;grid-template-columns:300px minmax(0,1fr) 290px;gap:18px;align-items:start}
+.home-b .col1,.home-b .col2,.home-b .col3{display:grid;gap:16px}
+.home-b .col1 .card .kick{font-size:15px;color:var(--ink);margin-bottom:2px}
+.home-b .col2 .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.home-b .sechead{margin:10px 0 0}
+.home-b .lead{background:linear-gradient(180deg,#24262b,#1b1c1f)}
+.blindbox .blogo{font:900 30px/1 var(--disp);letter-spacing:3px;margin-bottom:6px}
+.blindbox>.muted{font-size:13.5px}
+.blindbox .bcard{background:var(--panel2);border:0}
+.col3{position:sticky;top:18px}
+@media (max-width:1250px){.home-b{grid-template-columns:280px minmax(0,1fr)}.home-b .col3{grid-column:1/-1;position:static;grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.home-b{grid-template-columns:1fr}.home-b .col3{grid-template-columns:1fr}.home-b .col2{order:-1}}
+</style>
+</head>
+<body>
+<noscript>Unspun needs JavaScript to load today's stories.</noscript>
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
