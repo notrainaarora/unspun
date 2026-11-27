@@ -99,12 +99,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 
 <section data-page="home">
   <div class="statement">
-    <h1>This week,<br>without the spin.</h1>
-    <p>Six of the week's stories, rewritten so the facts speak for themselves. Open one to see what we took out, and why.</p>
+    <h1 id="coverH">This week,<br>without the spin.</h1>
+    <p id="coverP">Six of the week's stories, rewritten so the facts speak for themselves. Open one to see what we took out, and why.</p>
   </div>
   <div class="list" id="list"></div>
   <div class="close"><a class="big" href="#analyze">Unspin your own →</a><span style="font-size:14px;max-width:320px">Paste any article. You'll get the spin highlighted and a clean copy in about a minute.</span></div>
-  <p class="fine">Sample stories with fictional places and people. The live site refreshes these daily from real top headlines.</p>
+  <p class="fine" id="fine">Sample stories with fictional places and people. Real headlines appear here once the daily feed has run.</p>
 </section>
 
 <section data-page="analyze" hidden>
@@ -501,12 +501,20 @@ document.addEventListener("click", (e) => { if (view === "hl" && !e.target.close
 route("report", () => {
   setCover(false);
   const p = PRESETS.find((x) => x.id === store.preset);
-  $("#kick").textContent = p ? `${p.topic} · ${p.outlet}` : "Your article";
+  $("#kick").innerHTML = p ? esc(p.topic + " · " + p.outlet) + (p.url ? ' · <a href="' + esc(p.url) + '" target="_blank" rel="noopener">Read the original →</a>' : "") : "Your article";
   $("#cnt").textContent = `${flags().length} highlights`;
   view = "hl"; draw();
 });
 route("method", () => { setCover(false); $("#g").innerHTML = Object.values(TYPES).map((t) => `<div><b>${t.label}</b>${t.blurb}</div>`).join(""); });
-show();
+// Daily feed: use today's stories when the daily job has produced them; otherwise keep the samples.
+fetch("/stories.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((d) => {
+  if (!d || !Array.isArray(d.stories) || d.stories.length < 3) return;
+  PRESETS.length = 0; d.stories.forEach((s) => PRESETS.push(s));
+  $("#coverH").innerHTML = "Today,<br>without the spin.";
+  $("#coverP").textContent = "Today's most talked-about stories, rewritten so the facts speak for themselves. Open one to see what we took out, and why.";
+  const when = new Date(d.updated);
+  $("#fine").textContent = "Picked from today's top headlines across outlets with different perspectives. Updated " + when.toLocaleString("en-US", { weekday: "long", hour: "numeric", minute: "2-digit" }) + ". We analyze each outlet's headline and summary; the full story belongs to the publisher.";
+}).catch(() => {}).finally(show);
 }
 </script>
 </body>
