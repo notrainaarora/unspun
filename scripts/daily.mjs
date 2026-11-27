@@ -40,6 +40,7 @@ const decode = (s) => String(s || "")
   .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
   .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
   .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#039;|&apos;/g, "'")
+  .replace(/<[^>]+>/g, " ")
   .replace(/\s+/g, " ").trim();
 const tag = (block, name) => { const m = block.match(new RegExp("<" + name + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + name + ">", "i")); return m ? m[1] : ""; };
 
@@ -69,8 +70,13 @@ async function fetchFeed(feed) {
 }
 
 // Call one of the website's API handlers directly, as if the browser had.
-let n = 0;
+// The free Gemini tier allows 5 requests a minute, so space every call out.
+let n = 0, last = 0;
+const GAP = Number(process.env.UNSPUN_GAP ?? 13000);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function pace() { const wait = last + GAP - Date.now(); if (wait > 0) await sleep(wait); last = Date.now(); }
 async function callApi(fn, body) {
+  await pace();
   return new Promise((resolve, reject) => {
     const req = { method: "POST", headers: { "x-forwarded-for": "daily-" + (n++) }, body };
     const res = { code: 200, status(c) { this.code = c; return this; }, json(o) { this.code < 300 ? resolve(o) : reject(new Error(o.error || "HTTP " + this.code)); } };
@@ -98,10 +104,11 @@ const pickSchema = {
 
 async function pickStories(items) {
   const list = items.map((x, i) => i + ". [" + x.outlet + "] " + x.title + (x.summary ? " — " + x.summary.slice(0, 220) : "")).join("\n");
+  await pace();
   const r = await callModel({
     system: PRINCIPLES,
     schema: pickSchema,
-    user: "These are today's headlines from several news outlets. Choose the " + (HOW_MANY + 3) + " best stories for a media-literacy site that shows readers where wording may shape their opinion.\n\n" +
+    user: "These are today's headlines from several news outlets. Choose the " + (HOW_MANY + 6) + " best stories for a media-literacy site that shows readers where wording may shape their opinion.\n\n" +
       "Prefer:\n- Political and public-policy news (elections, Congress, the White House, courts, immigration, the economy, crime, health policy, climate, foreign policy). At least two thirds of your picks should be political or policy news.\n" +
       "- Headlines and summaries with loaded, emotional, sensational or one-sided wording, where a neutral version would read noticeably differently.\n" +
       "- Important stories readers are likely to care about.\n\n" +
@@ -112,12 +119,18 @@ async function pickStories(items) {
 }
 
 function balance(picks, items) {
-  // Keep source variety: no more than 2 per outlet, and try to include every perspective group.
-  const out = [], perOutlet = {};
-  const take = (p) => { const it = items[p.index]; if ((perOutlet[it.outlet] || 0) >= 2 || out.some((o) => o.index === p.index)) return; perOutlet[it.outlet] = (perOutlet[it.outlet] || 0) + 1; out.push(p); };
-  for (const g of ["a", "b", "c"]) { const p = picks.find((p) => items[p.index].mix === g); if (p) take(p); }
-  for (const p of picks) { if (out.length >= HOW_MANY) break; take(p); }
-  return out.slice(0, HOW_MANY);
+  // Order picks so perspective groups take turns (a, b, c, a, b, c...), with no more than 2 per outlet.
+  // Extra picks stay at the end as backups in case a story has no spin or fails.
+  const groups = { a: [], b: [], c: [] }, perOutlet = {}, seen = new Set();
+  for (const p of picks) {
+    const it = items[p.index];
+    if (seen.has(p.index) || (perOutlet[it.outlet] || 0) >= 2) continue;
+    seen.add(p.index); perOutlet[it.outlet] = (perOutlet[it.outlet] || 0) + 1;
+    (groups[it.mix] || groups.b).push(p);
+  }
+  const out = [];
+  while (groups.a.length || groups.b.length || groups.c.length) for (const g of ["a", "b", "c"]) if (groups[g].length) out.push(groups[g].shift());
+  return out;
 }
 
 const DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -135,8 +148,11 @@ export async function main() {
 
   const picks = balance(await pickStories(items), items);
   const stories = [];
+  const perGroup = {};
   for (const p of picks) {
+    if (stories.length >= HOW_MANY) break;
     const it = items[p.index];
+    if ((perGroup[it.mix] || 0) >= 3) continue; // keep any one perspective group to half the page
     const article = it.title + "\n\n" + (it.summary || it.title);
     try {
       const analysis = await callApi(analyzeHandler, { article, feed: true });
@@ -150,6 +166,7 @@ export async function main() {
         when: DAY[new Date(it.when || Date.now()).getDay()],
         article, analysis, rewrite, check,
       });
+      perGroup[it.mix] = (perGroup[it.mix] || 0) + 1;
       console.log("done:", it.outlet, "|", it.title, "|", analysis.flags.length, "flags");
     } catch (e) { console.log("story failed:", it.title, e.message); if (/used up/i.test(e.message)) break; }
   }
