@@ -28,9 +28,27 @@ a.more,.fine a{color:var(--accent)}
 .bf-story details summary{cursor:pointer;font-weight:600;color:var(--accent);margin:2px 0 10px;list-style:none}
 .bf-story details summary::before{content:"+ "}
 .bf-story details[open] summary{display:none}
-.bf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
-.bf-chips{display:flex;flex-wrap:wrap;gap:4px}.bf-chips .lchip{width:26px;height:26px;font-size:9px}
-.lchip.L{background:var(--L)}.lchip.R{background:var(--R)}.lchip.C{color:#2a2620}
+.bf-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.bf-src{font-size:13.5px;color:var(--muted)}
+.bf-cov{display:flex;flex-wrap:wrap;gap:16px;font:500 14px var(--sans);color:var(--muted);margin:2px 0 4px}
+.bf-cov span{display:inline-flex;align-items:center;gap:6px}
+.bf-cov span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--C);flex:none}
+.bf-cov .L::before{background:var(--L)}.bf-cov .R::before{background:var(--R)}
+.bf-cov b{color:var(--ink);font-weight:700}.bf-cov .L b{color:var(--Ltx)}.bf-cov .R b{color:var(--Rtx)}
+.bf-miss{display:inline-block;font:600 11.5px var(--sans);color:#8a5a12;background:#f6e7c1;border:1px solid #e8d29a;border-radius:5px;padding:1px 7px;margin-left:6px;text-transform:none;letter-spacing:0;vertical-align:1px}
+.tag.blind{color:#8a5a12;background:#f6e7c1;border:1px solid #e8d29a}
+.bf-spin{border-left:3px solid #d9b85a;background:#fbf4dc;border-radius:0 10px 10px 0;padding:10px 14px;margin:4px 0 16px}
+.bf-spin.calm{border-color:var(--line);background:var(--panel2);font-size:14px;color:var(--muted)}
+.bf-spin-h{display:block;font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:#7d6420;margin-bottom:3px}
+.bf-spin.calm .bf-spin-h{display:inline;color:var(--muted)}
+.bf-spin p{font:18px/1.45 var(--serif);margin:0}.bf-spin small{font:13px var(--sans);color:var(--muted)}
+.bf-mrow{display:block;padding:10px 0;border-top:1px solid var(--line)}.bf-mrow .bf-miss{margin:0 0 4px}
+.bf-mrow b{display:block;font:600 15px/1.35 var(--serif);margin-bottom:4px}.bf-mrow:hover b{text-decoration:underline}
+.bf-mrow .bf-cov{font-size:12.5px;gap:10px}
+.bf-who .bf-cov{margin:4px 0 10px}.bf-who-row{padding:8px 0;border-top:1px solid var(--line)}.bf-who-row p{margin:2px 0 0;font-size:14px;line-height:1.45}
+.bf-who-row.L .bf-lab{color:var(--Ltx)}.bf-who-row.R .bf-lab{color:var(--Rtx)}
+.ochip b{display:none}.ochip{padding-left:10px}
+.bcard .big{display:none}.bcard{grid-template-columns:1fr}
 .bf-foot .more{margin:0}
 .bf-stm{margin:16px 0}
 .bf .rail{margin-top:56px}
@@ -41,29 +59,65 @@ a.more,.fine a{color:var(--accent)}
 <body>
 <noscript>Unspun needs JavaScript to load today's stories.</noscript>
 <script>
-/* Briefing: Ground-style sidebar, with a homepage of expanded story cards. Each card shows the coverage bar,
-   what the left, center and right focused on, and the full story you can keep reading in place. */
+/* Briefing: a numbered daily newsletter. Each card shows plain coverage counts, what the left, center and right
+   focused on, a spin check with the loaded words highlighted, and the full story you can keep reading in place. */
 window.UNSPUN_SKIN = (() => {
+  const counts = (U, c) => `<div class="bf-cov"><span class="L"><b>${c.L}</b> left</span><span class="C"><b>${c.C}</b> center</span><span class="R"><b>${c.R}</b> right</span></div>`;
+  const oneSided = (U, n) => n.blindspot ? `<span class="bf-miss">Missed by the ${n.blindspot === "L" ? "left" : "right"}</span>` : "";
+  const names = (U, n) => { const o = [...new Set(n.items.map((x) => x.outlet))]; return "From " + U.esc(o.slice(0, 3).join(", ")) + (o.length > 3 ? ` and ${o.length - 3} more` : ""); };
+  const spin = (U, n) => {
+    const k = U.flagCount(n), ml = U.mostLoaded(n);
+    if (!k || !ml) return `<div class="bf-spin calm"><span class="bf-spin-h">Spin check</span> The headlines on this one are mostly plain.</div>`;
+    return `<div class="bf-spin"><span class="bf-spin-h">Spin check · ${k} loaded word${k === 1 ? "" : "s"} in ${n.items.length} headlines</span><p>“${U.markTitle(ml.title, ml.flags)}” <small>${U.esc(ml.outlet)}</small></p></div>`;
+  };
   const brief = (U, n, i) => {
     const sides = ["L","C","R"].map((k) => { const x = U.pickSide(n, k), txt = n.sides && n.sides[k];
       return `<div class="bf-side ${k}"><span class="bf-lab">${U.LEAN[k].name}</span>${txt ? `<p>${U.esc(txt)}</p>` : x ? `<p class="hd">“${U.markTitle(x.title, x.flags)}”<small> ${U.esc(x.outlet)}</small></p>` : `<p class="muted">Didn't cover it.</p>`}</div>`; }).join("");
     const st = n.story || [];
     const body = st.length ? `<div class="bf-story">${st.slice(0, 2).map((p) => `<p>${U.esc(p)}</p>`).join("")}${st.length > 2 ? `<details><summary>Keep reading</summary>${st.slice(2).map((p) => `<p>${U.esc(p)}</p>`).join("")}</details>` : ""}</div>` : (n.summary ? `<div class="bf-story"><p>${U.esc(n.summary)}</p></div>` : "");
-    return `<article class="bf-card"><div class="bf-num">${i + 1}</div><div class="bf-main"><span class="kick">${U.esc(n.topic)} · ${n.items.length} sources ${U.blindTag(n)}</span>
-      <a href="${U.newsHref(n)}"><h2>${U.esc(n.headline)}</h2></a>${U.covBar(n.coverage, { labels:true })}
-      <div class="bf-sides">${sides}</div>${body}
-      <div class="bf-foot"><div class="bf-chips">${n.items.map((x) => `<span class="lchip ${x.lean}" title="${U.esc(x.outlet)} · ${U.esc(x.rating)}">${U.esc(U.initials(x.outlet))}</span>`).join("")}</div><a class="more" href="${U.newsHref(n)}">Compare all ${n.items.length} headlines →</a></div></div></article>`;
+    return `<article class="bf-card"><div class="bf-num">${i + 1}</div><div class="bf-main"><span class="kick">${U.esc(n.topic)} ${oneSided(U, n)}</span>
+      <a href="${U.newsHref(n)}"><h2>${U.esc(n.headline)}</h2></a>${counts(U, n.coverage)}
+      <div class="bf-sides">${sides}</div>${spin(U, n)}${body}
+      <div class="bf-foot"><span class="bf-src">${names(U, n)}</span><a class="more" href="${U.newsHref(n)}">Compare all ${n.items.length} headlines →</a></div></div></article>`;
   };
+  // Words that came from Ground News, swapped for our own wherever the shared pages use them.
+  const SWAP = [[/Blindspot feed/g, "One-sided stories"], [/Blindspots? for the (left|right)/g, "Missed by the $1"], [/View Blindspot feed/g, "See all one-sided stories"],
+    [/No blindspots/g, "No one-sided stories"], [/Blindspot · few (left|right)/g, (m, s) => "Missed by the " + s], [/Blindspots/g, "One-sided"], [/Blindspot/g, "One-sided"], [/blindspots/g, "one-sided stories"], [/a blindspot/g, "one-sided"]];
+  const relabel = (root) => {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) { let v = t.nodeValue; if (!/lindspot/.test(v)) continue; SWAP.forEach(([a, b]) => { v = v.replace(a, b); }); t.nodeValue = v; }
+  };
+  const plainBars = (U, root) => root.querySelectorAll(".covbar").forEach((bar) => {
+    const m = (bar.getAttribute("aria-label") || "").match(/(\d+) left, (\d+) center, (\d+) right/); if (!m) return;
+    const lbl = bar.nextElementSibling && bar.nextElementSibling.classList.contains("covlbl") ? bar.nextElementSibling : null;
+    bar.outerHTML = counts(U, { L:+m[1], C:+m[2], R:+m[3] }); if (lbl) lbl.remove();
+  });
   return {
     home(U){
-      const top = U.FEED.top, blind = top.filter((n) => n.blindspot);
+      const top = U.FEED.top, miss = top.filter((n) => n.blindspot);
       const cards = []; let si = 0;
       top.forEach((n, i) => { cards.push(brief(U, n, i)); if (i % 3 === 2 && U.FEED.stm[si]) cards.push(`<div class="bf-stm">${U.stmCard(U.FEED.stm[si++])}</div>`); });
-      return `<div class="bf"><div class="bf-feed"><header class="bf-hello"><span class="kick">${new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" })}</span><h1>Today's briefing</h1><p>${top.length} stories, each told in full and shown from the left, center and right.</p></header>
+      return `<div class="bf"><div class="bf-feed"><header class="bf-hello"><span class="kick">${new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric" })}</span><h1>Today's briefing</h1><p>${top.length} stories, each told in full, shown from the left, center and right, with the spin pointed out.</p></header>
         ${cards.join("") || U.emptyTop()}
         ${U.sectionHead("Read in full", "Official statements from both parties, every word.", ["#statements", "All statements"])}<div class="grid">${U.FEED.stm.slice(si, si + 4).map(U.stmCard).join("")}</div></div>
-        <aside class="rail">${blind.length ? `<section class="card railbox"><span class="kick">Blindspot</span>${blind.slice(0, 4).map(U.blindCard).join("")}<a class="more" href="#blind">Blindspot feed →</a></section>` : ""}${U.myBiasMini()}
+        <aside class="rail">${miss.length ? `<section class="card railbox"><span class="kick">One-sided stories</span><p class="muted">Stories only one side really covered.</p>${miss.slice(0, 4).map((n) => `<a class="bf-mrow" href="${U.newsHref(n)}"><span class="bf-miss">Missed by the ${n.blindspot === "L" ? "left" : "right"}</span><b>${U.esc(n.headline)}</b>${counts(U, n.coverage)}</a>`).join("")}<a class="more" href="#blind">See all →</a></section>` : ""}${U.myBiasMini()}
           <section class="card railbox"><span class="kick">Topics</span><div class="pills">${U.topicCounts().slice(0, 12).map(([t, k]) => `<a href="#topic-${U.enc(t)}">${U.esc(t)} <span>${k}</span></a>`).join("")}</div></section></aside></div>`;
+    },
+    afterHome(U){ relabel(U.main); },
+    news(U, id, base){
+      const r = base(id), n = U.FEED.top.find((x) => x.id === id || x.id === decodeURIComponent(id));
+      // Swap the two Ground-style panels for one plain "who covered it" list.
+      const panels = [...U.main.querySelectorAll("section.panel")].filter((p) => /Coverage details|Bias distribution/.test((p.querySelector("h3") || {}).textContent || ""));
+      if (n && panels.length) {
+        const by = (k) => [...new Set(n.items.filter((x) => x.lean === k).map((x) => x.outlet))];
+        panels[0].outerHTML = `<section class="card panel bf-who"><h3>Who covered it</h3>${counts(U, n.coverage)}${["L","C","R"].map((k) => `<div class="bf-who-row ${k}"><span class="bf-lab">${U.LEAN[k].name}</span><p>${by(k).length ? U.esc(by(k).join(", ")) : "<span class='muted'>No outlets</span>"}</p></div>`).join("")}</section>`;
+        panels.slice(1).forEach((p) => p.remove());
+      }
+      plainBars(U, U.main); relabel(U.main); return r;
+    },
+    ready(U){
+      relabel(document.body);
+      new MutationObserver(() => { plainBars(U, U.main); relabel(U.main); }).observe(U.main, { childList:true, subtree:true });
     },
   };
 })();
