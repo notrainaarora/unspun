@@ -1,0 +1,228 @@
+{
+ "updated": "2026-11-27T08:46:04.446Z",
+ "stories": [
+  {
+   "id": "s0-1795670598000",
+   "topic": "Courts",
+   "outlet": "NPR",
+   "url": "https://www.npr.org/2026/11/26/nx-s1-6000576/fcc-disney-abc-first-amendment-trump-brendan-carr",
+   "when": "Thu",
+   "article": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump\n\nA federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets.",
+   "analysis": {
+    "headline": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
+    "summary": "A federal judge has blocked regulatory efforts to review broadcast licenses held by local ABC stations in six major markets. The court order halts proposed administrative action against the network's local outlets.",
+    "overall": "The short text reports on a federal court ruling concerning broadcast licenses. While the brief body text provides basic factual context about the injunction, the headline uses subjective language regarding the motives behind the regulatory action.",
+    "flags": [
+     {
+      "quote": "to please Trump",
+      "type": "headline",
+      "explanation": "This phrase asserts a specific political motivation for the agency action as a definitive fact rather than reporting the legal findings of the court.",
+      "suggestion": "under the Trump administration",
+      "severity": "medium"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "U.S. judge rules FCC violated ABC's free speech rights under Trump administration",
+    "body": "A federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets."
+   },
+   "check": {
+    "verdict": "minor_issues",
+    "summary": "The rewrite alters the headline by replacing the attributed motivation for the FCC's action with a temporal description of the administration.",
+    "issues": [
+     {
+      "kind": "altered",
+      "original": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
+      "revised": "U.S. judge rules FCC violated ABC's free speech rights under Trump administration",
+      "note": "The original headline stated the FCC acted 'to please Trump', whereas the rewrite changes this to state the violation occurred 'under Trump administration'."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1-1795734047000",
+   "topic": "Education",
+   "outlet": "Fox News",
+   "url": "https://www.foxnews.com/politics/universities-schools-nationwide-use-thanksgiving-chance-promote-day-mourning-decolonization",
+   "when": "Thu",
+   "article": "Universities, schools nationwide use Thanksgiving as chance to promote 'Day of Mourning' and decolonization\n\nCampus Thanksgiving events have been reframed as a \"National Day of Mourning\" for Indigenous remembrance, with Salem State and Pratt citing historical harm.",
+   "analysis": {
+    "headline": "Universities, schools nationwide use Thanksgiving as chance to promote 'Day of Mourning' and decolonization",
+    "summary": "The article reports that some educational institutions are framing Thanksgiving events around Indigenous remembrance and historical harm. It specifically names Salem State and Pratt Institute as examples referencing a National Day of Mourning.",
+    "overall": "The brief text highlights how certain institutions observe Thanksgiving through the lens of Indigenous history. While it correctly cites specific institutions, the broad assertion in the headline regarding 'nationwide' adoption generalizes the trend beyond the specific examples provided.",
+    "flags": [
+     {
+      "quote": "nationwide",
+      "type": "sensationalism",
+      "explanation": "Using the term 'nationwide' implies widespread or universal adoption across the country, which may overstate the trend when based on selective institutional examples.",
+      "suggestion": "some",
+      "severity": "medium"
+     },
+     {
+      "quote": "as chance to promote",
+      "type": "political_framing",
+      "explanation": "Describing the events as a 'chance to promote' frames educational or commemorative initiatives as an intentional agenda push rather than an academic or reflective observation.",
+      "suggestion": "as an opportunity to mark",
+      "severity": "low"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Some universities and schools use Thanksgiving as an opportunity to mark 'Day of Mourning' and decolonization",
+    "body": "Campus Thanksgiving events have been reframed as a \"National Day of Mourning\" for Indigenous remembrance, with Salem State and Pratt citing historical harm."
+   },
+   "check": {
+    "verdict": "preserved",
+    "summary": "The rewrite successfully captures the core meaning and facts of the original article without any substantive errors or omissions.",
+    "issues": []
+   }
+  },
+  {
+   "id": "s2-1795720595000",
+   "topic": "Climate",
+   "outlet": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/nov/26/senate-permitting-bill-clean-water",
+   "when": "Thu",
+   "article": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects\n\n<p>The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House</p><p>An industry-backed “permitting bill” <a href=\"https://www.theguardian.com/us-news/2026/nov/09/senate-energy-infrastructure-bill-vote\">approved by the US Senate</a> would gut key clean water protections with changes that would do little to speed up the development of major energy projects, advocates warn.</p><p>The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a “permitting reform” bill th",
+   "analysis": {
+    "headline": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects",
+    "summary": "The US Senate passed the Bipartisan American Affordability and Jobs Act, which aims to reform the energy permitting process. Advocates warn that the legislation could weaken important clean water protections without significantly accelerating energy projects.",
+    "overall": "The article uses strongly critical framing in its headline and early paragraphs, characterizing the legislation as a threat to environmental safeguards based primarily on warnings from advocates. While it includes the bill's official name and bipartisan vote count, the initial presentation leads with negative interpretations rather than neutral descriptions.",
+    "flags": [
+     {
+      "quote": "threatens clean water protections",
+      "type": "headline",
+      "explanation": "The headline presents a critical perspective on the bill as a definitive fact rather than an argument raised by its opponents.",
+      "suggestion": "US Senate passes permitting bill aimed at speeding up energy projects amid concerns over clean water",
+      "severity": "medium"
+     },
+     {
+      "quote": "gut key clean water protections",
+      "type": "loaded_term",
+      "explanation": "The word \"gut\" is a dramatic and informal term that implies severe and reckless destruction of rules, rather than a neutral description of legislative changes.",
+      "suggestion": "weaken key clean water protections",
+      "severity": "medium"
+     },
+     {
+      "quote": "would do little to speed up the development of major energy projects, advocates warn",
+      "type": "subjective_claim",
+      "explanation": "Presenting the prediction that the bill will be ineffective as a direct statement of fact attributed to advocates highlights one side's perspective as a definitive outcome.",
+      "suggestion": "critics argue the changes will be ineffective at accelerating project development",
+      "severity": "low"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "US Senate passes permitting bill aimed at speeding up energy projects amid concerns over clean water",
+    "body": "The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House\n\nAn industry-backed permitting bill approved by the US Senate would weaken key clean water protections with changes that critics argue the changes will be ineffective at accelerating project development, advocates warn.\n\nThe Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a permitting reform bill th"
+   },
+   "check": {
+    "verdict": "preserved",
+    "summary": "The rewrite accurately preserves all key facts, vote counts, bill names, and legislative status from the original text.",
+    "issues": []
+   }
+  },
+  {
+   "id": "s3-1795690833000",
+   "topic": "Immigration",
+   "outlet": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/nov/26/kilmar-abrego-garcia-spain-departure-trump",
+   "when": "Thu",
+   "article": "Kilmar Ábrego García leaves for Spain. But the Trump administration got what it wanted\n\n<p>His departure ends a high-profile legal battle over due process and deportation, but leaves the Trump administration facing little accountability for its actions</p><p><a href=\"https://www.theguardian.com/us-news/kilmar-abrego-garcia\">Kilmar Ábrego García</a>, the man illegally deported to his native El Salvador last year and whose immigration case spurred a 20-month-long battle with the Trump administration, <a href=\"https://www.theguardian.com/us-news/2026/nov/25/kilmar-abrego-garcia-spain\">arrived in Spain</a> on Wednesday.</p><p>Trump administration officials and Ábrego García supporter",
+   "analysis": {
+    "headline": "Kilmar Ábrego García leaves for Spain. But the Trump administration got what it wanted",
+    "summary": "Kilmar Ábrego García, who was previously deported to El Salvador and engaged in a lengthy legal battle with the U.S. government, has arrived in Spain. His departure concludes a high-profile immigration case regarding due process.",
+    "overall": "The article uses strong evaluative language in the headline and subheadline to frame the conclusion of the legal battle as a political victory for the administration and a lack of accountability. While it reports the factual event of García's departure to Spain, the framing guides the reader to view the outcome critically before the body text fully develops the context.",
+    "flags": [
+     {
+      "quote": "leaves the Trump administration facing little accountability for its actions",
+      "type": "subjective_claim",
+      "explanation": "This statement offers an opinion on the administration's level of accountability rather than a strictly reported fact, guiding the reader to view the legal resolution as inadequate.",
+      "suggestion": "concludes the legal proceedings without further administrative penalties",
+      "severity": "medium"
+     },
+     {
+      "quote": "illegally deported",
+      "type": "loaded_term",
+      "explanation": "While referencing the legal dispute, using this phrase as a definitive statement of fact rather than attributing it to a court ruling or legal finding applies a firm legal conclusion to the act.",
+      "suggestion": "deported in a manner challenged in court",
+      "severity": "low"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Kilmar Ábrego García Departs for Spain",
+    "body": "His departure ends a high-profile legal battle over due process and deportation, but concludes the legal proceedings without further administrative penalties.\n\nKilmar Ábrego García, the man deported in a manner challenged in court to his native El Salvador last year and whose immigration case spurred a 20-month-long battle with the Trump administration, arrived in Spain on Wednesday.\n\nTrump administration officials and Ábrego García supporter"
+   },
+   "check": {
+    "verdict": "minor_issues",
+    "summary": "The rewrite accurately preserves most facts but softens the legal characterization of the deportation.",
+    "issues": [
+     {
+      "kind": "altered",
+      "original": "illegally deported",
+      "revised": "deported in a manner challenged in court",
+      "note": "The original text stated the deportation was illegal, whereas the rewrite merely states it was challenged in court."
+     },
+     {
+      "kind": "altered",
+      "original": "leaves the Trump administration facing little accountability for its actions",
+      "revised": "concludes the legal proceedings without further administrative penalties",
+      "note": "The meaning of the sentence was changed from a critique of a lack of accountability to a statement about a lack of administrative penalties."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4-1795652292000",
+   "topic": "Courts",
+   "outlet": "HuffPost",
+   "url": "https://www.huffpost.com/entry/election-2026-government-ads-trump_n_6b077987e4b01d8bd1db677b",
+   "when": "Thu",
+   "article": "Judge Declines To Issue A Long-Term Ban On Taxpayer-Funded, Pro-Trump Ads Critics Called Propaganda\n\nA federal judge has sided against Democrats on the federal government’s taxpayer-funded political ads.",
+   "analysis": {
+    "headline": "Judge Declines To Issue A Long-Term Ban On Taxpayer-Funded, Pro-Trump Ads Critics Called Propaganda",
+    "summary": "A federal judge has decided against issuing a long-term ban on taxpayer-funded advertisements supporting President Trump. The legal challenge against the ads was brought by Democrats.",
+    "overall": "The article uses clear framing in the headline by incorporating the term 'propaganda' through attribution to critics, while the body briefly outlines the legal dispute. The reporting focuses on the outcome of the judicial decision regarding government-funded advertisements.",
+    "flags": [
+     {
+      "quote": "Critics Called Propaganda",
+      "type": "loaded_term",
+      "explanation": "Using the strong term 'propaganda' in the headline frames the subject using a critic's label rather than a neutral description of the advertisements.",
+      "suggestion": "Critics Called Political Advertising",
+      "severity": "medium"
+     },
+     {
+      "quote": "sided against Democrats",
+      "type": "political_framing",
+      "explanation": "Framing a judicial ruling specifically as siding against a political party emphasizes the partisan nature of the lawsuit over the legal merits.",
+      "suggestion": "dismissed a lawsuit brought by Democrats",
+      "severity": "low"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Judge Declines to Issue Long-Term Ban on Taxpayer-Funded Pro-Trump Ads",
+    "body": "A federal judge has dismissed a lawsuit brought by Democrats regarding the federal government's taxpayer-funded political advertisements."
+   },
+   "check": {
+    "verdict": "minor_issues",
+    "summary": "The rewrite changed the specific legal action from siding against Democrats to dismissing the lawsuit entirely.",
+    "issues": [
+     {
+      "kind": "altered",
+      "original": "A federal judge has sided against Democrats on the federal government’s taxpayer-funded political ads.",
+      "revised": "A federal judge has dismissed a lawsuit brought by Democrats regarding the federal government's taxpayer-funded political advertisements.",
+      "note": "Declining to issue a long-term ban is not the same as dismissing the entire lawsuit."
+     },
+     {
+      "kind": "omitted",
+      "original": "Critics Called Propaganda",
+      "revised": "",
+      "note": "The mention of critics calling the ads propaganda was dropped from the headline."
+     }
+    ]
+   }
+  }
+ ]
+}
