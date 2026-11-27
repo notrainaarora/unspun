@@ -149,8 +149,9 @@ window.UNSPUN_SKIN = (() => {
         <div class="hx-label">The story, without the spin</div><h1 class="hx-clean big">${U.esc(n.headline)}</h1>${n.summary ? `<p class="hx-sum">${U.esc(n.summary)}</p>` : ""}
         ${ruler(U, n, true)}
         ${n.compare ? `<div class="hx-callout"><b>The spin, in one sentence</b>${U.esc(n.compare)}</div>` : ""}
+        ${U.fullStory(n)}
         <h2 class="hx-h2">How each outlet put it, from left to right</h2>
-        <div class="hx-heads">${items.map((x) => `<div class="hx-head" data-j="${n.items.indexOf(x)}"><div class="hx-mini"><i style="left:${POS[x.rating] ?? 50}%"></i></div><div><div class="hx-src"><b>${U.esc(x.outlet)}</b> ${U.esc(x.rating)}</div><h3>${U.markTitle(x.title, x.flags)}</h3><div class="whys"></div><a class="hx-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read it at ${U.esc(x.outlet)} ↗</a></div></div>`).join("")}</div>
+        <div class="hx-heads">${items.map((x) => `<div class="hx-head" data-j="${n.items.indexOf(x)}"><div class="hx-mini"><i style="left:${POS[x.rating] ?? 50}%"></i></div><div><div class="hx-src"><b>${U.esc(x.outlet)}</b> ${U.esc(x.rating)}</div><h3>${U.markTitle(x.title, x.flags)}</h3>${x.desc ? `<p class="desc">${U.esc(x.desc)}</p>` : ""}<div class="whys"></div><a class="hx-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read it at ${U.esc(x.outlet)} ↗</a></div></div>`).join("")}</div>
         <p class="fine">News articles belong to their publishers, so Unspun shows headlines and links to the full story. Statements by government officials have no copyright, so <a href="#statements">those are shown in full</a>.</p>
         <div class="acts"><button class="btn ghost" id="cp">Copy link</button></div></article>`;
       U.main.querySelectorAll(".hx-head").forEach((c) => { const x = n.items[+c.dataset.j];
