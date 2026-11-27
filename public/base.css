@@ -190,6 +190,14 @@ a.card:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.06)}
 .mini-stm:first-of-type{border-top:0}
 .mini-stm small{display:block;color:var(--muted);font-size:12px}
 
+/* full story */
+.fullstory{margin:22px 0;padding:20px 24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad)}
+.fullstory h2{font-size:22px;margin-bottom:12px}
+.fullstory p{font:17.5px/1.7 var(--serif);margin:0 0 1em}
+.fullstory .fs-note{font:13px/1.5 var(--sans);color:var(--muted);margin:6px 0 0}
+.sidesum{font-size:15px;color:var(--muted);margin:2px 0 10px}
+.src .desc{font:15px/1.5 var(--serif);color:var(--muted);margin:2px 0 6px}
+
 /* report */
 .report{max-width:1000px}
 .spinbar{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin:10px 0 14px}
