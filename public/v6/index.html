@@ -71,6 +71,8 @@ a.tile{transition:transform .15s}a.tile:hover{transform:translateY(-2px)}
 .dk-h small{font-weight:600;color:var(--muted)}.dk-h p{font:600 17px/1.3 var(--serif);margin:3px 0}
 .dk-read{font:700 13px var(--sans);text-decoration:underline}
 .dk-fine{grid-column:span 12}
+.dk-full{grid-column:span 12}.dk-full .fullstory{margin:0;border-radius:var(--rad)}
+.desc{font:15px/1.5 var(--serif);color:var(--muted);margin:2px 0 6px}
 .dk-foot{max-width:var(--maxw);margin:0 auto;padding:16px 28px 40px;font-size:13px;color:var(--muted)}
 .dk-foot a{text-decoration:underline}
 .dk-designs{margin-top:8px}.dk-designs a{text-decoration:none;font-weight:700;margin-right:8px}.dk-designs a.on{background:var(--panel2);color:var(--ink);padding:2px 9px;border-radius:999px}
@@ -151,11 +153,12 @@ window.UNSPUN_SKIN = (() => {
       U.logRead({ id:n.id, kind:"story", topic:n.topic, blind:n.blindspot });
       const flags = n.items.flatMap((x) => x.flags);
       const sideTile = (k, cls) => { const its = n.items.filter((x) => x.lean === k);
-        return `<section class="tile dk-side ${cls}"><div class="dk-k">${U.LEAN[k].name} · ${its.length}</div>${its.map((x) => `<div class="dk-h" data-j="${n.items.indexOf(x)}"><small>${U.esc(x.outlet)} · ${U.esc(x.rating)}</small><p>${U.markTitle(x.title, x.flags)}</p><div class="whys"></div><a class="dk-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Full article ↗</a></div>`).join("") || `<p class="muted">No ${U.LEAN[k].name.toLowerCase()}-leaning outlet covered this.</p>`}</section>`; };
+        return `<section class="tile dk-side ${cls}"><div class="dk-k">${U.LEAN[k].name} · ${its.length}</div>${its.map((x) => `<div class="dk-h" data-j="${n.items.indexOf(x)}"><small>${U.esc(x.outlet)} · ${U.esc(x.rating)}</small><p>${U.markTitle(x.title, x.flags)}</p>${x.desc ? `<p class="desc">${U.esc(x.desc)}</p>` : ""}<div class="whys"></div><a class="dk-read" href="${U.esc(x.url)}" target="_blank" rel="noopener">Full article ↗</a></div>`).join("") || `<p class="muted">No ${U.LEAN[k].name.toLowerCase()}-leaning outlet covered this.</p>`}</section>`; };
       U.main.innerHTML = `<div class="dk-grid story">
         <section class="tile dk-lead lilac"><div class="dk-k">${U.esc(n.topic)} · ${n.items.length} outlets${n.blindspot ? " · Blindspot" : ""}</div><h1>${U.esc(n.headline)}</h1>${n.summary ? `<p class="dk-sum">${U.esc(n.summary)}</p>` : ""}<div class="acts"><button class="btn ghost" id="cp">Copy link</button></div></section>
         <section class="tile dk-cov butter"><div class="dk-k">Who covered it</div>${ring(U, n.coverage, 130, n.items.length + "<small>outlets</small>")}<div class="dk-legend">${["L","C","R"].map((k) => `<span><i style="background:${LC[k]}"></i>${U.LEAN[k].name} ${n.coverage[k]}</span>`).join("")}</div></section>
         ${n.compare ? `<section class="tile dk-cmp mint"><div class="dk-k">How each side framed it</div><p>${U.esc(n.compare)}</p></section>` : ""}
+        ${U.fullStory(n) ? `<div class="dk-full">${U.fullStory(n)}</div>` : ""}
         <section class="tile dk-cloud sm"><div class="dk-k">Loaded words in these headlines</div><div class="dk-words">${cloud(U, flags) || `<span class="muted">The headlines are mostly plain.</span>`}</div></section>
         ${sideTile("L", "blue")}${sideTile("C", "")}${sideTile("R", "rose")}
         <p class="fine dk-fine">Articles belong to their publishers, so Unspun links to them. <a href="#statements">Government statements are shown in full.</a></p></div>`;
