@@ -403,7 +403,7 @@ const NEWS = [
   N("Reason", "Lean Right", "https://reason.com/feed/"),
 ];
 const TOP_MAX = 45;     // stories per day
-const PER_BATCH = 4;    // stories analyzed per AI call
+const PER_BATCH = 8;    // stories analyzed per AI call (the free tier allows about 20 calls a day per model)
 const KEEP_DAYS = 4;    // earlier days' stories stay on topic pages this long
 const TOPICS = ["Politics", "World", "Economy", "Business", "Tech", "Health", "Science", "Climate", "Courts", "Crime", "Immigration", "Military", "Education", "Sports", "Entertainment", "Weather"];
 
@@ -570,12 +570,12 @@ export async function topStories() {
   try {
   await pace();
   c = await callModel({
-    system: PRINCIPLES, schema: clusterSchema, maxTokens: 24000,
+    system: PRINCIPLES, schema: clusterSchema, maxTokens: 32000,
     user: "These are today's headlines from news outlets across the political spectrum. Find up to " + TOP_MAX + " separate news events that at least 3 different outlets covered. " +
       "Cover every topic that has such events (" + TOPICS.join(", ") + "), with several events per topic where they exist, not just the biggest political stories. Prefer events covered by outlets on different sides. Never list the same event twice. " +
       "For each event list the headlines about that exact event (one per outlet, up to 10), pick its topic, then write a neutral headline and a two-sentence neutral summary in your own words.\n\nHeadlines:\n" + list,
   });
-  } catch (e) { console.log("AI grouping failed, grouping by shared words instead:", e.message); c = { stories: clusterWithoutAI(items), noAI: true }; }
+  } catch (e) { throw new Error("AI grouping failed, keeping the earlier stories: " + e.message); } // stories without the AI's analysis aren't worth showing
   let stories = (c.stories || []).map((st) => {
     const seenOutlet = new Set();
     const valid = (st.members || []).filter((i) => Number.isInteger(i) && items[i] && !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
@@ -602,7 +602,7 @@ export async function topStories() {
     try {
       await pace();
       const f = await callModel({
-        system: PRINCIPLES, schema: framingSchema, maxTokens: 24000,
+        system: PRINCIPLES, schema: framingSchema, maxTokens: 48000,
         user: "Below are news events, each with the headlines and article texts from several outlets, labeled with the outlet and its AllSides lean. " +
           "For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly; many headlines are plain, so give those an empty list. " +
           "Then for each event: write the full story in 5 to 8 short neutral paragraphs (facts only, credited to the outlet that reported them, nothing the texts don't say); write a short comparison; and explain the left, center and right coverage.\n\n" + SIDE_RULES + "\n\n" +
@@ -619,7 +619,10 @@ export async function topStories() {
   }
 
   const day = new Date().toISOString().slice(0, 10), stamp = Date.now().toString(36);
-  return stories.map((st, k) => {
+  const done = stories.map((_, k) => k).filter((k) => extraByK[k] && (extraByK[k].story || []).length);
+  console.log("events with full analysis:", done.length, "of", stories.length);
+  if (done.length < 3) throw new Error("Too few stories were analyzed today; keeping the earlier stories.");
+  return done.map((k) => { const st = stories[k];
     const its = st.members.map((i, j) => {
       const x = items[i];
       const flags = (flagsById[k + "-" + j] || []).filter((fl) => fl.quote && x.title.includes(fl.quote)).slice(0, 4);
