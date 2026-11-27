@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-v="h">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspun · Reader design</title>
+<meta name="description" content="See how outlets on the left, center and right headline the same story, with the loaded words highlighted and explained. Read official statements from both parties in full.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/base.css">
+<style>
+/* Reader: Ground-style sidebar + story list + reading pane. Light grays and charcoal, like Axios. */
+:root{--bg:#f4f5f7;--panel:#fff;--panel2:#eef0f3;--ink:#222326;--muted:#696d75;--line:rgba(20,22,28,.09);
+--L:#4565a3;--C:#aab0b9;--R:#b14b42;--Ltx:#3b5b99;--Rtx:#a3433a;--y:#f2e3a3;--side:#fff;--side-on:#eef0f3;--rad:10px}
+body[data-page=home] main,body[data-page=news] main{max-width:none;padding:0}
+body[data-page=home] .foot,body[data-page=news] .foot{display:none}
+.rd{display:grid;grid-template-columns:minmax(300px,380px) 1fr;min-height:100vh}
+.rd-list{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:#fafbfc;padding:6px 0 30px}
+.rd-head{display:flex;align-items:baseline;justify-content:space-between;padding:18px 18px 8px}
+.rd-head h2{font-size:19px}
+.rd-row{display:block;padding:13px 18px;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+.rd-row:hover{background:#fff}
+.rd-row.on{background:#fff;border-left-color:var(--ink)}
+.rd-row b{display:block;font:600 16px/1.3 var(--serif);margin-bottom:2px}
+.rd-row .covbar{margin:8px 0 4px}
+.stmrow b{font-size:15px}
+.rd-pane{padding:28px 40px 60px;max-width:860px}
+.rd-back{display:none;font-weight:600;font-size:14px;margin-bottom:12px}
+.rd-story h1{font-size:clamp(28px,3vw,38px);margin:4px 0 12px}
+.rd-story .sum{font:18px/1.55 var(--serif);color:var(--muted)}
+.rd-cov{margin:14px 0}.rd-nums{display:flex;gap:16px;font-size:13.5px;color:var(--muted)}.rd-nums b{font-size:16px;color:var(--ink)}
+.rd-h2{font-size:21px;margin:26px 0 10px}
+.rd-src{padding:14px 0;border-top:1px solid var(--line)}
+.rd-src h3{font:600 18px/1.35 var(--serif);margin-bottom:4px}
+.rd-empty{max-width:520px}
+@media (max-width:900px){.rd{grid-template-columns:1fr}.rd-list{position:static;height:auto;border-right:0}.rd.has-sel .rd-list{display:none}.rd:not(.has-sel) .rd-pane{display:none}.rd-pane{padding:18px 16px 40px}.rd-back{display:inline-block}}
+</style>
+</head>
+<body>
+<noscript>Unspun needs JavaScript to load today's stories.</noscript>
+<script>
+/* Reader: Ground-style sidebar, plus a story list and a reading pane side by side (like a mail app).
+   Click a story and the full story, the left/center/right tabs and every source open on the right. */
+window.UNSPUN_SKIN = (() => {
+  function pane(U, n){
+    const t = n.items.length, newest = Math.max(...n.items.map((x) => x.when || 0));
+    return `<article class="rd-story"><a class="rd-back" href="#home">← All stories</a>
+      <div class="crumb"><a href="#topic-${U.enc(n.topic)}">${U.esc(n.topic)}</a> · ${t} sources${newest ? " · updated " + U.ago(newest) : ""} ${U.blindTag(n)}</div>
+      <h1>${U.esc(n.headline)}</h1>${n.summary ? `<p class="sum">${U.esc(n.summary)}</p>` : ""}
+      <div class="rd-cov">${U.covBar(n.coverage, { labels:true })}<div class="rd-nums"><span><b class="L">${n.coverage.L}</b> left</span><span><b>${n.coverage.C}</b> center</span><span><b class="R">${n.coverage.R}</b> right</span></div></div>
+      ${U.sideTabs(n)}
+      ${n.compare ? `<div class="cmp"><b>How each side framed it</b>${U.esc(n.compare)}</div>` : ""}
+      ${U.fullStory(n)}
+      <h2 class="rd-h2">All ${t} sources</h2>
+      <div class="rd-srcs">${n.items.map((x, j) => `<div class="rd-src" data-j="${j}"><div class="src-top">${U.outletChip(x.outlet, x.lean)}<span class="rate ${x.lean}">${U.esc(x.rating)}</span>${x.when ? `<small class="muted">${U.ago(x.when)}</small>` : ""}</div><h3>${U.markTitle(x.title, x.flags)}</h3>${x.desc ? `<p class="desc">${U.esc(x.desc)}</p>` : ""}<div class="whys"></div><a class="out" href="${U.esc(x.url)}" target="_blank" rel="noopener">Read full article at ${U.esc(x.outlet)} ↗</a></div>`).join("")}</div>
+      <div class="acts"><button class="btn ghost" id="cp">Copy link</button></div></article>`;
+  }
+  function layout(U, sel){
+    const top = U.FEED.top;
+    const rows = top.map((n) => `<a class="rd-row ${sel && sel.id === n.id ? "on" : ""}" href="${U.newsHref(n)}"><span class="kick">${U.esc(n.topic)} · ${n.items.length} sources ${U.blindTag(n)}</span><b>${U.esc(n.headline)}</b>${U.covBar(n.coverage, { labels:true })}${U.covLine(n)}</a>`).join("");
+    const stm = U.FEED.stm.slice(0, 6).map((p) => `<a class="rd-row stmrow" href="${U.stmHref(p)}"><span class="kick">${U.partyDot(p)}${U.esc(p.outlet)} · full text</span><b>${U.esc(U.stmTitle(p))}</b></a>`).join("");
+    return `<div class="rd ${sel ? "has-sel" : ""}"><div class="rd-list"><div class="rd-head"><h2>Top stories</h2><span class="muted small">${new Date().toLocaleDateString("en-US", { weekday:"long", month:"short", day:"numeric" })}</span></div>${rows || `<p class="empty">Today's stories are on their way.</p>`}<div class="rd-head"><h2>Read in full</h2></div>${stm}</div>
+      <div class="rd-pane">${sel ? pane(U, sel) : `<div class="rd-empty">${U.briefCard()}</div>`}</div></div>`;
+  }
+  function wire(U, n){
+    U.wireSideTabs();
+    if (!n) return;
+    U.main.querySelectorAll(".rd-src").forEach((c) => { const x = n.items[+c.dataset.j];
+      c.querySelectorAll("mark").forEach((mk) => mk.onclick = () => { const f = x.flags[+mk.dataset.f], on = mk.classList.toggle("on"); c.querySelector(".whys").innerHTML = on ? `<div class="why"><b>${(U.TYPES[f.type] || { label:"Loaded wording" }).label}.</b> ${U.esc(f.explanation)}</div>` : ""; });
+      c.querySelector(".out").onclick = () => U.logRead({ id:n.id + "|" + x.outlet, kind:"src", lean:x.lean, outlet:x.outlet, topic:n.topic }); });
+    const cp = U.main.querySelector("#cp"); if (cp) cp.onclick = () => U.copyLink(U.newsHref(n));
+  }
+  let keepScroll = 0;
+  return {
+    home(U){ const wide = innerWidth > 900, n = wide ? U.FEED.top[0] : null; setTimeout(() => wire(U, n)); return layout(U, n); },
+    news(U, id, base){
+      const n = U.FEED.top.find((x) => x.id === id); if (!n) return base(id);
+      const l = U.main.querySelector(".rd-list"); keepScroll = l ? l.scrollTop : 0;
+      U.logRead({ id:n.id, kind:"story", topic:n.topic, blind:n.blindspot });
+      U.main.innerHTML = layout(U, n); wire(U, n);
+      const l2 = U.main.querySelector(".rd-list"); if (l2) l2.scrollTop = keepScroll;
+      const p = U.main.querySelector(".rd-pane"); if (p) p.scrollTop = 0;
+    },
+  };
+})();
+</script>
+<script src="/core.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
