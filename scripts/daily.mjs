@@ -26,26 +26,48 @@ const REUSE_AFTER_DAYS = 14;   // don't show the same statement again for two we
 const MIN_CHARS = 500, MAX_CHARS = 12000;
 
 // side "a" = Democratic offices, side "c" = Republican offices and the current (Republican) White House.
-// When the White House changes party, move it to the other side.
+// When the White House changes party, move it to the other side. Feeds that stop posting are simply skipped.
+const S = (name, side, url) => ({ name, side, url });
 const SOURCES = [
-  { name: "The White House", side: "c", url: "https://www.whitehouse.gov/news/feed/" },
-  { name: "Speaker of the House", side: "c", url: "https://www.speaker.gov/feed/" },
-  { name: "House Republicans", side: "c", url: "https://www.gop.gov/feed/" },
-  { name: "Senate Democrats", side: "a", url: "https://www.democrats.senate.gov/feed" },
-  { name: "Sen. Bernie Sanders (I-Vt.)", side: "a", url: "https://www.sanders.senate.gov/feed/" },
+  // Republican offices and the White House
+  S("The White House", "c", "https://www.whitehouse.gov/news/feed/"),
+  S("Speaker Mike Johnson (R-La.)", "c", "https://www.speaker.gov/feed/"),
+  S("House Republican Conference", "c", "https://www.gop.gov/feed/"),
+  S("House Ways and Means Republicans", "c", "https://waysandmeans.house.gov/feed/"),
+  S("House Homeland Security Republicans", "c", "https://homeland.house.gov/feed/"),
+  S("Sen. Josh Hawley (R-Mo.)", "c", "https://www.hawley.senate.gov/feed/"),
+  S("Sen. John Barrasso (R-Wyo.)", "c", "https://www.barrasso.senate.gov/feed/"),
+  S("Sen. John Kennedy (R-La.)", "c", "https://www.kennedy.senate.gov/feed/"),
+  S("Sen. Ted Budd (R-N.C.)", "c", "https://www.budd.senate.gov/feed/"),
+  S("Sen. Steve Daines (R-Mont.)", "c", "https://www.daines.senate.gov/feed/"),
+  S("Sen. Ron Johnson (R-Wis.)", "c", "https://www.ronjohnson.senate.gov/feed/"),
+  S("Sen. Bill Hagerty (R-Tenn.)", "c", "https://www.hagerty.senate.gov/press-releases/feed/"),
+  S("Sen. Roger Wicker (R-Miss.)", "c", "https://www.wicker.senate.gov/feed/"),
+  S("Sen. Rand Paul (R-Ky.)", "c", "https://www.paul.senate.gov/feed/"),
+  S("Sen. Cynthia Lummis (R-Wyo.)", "c", "https://www.lummis.senate.gov/press-releases/feed/"),
+  S("Sen. Ashley Moody (R-Fla.)", "c", "https://www.moody.senate.gov/press-releases/feed/"),
+  // Democratic offices
+  S("Senate Democrats", "a", "https://www.democrats.senate.gov/feed"),
+  S("Rep. Nancy Pelosi (D-Calif.)", "a", "https://pelosi.house.gov/rss.xml"),
+  S("Sen. Dick Durbin (D-Ill.)", "a", "https://www.durbin.senate.gov/rss/feeds/?type=press"),
+  S("Sen. Tammy Duckworth (D-Ill.)", "a", "https://www.duckworth.senate.gov/rss/feeds/?type=press"),
+  S("Sen. Elissa Slotkin (D-Mich.)", "a", "https://www.slotkin.senate.gov/feed/"),
+  S("Sen. Peter Welch (D-Vt.)", "a", "https://www.welch.senate.gov/feed/"),
+  S("Sen. Bernie Sanders (I-Vt.)", "a", "https://www.sanders.senate.gov/feed/"),
+  S("Sen. Tina Smith (D-Minn.)", "a", "https://www.smith.senate.gov/feed/"),
+  S("Sen. John Fetterman (D-Pa.)", "a", "https://www.fetterman.senate.gov/feed/"),
+  S("Sen. Jacky Rosen (D-Nev.)", "a", "https://www.rosen.senate.gov/feed/"),
+  S("Sen. Maria Cantwell (D-Wash.)", "a", "https://www.cantwell.senate.gov/rss/feeds/?type=press"),
+  S("Sen. Patty Murray (D-Wash.)", "a", "https://www.murray.senate.gov/feed/"),
+  S("Sen. Kirsten Gillibrand (D-N.Y.)", "a", "https://www.gillibrand.senate.gov/feed/"),
+  S("Sen. Jon Ossoff (D-Ga.)", "a", "https://www.ossoff.senate.gov/press-releases/feed/"),
+  S("Sen. Michael Bennet (D-Colo.)", "a", "https://www.bennet.senate.gov/feed/"),
+  S("Sen. Jeff Merkley (D-Ore.)", "a", "https://www.merkley.senate.gov/feed/"),
+  S("Sen. Ron Wyden (D-Ore.)", "a", "https://www.wyden.senate.gov/rss/feeds/?type=press"),
 ];
 
-// Extra feeds to try with --probe. Ones that work get moved into SOURCES.
-const D_SENATORS = "schumer durbin klobuchar warren murphy booker markey vanhollen kaine warner whitehouse blumenthal kelly gallego slotkin duckworth hirono schatz heinrich lujan coons shaheen hassan baldwin peters reed welch smith fetterman kim alsobrooks bluntrochester rosen cortezmasto cantwell murray gillibrand ossoff warnock hickenlooper bennet king padilla schiff".split(" ");
-const R_SENATORS = "thune barrasso cornyn cruz cotton rickscott lee blackburn kennedy graham grassley ernst tillis budd lankford mullin daines sheehy risch crapo ronjohnson marshall moran hagerty britt tuberville schmitt banks young scott capito justice ricketts fischer hoeven cramer rounds wicker hydesmith cassidy murkowski sullivan curtis mccormick moreno husted paul mcconnell collins boozman lummis moody".split(" ");
-const PATTERNS = ["/feed/", "/rss/feeds/?type=press", "/press-releases/feed/", "/news/press-releases/feed/"];
-const CANDIDATES = [
-  ...SOURCES,
-  ...D_SENATORS.flatMap((s) => PATTERNS.map((p) => ({ name: "Sen. " + s, side: "a", url: "https://www." + s + ".senate.gov" + p }))),
-  ...R_SENATORS.flatMap((s) => PATTERNS.map((p) => ({ name: "Sen. " + s, side: "c", url: "https://www." + s + ".senate.gov" + p }))),
-  ...["jeffries", "aguilar", "pelosi", "raskin", "neal", "delauro", "pallone", "garcia", "lieu", "crockett", "khanna", "frost"].map((s) => ({ name: "Rep. " + s, side: "a", url: "https://" + s + ".house.gov/rss.xml" })),
-  ...["scalise", "emmer", "jordan", "comer", "smith", "arrington", "guthrie", "stefanik", "donalds", "roy"].map((s) => ({ name: "Rep. " + s, side: "c", url: "https://" + s + ".house.gov/rss.xml" })),
-];
+// To try new feeds, add them here and run the workflow with "Only test the feeds" ticked.
+const CANDIDATES = [...SOURCES];
 
 // Skip things that aren't real statements, and things that usually reprint copyrighted news
 // articles or op-eds published in newspapers.
