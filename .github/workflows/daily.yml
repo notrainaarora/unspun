@@ -3,7 +3,12 @@ name: Daily stories
 on:
   schedule:
     - cron: "17 13 * * *"   # every day at 13:17 UTC (about 5:17am Pacific)
-  workflow_dispatch: {}     # lets you run it by hand from the Actions tab
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+    inputs:
+      probe:
+        description: "Only test the feeds (does not change the site)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -11,7 +16,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,7 +25,7 @@ jobs:
       - name: Build today's stories
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/daily.mjs
+        run: node scripts/daily.mjs ${{ inputs.probe && '--probe' || '' }}
       - name: Save them to the site
         run: |
           if git diff --quiet -- public/stories.json && ! git ls-files --others --exclude-standard -- public/stories.json | grep -q .; then
