@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unspun — this week, without the spin</title>
+<meta name="description" content="Paste any news article to see its spin highlighted and explained, and read a clean copy with the same facts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud on the cover, quiet inside; a weekly zine with a point of view about not having one.
+   IDEA: the highlighter. A reader's yellow marker is the brand: the cover is the marker's colour, and inside, it marks the spin.
+   PICTURE: the cover is the week's six headlines, set huge; hovering one sweeps a black marker across it.
+   COLOUR and TYPE: pale sky cover, midnight ink, sky-blue marker; near-white tinted pages inside. Big Shoulders for display, Source Serif for headlines and reading, Inter for UI.
+   LAYOUT: cover = masthead line, one statement, six headlines, one closing link. Stories: one column with notes in the margin. */
+:root{color-scheme:light;--cover:#d4e5f7;--y:#a3cbf3;--ink:#0e1c30;--muted:#50627a;--paper:#f8fbff;--rule:rgba(14,28,48,.15);
+--disp:"Big Shoulders Display",Impact,sans-serif;--serif:"Source Serif 4",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;transition:background .3s}
+body.cover{background:var(--cover)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,20px)}
+header{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:2px solid var(--ink)}
+.logo{font:900 30px/1 var(--disp);letter-spacing:.01em;text-transform:uppercase}
+.hr{display:flex;gap:24px;align-items:center;font-size:14px}
+.date{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cover);border:0;border-radius:4px;padding:11px 18px;font-weight:600;font-size:14px;min-height:44px}
+.btn.big{padding:15px 26px;font-size:16px;min-height:52px}
+/* cover */
+.statement{padding:8vh 0 5vh}
+.statement h1{font:900 clamp(64px,11vw,168px)/.86 var(--disp);text-transform:uppercase;margin:0;letter-spacing:-.005em}
+.statement p{font:22px/1.4 var(--serif);max-width:560px;margin:26px 0 0}
+.list{border-top:2px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
+.item h2{font:600 clamp(26px,3.3vw,44px)/1.12 var(--serif);letter-spacing:-.015em;margin:0}
+.item h2 span{background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .45s cubic-bezier(.6,0,.2,1),color .3s;padding:0 .08em;margin:0 -.08em}
+.item:hover h2 span,.item:focus-visible h2 span{background-size:100% 100%;color:var(--cover)}
+.item .m{text-align:right;font-size:13px;line-height:1.4}
+.item .m b{display:block;font:900 30px/1 var(--disp)}
+.item .was{display:block;font:14px var(--sans);color:var(--muted);margin-top:8px}
+.close{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding:64px 0 24px}
+.close a.big{font:900 clamp(40px,6vw,88px)/.9 var(--disp);text-transform:uppercase;border-bottom:6px solid var(--ink)}
+.fine{font-size:12.5px;color:var(--muted);padding:0 0 40px}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;padding:40px 0 0;position:relative}
+.kick{font-size:13px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.kick a{text-decoration:underline;text-underline-offset:3px}
+.story h1{font:900 clamp(44px,5.8vw,84px)/.92 var(--disp);text-transform:uppercase;margin:0 0 22px}
+.views{display:flex;gap:22px;border-bottom:2px solid var(--ink);margin:0 0 30px;flex-wrap:wrap}
+.views button{border:0;background:none;padding:10px 0;font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:4px solid transparent;margin-bottom:-2px;min-height:44px}
+.views button.on{color:var(--ink);border-color:var(--y)}
+.views span{margin-left:auto;align-self:center;font-size:13px;color:var(--muted)}
+.read{font:19.5px/1.75 var(--serif)}
+.read p{margin:0 0 1.1em}
+mark{color:inherit;background:linear-gradient(100deg,transparent 0 .2em,var(--y) .2em calc(100% - .2em),transparent calc(100% - .2em)) no-repeat 0 62%/100% 70%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .15em;margin:0 -.1em;cursor:pointer}
+mark.on{background-image:linear-gradient(var(--ink),var(--ink));color:var(--cover)}
+.margin{position:relative}
+.card{position:absolute;left:0;right:0;border-top:4px solid var(--y);padding:12px 0 0;font-size:14.5px;line-height:1.5;transition:top .25s}
+.card .t{font:900 20px/1 var(--disp);text-transform:uppercase;margin-bottom:6px}
+.card .q{font:italic 16px var(--serif);margin-bottom:6px}
+.card .alt{margin-top:8px;color:var(--muted)}.card .alt b{color:var(--ink);font-family:var(--serif);font-weight:600}
+.margin .idle{font-size:14px;color:var(--muted);position:sticky;top:24px}
+.margin .idle b{display:block;font:900 64px/1 var(--disp);color:var(--ink)}
+del{background:none;color:#8a8a80;text-decoration:line-through 2px}
+ins{text-decoration:none;background:var(--y);padding:0 2px}
+.check{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px;font-size:14.5px}
+.check b{font:900 20px var(--disp);text-transform:uppercase;display:block;margin-bottom:4px}
+.check li{margin:5px 0}
+/* analyze + method */
+.paste{padding:7vh 0 0;max-width:900px}
+.paste h1,.meth h1{font:900 clamp(56px,9vw,128px)/.88 var(--disp);text-transform:uppercase;margin:0 0 20px}
+.paste p{font:20px var(--serif);margin:0 0 26px}
+textarea{width:100%;min-height:340px;border:2px solid var(--ink);border-radius:4px;background:var(--paper);padding:20px;font:18px/1.6 var(--serif);resize:vertical;outline:none}
+textarea:focus{box-shadow:6px 6px 0 var(--ink)}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.bar .muted{margin-left:auto;font-size:13px;color:var(--muted)}
+.ul{background:none;border:0;border-bottom:2px solid var(--ink);padding:2px 0;font-weight:600}
+.state{margin-top:18px;font:900 26px var(--disp);text-transform:uppercase}
+.err{color:#9b1c1c;margin-top:10px;font-size:14px}
+.meth{padding:7vh 0 0;max-width:820px}
+.meth p{font:20px/1.6 var(--serif)}
+.meth .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:2px solid var(--ink);margin:30px 0}
+.meth .g div{border-bottom:1px solid var(--rule);padding:14px 0;font-size:14.5px}
+.meth .g b{font:900 22px/1 var(--disp);text-transform:uppercase;display:block;margin-bottom:4px}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:48px 0 32px;font-size:13px;color:var(--muted)}
+@media(max-width:1000px){
+  .story{grid-template-columns:minmax(0,1fr)}
+  .margin{position:fixed;left:12px;right:12px;bottom:12px;z-index:5;pointer-events:none}
+  .margin .idle{display:none}
+  .card{position:static;background:#fff;border:2px solid var(--ink);border-top:6px solid var(--y);padding:14px 16px;box-shadow:6px 6px 0 var(--ink);pointer-events:auto}
+}
+@media(max-width:640px){.date,.hr a:not(.btn){display:none}.item{grid-template-columns:minmax(0,1fr);gap:8px}.item .m{text-align:left;display:flex;gap:8px;align-items:baseline}.item .m b{font-size:22px}.meth .g{grid-template-columns:minmax(0,1fr)}.statement p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#home">Unspun</a><div class="hr"><span class="date" id="date"></span><a href="#method" data-nav="method">How it works</a><a class="btn" href="#analyze">Paste an article</a></div></header>
+
+<section data-page="home">
+  <div class="statement">
+    <h1>This week,<br>without the spin.</h1>
+    <p>Six of the week's stories, rewritten so the facts speak for themselves. Open one to see what we took out, and why.</p>
+  </div>
+  <div class="list" id="list"></div>
+  <div class="close"><a class="big" href="#analyze">Unspin your own →</a><span style="font-size:14px;max-width:320px">Paste any article. You'll get the spin highlighted and a clean copy in about a minute.</span></div>
+  <p class="fine">Sample stories with fictional places and people. The live site refreshes these daily from real top headlines.</p>
+</section>
+
+<section data-page="analyze" hidden>
+  <div class="paste">
+    <h1>Paste it.</h1>
+    <p>Any news article, headline included. Please don't paste anything private.</p>
+    <textarea id="input" placeholder="Paste the article here…"></textarea>
+    <div class="bar"><button class="btn big" id="run">Highlight the spin</button><button class="ul" id="useSample">Use a sample</button><span class="muted" id="chars"></span></div>
+    <div class="err" id="err"></div><div class="state" id="state"></div>
+  </div>
+</section>
+
+<section data-page="report" hidden>
+  <div class="story">
+    <div>
+      <div class="kick"><a href="#home">← This week</a><span id="kick"></span></div>
+      <h1 id="sHead"></h1>
+      <div class="views"><button data-v="hl">Highlighted</button><button data-v="clean">Clean copy</button><button data-v="diff">What changed</button><span id="cnt"></span></div>
+      <div class="read" id="read"></div>
+      <div class="check" id="check"></div>
+    </div>
+    <aside class="margin" id="margin"></aside>
+  </div>
+</section>
+
+<section data-page="method" hidden>
+  <div class="meth">
+    <h1>How it works.</h1>
+    <p>Spin rarely means false facts. It hides in verbs, adjectives and emphasis. Unspun highlights those choices, explains each one, then writes a clean copy that keeps every fact, number, name and quote. A second pass checks nothing was lost.</p>
+    <div class="g" id="g"></div>
+    <p>The same rules apply to every viewpoint, and no outlet is labeled left or right. AI has biases too, so read both and decide for yourself.</p>
+  </div>
+</section>
+<footer><span>Unspun</span><span>Articles you paste are analyzed by Google's Gemini AI and not stored by Unspun. Don't paste anything private.</span></footer>
+</div>
+
+<!--DEMO-->
+<script>
+/* Sample stories (fictional) used for the landing page until the daily headline feed is connected. */
+// Canned results for the built-in sample article. Used only for local testing and the preview page.
+const DEMO = {
+  analyze: {
+    headline: "Council Rams Through Reckless Bike Lane Scheme Over Furious Residents' Objections",
+    summary: "Millbrook's city council voted 4-3 to replace 140 Main Street parking spaces with protected bike lanes. Some business owners oppose the plan; supporters cite a city traffic study.",
+    overall: "The article reports the key facts (the vote, the cost, the study, quotes from both a supporter and an opponent) but the author's own word choices consistently cast the plan and its supporters negatively and its critics sympathetically. Most of the slant comes from verbs and adjectives rather than from false or missing facts.",
+    flags: [
+      { quote: "Rams Through Reckless Bike Lane Scheme", type: "headline", severity: "high", explanation: "\"Rams through,\" \"reckless\" and \"scheme\" judge the decision before the reader learns anything about it. The body describes an ordinary council vote.", suggestion: "Approves Bike Lane Plan" },
+      { quote: "Furious Residents' Objections", type: "emotional_language", severity: "medium", explanation: "\"Furious\" tells readers how to feel about the opponents, and \"residents\" implies broad opposition the article doesn't measure.", suggestion: "Some Residents' Objections" },
+      { quote: "In a stunning late-night vote", type: "sensationalism", severity: "medium", explanation: "\"Stunning\" adds drama; nothing in the article says the outcome was unexpected.", suggestion: "In a vote late" },
+      { quote: "rammed through", type: "loaded_term", severity: "high", explanation: "Suggests the vote was forced or improper. The article describes a normal 4-3 vote after public comment.", suggestion: "approved" },
+      { quote: "rip out", type: "loaded_term", severity: "low", explanation: "A violent-sounding verb for removing parking spaces.", suggestion: "remove" },
+      { quote: "ignoring a flood of opposition from longtime business owners", type: "subjective_claim", severity: "medium", explanation: "\"Ignoring\" assumes the council didn't consider the objections, and \"a flood\" implies a size the article never reports.", suggestion: "despite opposition from some business owners" },
+      { quote: "claimed", type: "unequal_attribution", severity: "medium", explanation: "\"Claimed\" signals doubt about the supporter's statement, while the opponent's quote gets the neutral \"said.\"", suggestion: "said" },
+      { quote: "could be devastating", type: "emotional_language", severity: "low", explanation: "This is the author's paraphrase, not a quote, and it is stronger than what Hale actually says.", suggestion: "could hurt their sales" },
+      { quote: "a figure that supporters predictably seized on", type: "subjective_claim", severity: "medium", explanation: "\"Predictably seized on\" mocks supporters for citing the city's own data.", suggestion: "a figure supporters cited" },
+      { quote: "when foot traffic is typically higher", type: "subjective_claim", severity: "low", explanation: "An unsourced claim used to cast doubt on the study. The article doesn't say who says this or what data backs it.", suggestion: "" },
+      { quote: "many of them young professionals who recently moved to the area, packed the chamber wearing matching green shirts", type: "selective_emphasis", severity: "medium", explanation: "Describes supporters as newcomers and as an organized group, while critics get no such description. It invites readers to see one side as outsiders.", suggestion: "" },
+      { quote: "raised legitimate concerns", type: "unequal_attribution", severity: "medium", explanation: "\"Legitimate\" is the author endorsing one side's concerns, the mirror image of \"claimed\" for the other side.", suggestion: "raised concerns" },
+      { quote: "a painful stretch for merchants already struggling to survive", type: "emotional_language", severity: "medium", explanation: "Adds emotional framing and asserts merchants are \"struggling to survive\" without any supporting facts.", suggestion: "" },
+      { quote: "Whether residents will believe her remains to be seen.", type: "subjective_claim", severity: "medium", explanation: "Ends on the author's own doubt about Ortiz's promise, an opinion with no reporting behind it.", suggestion: "" }
+    ]
+  },
+  rewrite: {
+    headline: "Millbrook Council Approves Main Street Bike Lane Plan in 4-3 Vote",
+    body: `MILLBROOK — In a vote late Tuesday, the Millbrook City Council approved a plan to remove 140 parking spaces along Main Street and replace them with protected bike lanes, despite opposition from some business owners.
+
+The 4-3 vote came after more than three hours of public comment. Councilmember Dana Ortiz, who led the proposal, said the lanes would make the corridor "safer for everyone, including drivers."
+
+Some small business owners say the change could hurt their sales. "We've been here 31 years," said Frank Hale, who owns Hale's Hardware. "If customers can't park, they'll just go to the big-box stores on the highway."
+
+The city's traffic study found that 62 percent of Main Street shoppers arrive on foot, by bike, or by bus, a figure supporters cited. The study was conducted over two weeks in the spring, when foot traffic is typically higher.
+
+Supporters of the plan, many wearing matching green shirts, filled the chamber. Critics raised concerns about deliveries and access for elderly residents.
+
+The project is expected to cost $2.3 million, most of it covered by a state transportation grant. Construction is scheduled to begin in March and last roughly five months.
+
+Ortiz said the city would work with businesses during construction.`
+  },
+  check: {
+    verdict: "minor_issues",
+    summary: "All numbers, names, quotes and the study details were kept. Two small changes are worth a look.",
+    issues: [
+      { kind: "omitted", original: "many of them young professionals who recently moved to the area", revised: "many wearing matching green shirts", note: "The original's description of who the supporters were was dropped. It was flagged as selective, but it is still a claim the original made." },
+      { kind: "altered", original: "Small business owners say", revised: "Some small business owners say", note: "Adding \"some\" narrows the claim slightly; the original didn't specify how many." }
+    ]
+  }
+};
+
+const SAMPLE = "Council Rams Through Reckless Bike Lane Scheme Over Furious Residents' Objections\n\nMILLBROOK \u2014 In a stunning late-night vote Tuesday, the Millbrook City Council rammed through a controversial plan to rip out 140 parking spaces along Main Street and replace them with protected bike lanes, ignoring a flood of opposition from longtime business owners.\n\nThe 4-3 vote came after more than three hours of heated public comment. Councilmember Dana Ortiz, the plan's chief architect, claimed the lanes would make the corridor \"safer for everyone, including drivers.\"\n\nSmall business owners say the move could be devastating. \"We've been here 31 years,\" said Frank Hale, who owns Hale's Hardware. \"If customers can't park, they'll just go to the big-box stores on the highway.\"\n\nThe city's own traffic study found that 62 percent of Main Street shoppers arrive on foot, by bike, or by bus, a figure that supporters predictably seized on. But the study was conducted over just two weeks in the spring, when foot traffic is typically higher.\n\nSupporters of the plan, many of them young professionals who recently moved to the area, packed the chamber wearing matching green shirts. Critics, by contrast, raised legitimate concerns about deliveries and access for elderly residents.\n\nThe project is expected to cost $2.3 million, most of it covered by a state transportation grant. Construction is scheduled to begin in March and last roughly five months \u2014 a painful stretch for merchants already struggling to survive.\n\nOrtiz insisted the city would work with businesses during construction. Whether residents will believe her remains to be seen.";
+/* Unspun shared core: data, analysis flow, highlighting, diff, hash router. */
+const TYPES = {
+  emotional_language:{label:"Emotional language", short:"Emotional", c:"#d9603f", blurb:"Words picked to make you feel fear, anger or pity."},
+  loaded_term:{label:"Loaded term", short:"Loaded", c:"#c48a00", blurb:"A word with a strong charge where a plain one exists."},
+  subjective_claim:{label:"Opinion as fact", short:"Opinion", c:"#7a5bd0", blurb:"The writer's judgment stated as if it were reporting."},
+  political_framing:{label:"Political framing", short:"Framing", c:"#2f6fc4", blurb:"Wording that assumes one side's view of an issue."},
+  sensationalism:{label:"Sensationalism", short:"Drama", c:"#c93636", blurb:"Exaggeration beyond what the facts show."},
+  selective_emphasis:{label:"Selective emphasis", short:"Selective", c:"#13897f", blurb:"One side described in detail, the other left thin."},
+  unequal_attribution:{label:"Unequal attribution", short:"Attribution", c:"#5b8a2b", blurb:"One side 'says', the other 'claims'."},
+  headline:{label:"Headline framing", short:"Headline", c:"#4d5b6a", blurb:"A headline that judges before the story explains."}
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const DEMO_ONLY = !!window.UNSPUN_DEMO_ONLY;
+
+const store = { article:"", analysis:null, rewrite:null, check:null, step:null, error:"" };
+function loadSample(){ Object.assign(store, { preset:"millbrook", article:SAMPLE, analysis:DEMO.analyze, rewrite:DEMO.rewrite, check:DEMO.check, step:"done", error:"" }); }
+if (DEMO_ONLY) loadSample();
+
+async function post(path, body){
+  if (DEMO_ONLY) { await new Promise((r) => setTimeout(r, 700)); return DEMO[path]; }
+  const r = await fetch("/api/" + path, { method:"POST", headers:{"content-type":"application/json"}, body:JSON.stringify(body) });
+  let data; try { data = await r.json(); } catch { throw new Error("The server returned an unexpected response."); }
+  if (!r.ok) throw new Error(data.error || "Request failed.");
+  return data;
+}
+/* Runs detect → rewrite → check. onUpdate is called after every change. */
+async function runAnalysis(article, onUpdate){
+  article = article.trim();
+  if (article.length < 200) throw new Error("Paste a full article, at least a few paragraphs.");
+  if (DEMO_ONLY && article !== SAMPLE.trim()) throw new Error("This preview runs on the sample article only. Choose “Use the sample”.");
+  Object.assign(store, { article, analysis:null, rewrite:null, check:null, error:"" });
+  try {
+    store.step = "analyze"; onUpdate();
+    store.analysis = await post("analyze", { article });
+    store.step = "rewrite"; onUpdate();
+    store.rewrite = await post("rewrite", { article, flags: store.analysis.flags });
+    store.step = "check"; onUpdate();
+    store.check = await post("check", { article, revised: neutralText() });
+    store.step = "done"; onUpdate();
+  } catch (e) { store.error = e.message; onUpdate(); throw e; }
+}
+const neutralText = () => store.rewrite ? (store.rewrite.headline ? store.rewrite.headline + "\n\n" : "") + store.rewrite.body : "";
+const flags = () => (store.analysis && store.analysis.flags) || [];
+function counts(){ const c = {}; flags().forEach((f) => c[f.type] = (c[f.type] || 0) + 1); return Object.keys(TYPES).filter((t) => c[t]).sort((a, b) => c[b] - c[a]).map((t) => ({ t, n:c[t] })); }
+
+function splitHead(text){
+  const nl = text.indexOf("\n");
+  if (nl > 0 && nl < 200) return { head:text.slice(0, nl).trim(), body:text.slice(nl).replace(/^\s+/, "") };
+  return { head:"", body:text };
+}
+function markRanges(text, fl){
+  const taken = [];
+  fl.forEach((f, i) => { let from = 0, at;
+    while ((at = text.indexOf(f.quote, from)) !== -1) { const end = at + f.quote.length;
+      if (!taken.some((r) => at < r.end && end > r.start)) { taken.push({ start:at, end, i }); return; } from = at + 1; } });
+  return taken.sort((a, b) => a.start - b.start);
+}
+/* Returns {head, paras[]} as HTML strings with <mark data-i> around flagged quotes. */
+function marked(text, fl){
+  const html = (s, offset) => {
+    const rs = markRanges(text, fl).filter((r) => r.start >= offset && r.end <= offset + s.length);
+    let out = "", pos = 0;
+    rs.forEach((r) => { const f = fl[r.i];
+      out += esc(s.slice(pos, r.start - offset)) + `<mark data-i="${r.i}" style="--c:${TYPES[f.type]?.c || "#888"}">${esc(s.slice(r.start - offset, r.end - offset))}</mark>`;
+      pos = r.end - offset; });
+    return out + esc(s.slice(pos));
+  };
+  const out = { head:"", paras:[] };
+  const re = /[^\n]+(?:\n(?!\s*\n)[^\n]+)*/g; let m, first = true;
+  while ((m = re.exec(text))) {
+    const isHead = first && m[0].length < 200 && fl !== null && splitHead(text).head;
+    if (isHead) out.head = html(m[0], m.index); else out.paras.push(html(m[0], m.index));
+    first = false;
+  }
+  return out;
+}
+const plain = (text) => marked(text, []);
+
+/* Word diff grouped into phrases. Returns HTML with <del>/<ins>; paragraphs as \n\n. */
+function diffHTML(a, b){
+  const A = a.match(/\S+|\s+/g) || [], B = b.match(/\S+|\s+/g) || [];
+  const n = A.length, m = B.length;
+  if (n * m > 16e6) return "<p>Too long for a word-by-word view.</p>";
+  const W = m + 1, dp = new Uint16Array((n + 1) * W);
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i * W + j] = A[i] === B[j] ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+  const parts = []; let i = 0, j = 0;
+  const push = (t, s) => { const l = parts[parts.length - 1]; if (l && l.t === t) l.s += s; else parts.push({ t, s }); };
+  while (i < n && j < m) { if (A[i] === B[j]) { push("=", A[i]); i++; j++; } else if (dp[(i + 1) * W + j] >= dp[i * W + j + 1]) push("-", A[i++]); else push("+", B[j++]); }
+  while (i < n) push("-", A[i++]); while (j < m) push("+", B[j++]);
+  const small = (s) => !s.includes("\n") && s.trim().split(/\s+/).length <= 2 && s.trim().length <= 8;
+  let out = "", k = 0;
+  while (k < parts.length) {
+    if (parts[k].t === "=") { out += esc(parts[k].s); k++; continue; }
+    let end = k;
+    for (let x = k; x < parts.length; x++) { if (parts[x].t !== "=") end = x; else if (!small(parts[x].s)) break; }
+    let del = "", ins = "";
+    for (let x = k; x <= end; x++) { if (parts[x].t !== "+") del += parts[x].s; if (parts[x].t !== "-") ins += parts[x].s; }
+    const lead = (ins || del).match(/^\s*/)[0], trail = (ins.trim() ? ins : del).match(/\s*$/)[0];
+    del = del.trim(); ins = ins.trim();
+    out += esc(lead) + (del ? `<del>${esc(del)}</del>` : "") + (del && ins ? " " : "") + (ins ? `<ins>${esc(ins)}</ins>` : "") + esc(trail);
+    k = end + 1;
+  }
+  return out.split(/\n\s*\n/).map((p) => `<p>${p.trim()}</p>`).join("");
+}
+const CHECK_LABEL = { preserved:"Facts preserved", minor_issues:"Minor issues to review", major_issues:"Facts may have changed" };
+const ISSUE_LABEL = { omitted:"Left out", altered:"Meaning changed", added:"Added", certainty_changed:"Certainty changed", quote_changed:"Quote changed" };
+
+/* Hash router: each view is <section data-page="name">. */
+const ROUTES = {};
+function route(name, render){ ROUTES[name] = render; }
+function go(name){ if (location.hash !== "#" + name) location.hash = name; else show(); }
+function show(){
+  let name = location.hash.slice(1) || "home";
+  if (!ROUTES[name]) name = "home";
+  const needsData = ["report","neutral","compare"].includes(name);
+  if (needsData && !store.analysis) name = "analyze";
+  $$("[data-page]").forEach((s) => s.hidden = s.dataset.page !== name);
+  $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === name || (a.dataset.also || "").split(" ").includes(name)));
+  ROUTES[name]();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", show);
+const today = new Date().toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
+
+/* Paragraph-level annotation: numbers flags in reading order and groups them by paragraph. */
+function annotate(text, fl){
+  const ranges = markRanges(text, fl); const num = {}; ranges.forEach((r, k) => num[r.i] = k + 1);
+  const blocks = []; const re = /[^\n]+(?:\n(?!\s*\n)[^\n]+)*/g; let m;
+  while ((m = re.exec(text))) {
+    const s = m[0], off = m.index, rs = ranges.filter((r) => r.start >= off && r.end <= off + s.length);
+    let html = "", pos = 0;
+    rs.forEach((r) => { html += esc(s.slice(pos, r.start - off)) + `<mark data-i="${r.i}" style="--c:${TYPES[fl[r.i].type].c}">${esc(s.slice(r.start - off, r.end - off))}<sup>${num[r.i]}</sup></mark>`; pos = r.end - off; });
+    blocks.push({ html: html + esc(s.slice(pos)), notes: rs.map((r) => ({ i:r.i, n:num[r.i], f:fl[r.i] })) });
+  }
+  const hasHead = blocks.length && splitHead(text).head;
+  return { head: hasHead ? blocks[0] : null, paras: hasHead ? blocks.slice(1) : blocks };
+}
+/* Hand-made copy-edit segments for hero demos: strings stay, [old,new] pairs get struck and replaced. */
+const EDITS = {
+  millbrook:["Council ",["Rams Through","Approves"]," ",["Reckless Bike Lane Scheme","Bike Lane Plan"]," ",["Over Furious Residents' Objections","in 4-3 Vote"]],
+  layoffs:[["Heartless ",""],"Vexa ",["Axes","Cuts"]," 4,000 ",["Workers","Jobs"]," ",["Days","a Week"]," After Record ",["Profits","Profit"]],
+  migraine:[["Miracle Pill Could End Migraines Forever, Scientists Say","Early Trial Shows Migraine Drug Cut Attacks for Some Patients"]],
+  heat:[["Hellish Heat Wave Turns City Into a Furnace","Delmar Hits 109 Degrees"]," ",["as Officials Scramble","Under Extended Heat Warning"]],
+  rent:[["Greedy Landlords Gouge Tenants Again as Rents Explode","Riverton Rents Rise 9% for Third Straight Year"]],
+  permits:[["Power-Hungry Bureaucrats Slap Small Businesses With Crushing New Permit Rules","Harlow County Moves to Yearly Business Permits"]]
+};
+
+/* Preset stories for the landing page. SAMPLE CONTENT: fictional places, people and companies.
+   In production these come from a daily job that analyzes real top headlines. */
+const PRESETS = [
+{ id:"rent", topic:"Housing", outlet:"Sample metro daily", when:"Mon",
+  article:`Greedy Landlords Gouge Tenants Again as Rents Explode
+
+RIVERTON — Greedy landlords hiked rents across Riverton for the third straight year, squeezing already desperate families out of neighborhoods they have called home for decades.
+
+The average rent for a two-bedroom apartment rose 9 percent to $2,180 a month, according to a report released Monday by the county housing office. Property owners blamed higher insurance and tax bills, a convenient excuse tenant advocates dismissed out of hand.
+
+"People are choosing between rent and groceries," said Lena Ortiz of the Riverton Tenants Union. A spokesperson for the Riverton Apartment Association said owners' costs rose 12 percent last year.`,
+  analysis:{ summary:"Average two-bedroom rent in Riverton rose 9% to $2,180, per a county report. Owners cite higher costs; tenant advocates say families are being pushed out.", overall:"The facts and both sides' statements are present, but the author's verbs and adjectives side with tenants and treat the owners' explanation as an excuse before the reader sees their numbers.",
+    flags:[
+      {quote:"Greedy Landlords Gouge Tenants Again as Rents Explode", type:"headline", severity:"high", explanation:"\"Greedy\", \"gouge\" and \"explode\" deliver a verdict; the body reports a 9% increase.", suggestion:"Riverton Rents Rise 9% for Third Straight Year"},
+      {quote:"Greedy landlords hiked", type:"loaded_term", severity:"high", explanation:"Labels a whole group with a character judgment in the opening words.", suggestion:"Landlords raised"},
+      {quote:"squeezing already desperate families out of neighborhoods", type:"emotional_language", severity:"medium", explanation:"\"Desperate\" and \"squeezing\" add emotion; the article cites no displacement figures.", suggestion:"which tenant advocates say is pushing families out of neighborhoods"},
+      {quote:"a convenient excuse tenant advocates dismissed out of hand", type:"unequal_attribution", severity:"medium", explanation:"Calls one side's explanation an excuse while the other side's claims are stated plainly.", suggestion:"an explanation tenant advocates disputed"}]},
+  rewrite:{ headline:"Riverton Rents Rise 9% for Third Straight Year", body:`RIVERTON — Landlords raised rents across Riverton for the third straight year, which tenant advocates say is pushing families out of neighborhoods they have lived in for decades.
+
+The average rent for a two-bedroom apartment rose 9 percent to $2,180 a month, according to a report released Monday by the county housing office. Property owners cited higher insurance and tax bills, an explanation tenant advocates disputed.
+
+"People are choosing between rent and groceries," said Lena Ortiz of the Riverton Tenants Union. A spokesperson for the Riverton Apartment Association said owners' costs rose 12 percent last year.` },
+  check:{ verdict:"preserved", summary:"All figures, names and quotes were kept.", issues:[] } },
+
+{ id:"permits", topic:"Business", outlet:"Sample business weekly", when:"Tue",
+  article:`Power-Hungry Bureaucrats Slap Small Businesses With Crushing New Permit Rules
+
+HARLOW COUNTY — Unelected county bureaucrats unleashed a crushing new permit regime Tuesday that small business owners warn will strangle Main Street.
+
+Under the rules approved by the county planning department, restaurants and shops must renew operating permits every year instead of every three years. The annual fee rises from $150 to $240. Officials claimed the change will speed up safety inspections.
+
+"It's one more thing on a very long list," said bakery owner Tom Reyes. The department said 31 percent of businesses inspected last year had at least one fire-code violation.`,
+  analysis:{ summary:"Harlow County will require businesses to renew permits yearly instead of every three years, with fees rising from $150 to $240. Officials say it speeds inspections.", overall:"The rule change and both sides are reported, but the writing frames officials as villains and treats their stated reason with doubt.",
+    flags:[
+      {quote:"Power-Hungry Bureaucrats Slap Small Businesses With Crushing New Permit Rules", type:"headline", severity:"high", explanation:"\"Power-hungry\", \"slap\" and \"crushing\" judge the policy in the headline.", suggestion:"Harlow County Moves to Yearly Business Permits"},
+      {quote:"Unelected county bureaucrats unleashed a crushing new permit regime", type:"loaded_term", severity:"high", explanation:"\"Bureaucrats\", \"unleashed\" and \"regime\" cast a routine rule change as an attack.", suggestion:"The county planning department approved new permit rules"},
+      {quote:"will strangle Main Street", type:"sensationalism", severity:"medium", explanation:"A dramatic prediction presented without figures.", suggestion:"will add costs"},
+      {quote:"Officials claimed", type:"unequal_attribution", severity:"medium", explanation:"\"Claimed\" signals doubt about officials; the business owner simply \"said\".", suggestion:"Officials said"}]},
+  rewrite:{ headline:"Harlow County Moves to Yearly Business Permits", body:`HARLOW COUNTY — The county planning department approved new permit rules Tuesday that small business owners warn will add costs.
+
+Under the rules, restaurants and shops must renew operating permits every year instead of every three years. The annual fee rises from $150 to $240. Officials said the change will speed up safety inspections.
+
+"It's one more thing on a very long list," said bakery owner Tom Reyes. The department said 31 percent of businesses inspected last year had at least one fire-code violation.` },
+  check:{ verdict:"minor_issues", summary:"Figures and quotes were kept. One detail was dropped.", issues:[{kind:"omitted", original:"Unelected", revised:"", note:"The original noted the officials are not elected; the rewrite dropped that fact along with the loaded wording."}] } },
+
+{ id:"layoffs", topic:"Technology", outlet:"Sample tech site", when:"Wed",
+  article:`Heartless Vexa Axes 4,000 Workers Days After Record Profits
+
+SAN JOSE — In a stunning betrayal, Vexa Systems brutally axed 4,000 employees Wednesday, just days after bragging about record quarterly profits.
+
+The cuts amount to about 6 percent of the company's workforce. Vexa reported $3.1 billion in profit last week, up 22 percent from a year earlier. In a memo, chief executive Dana Holt said the company is "shifting investment toward AI infrastructure."
+
+Laid-off workers will receive 16 weeks of severance, the memo said. Analysts at two firms said the cuts were expected.`,
+  analysis:{ summary:"Vexa Systems cut 4,000 jobs (about 6% of staff) a week after reporting $3.1 billion in quarterly profit; the CEO cited a shift toward AI investment.", overall:"The core facts are clear and sourced, but emotionally loaded verbs and a moral judgment in the first line tell readers how to feel before the details arrive.",
+    flags:[
+      {quote:"Heartless Vexa Axes 4,000 Workers", type:"headline", severity:"high", explanation:"\"Heartless\" is a moral judgment; \"axes\" adds violence to a layoff.", suggestion:"Vexa Cuts 4,000 Jobs"},
+      {quote:"In a stunning betrayal", type:"emotional_language", severity:"high", explanation:"Frames the layoffs as a betrayal, which is the writer's opinion.", suggestion:""},
+      {quote:"brutally axed", type:"sensationalism", severity:"medium", explanation:"\"Brutally\" adds drama the reporting doesn't describe.", suggestion:"laid off"},
+      {quote:"bragging about", type:"loaded_term", severity:"medium", explanation:"\"Bragging\" mocks a routine earnings report.", suggestion:"reporting"}]},
+  rewrite:{ headline:"Vexa Cuts 4,000 Jobs a Week After Record Profit", body:`SAN JOSE — Vexa Systems laid off 4,000 employees Wednesday, days after reporting record quarterly profits.
+
+The cuts amount to about 6 percent of the company's workforce. Vexa reported $3.1 billion in profit last week, up 22 percent from a year earlier. In a memo, chief executive Dana Holt said the company is "shifting investment toward AI infrastructure."
+
+Laid-off workers will receive 16 weeks of severance, the memo said. Analysts at two firms said the cuts were expected.` },
+  check:{ verdict:"preserved", summary:"All figures, names and the quote were kept.", issues:[] } },
+
+{ id:"migraine", topic:"Health", outlet:"Sample lifestyle site", when:"Thu",
+  article:`Miracle Pill Could End Migraines Forever, Scientists Say
+
+A revolutionary new pill could finally free millions of sufferers from the agony of migraines for good, according to a small study published Thursday.
+
+In the trial of 220 adults, 41 percent of those taking the drug reported at least half as many migraine days after 12 weeks, compared with 23 percent of those given a placebo. The study was funded by the drug's maker, Calder Pharma.
+
+Researchers said larger trials are needed before the drug can be approved. "This is promising, but it's early," said Dr. Amara Singh, the study's lead author.`,
+  analysis:{ summary:"In a 220-person trial funded by its maker, 41% of patients on a new migraine drug halved their migraine days vs 23% on placebo. Researchers say larger trials are needed.", overall:"The body is careful and includes the funding source and the researchers' caution, but the headline and opening promise far more than a small early trial shows.",
+    flags:[
+      {quote:"Miracle Pill Could End Migraines Forever", type:"headline", severity:"high", explanation:"\"Miracle\" and \"forever\" overstate a trial where most patients did not halve their migraines.", suggestion:"Early Trial Shows Migraine Drug Cut Attacks for Some Patients"},
+      {quote:"revolutionary new pill could finally free millions of sufferers from the agony of migraines for good", type:"sensationalism", severity:"high", explanation:"Promises a cure the study does not claim; the lead author calls it early.", suggestion:"new pill reduced migraine days for some patients"}]},
+  rewrite:{ headline:"Early Trial Shows Migraine Drug Cut Attacks for Some Patients", body:`A new pill reduced migraine days for some patients, according to a small study published Thursday.
+
+In the trial of 220 adults, 41 percent of those taking the drug reported at least half as many migraine days after 12 weeks, compared with 23 percent of those given a placebo. The study was funded by the drug's maker, Calder Pharma.
+
+Researchers said larger trials are needed before the drug can be approved. "This is promising, but it's early," said Dr. Amara Singh, the study's lead author.` },
+  check:{ verdict:"preserved", summary:"All figures, the funding source and the quote were kept.", issues:[] } },
+
+{ id:"heat", topic:"Weather", outlet:"Sample local TV site", when:"Fri",
+  article:`Hellish Heat Wave Turns City Into a Furnace as Officials Scramble
+
+DELMAR — A hellish heat wave turned Delmar into a furnace Friday, with temperatures hitting 109 degrees as clueless city officials scrambled to respond.
+
+The National Weather Service extended an excessive heat warning through Sunday. The city opened 14 cooling centers, up from six on Thursday, and extended library hours.
+
+Hospitals reported 37 heat-related emergency visits since Wednesday, according to the county health department. "We're adding centers as fast as we can staff them," said Mayor Rosa Kline.`,
+  analysis:{ summary:"Delmar hit 109°F Friday under a heat warning through Sunday; the city expanded cooling centers from 6 to 14, and hospitals reported 37 heat-related visits.", overall:"The figures are solid and well sourced. The slant is mostly in the opening imagery and one unsupported jab at city officials.",
+    flags:[
+      {quote:"Hellish Heat Wave Turns City Into a Furnace", type:"headline", severity:"medium", explanation:"Vivid, but \"hellish\" and \"furnace\" are drama rather than information.", suggestion:"Delmar Hits 109 Degrees Under Extended Heat Warning"},
+      {quote:"clueless city officials scrambled", type:"subjective_claim", severity:"high", explanation:"\"Clueless\" is an insult with no reporting behind it; the article then shows the city more than doubling cooling centers.", suggestion:"city officials expanded services"}]},
+  rewrite:{ headline:"Delmar Hits 109 Degrees Under Extended Heat Warning", body:`DELMAR — Temperatures in Delmar reached 109 degrees Friday during a heat wave, as city officials expanded services.
+
+The National Weather Service extended an excessive heat warning through Sunday. The city opened 14 cooling centers, up from six on Thursday, and extended library hours.
+
+Hospitals reported 37 heat-related emergency visits since Wednesday, according to the county health department. "We're adding centers as fast as we can staff them," said Mayor Rosa Kline.` },
+  check:{ verdict:"preserved", summary:"All figures, sources and the quote were kept.", issues:[] } }
+];
+PRESETS.unshift({ id:"millbrook", topic:"Local politics", outlet:"Sample city paper", when:"Thu", article:SAMPLE, analysis:DEMO.analyze, rewrite:DEMO.rewrite, check:DEMO.check });
+function loadPreset(id){ const p = PRESETS.find((x) => x.id === id) || PRESETS[0]; Object.assign(store, { article:p.article, analysis:p.analysis, rewrite:p.rewrite, check:p.check, step:"done", error:"", preset:p.id }); }
+const presetHead = (p) => splitHead(p.article).head;
+</script>
+<script>
+{
+$("#date").textContent = today;
+const setCover = (on) => document.body.classList.toggle("cover", on);
+route("home", () => {
+  setCover(true);
+  if (!store.analysis) loadSample();
+  $("#list").innerHTML = PRESETS.map((p) => `<a class="item" href="#report" data-p="${p.id}"><div><h2><span>${esc(p.rewrite.headline)}</span></h2><span class="was">Was: “${esc(presetHead(p))}”</span></div><div class="m"><b>${p.analysis.flags.length}</b>bits of spin removed</div></a>`).join("");
+  $$("#list [data-p]").forEach((a) => a.onclick = (e) => { e.preventDefault(); loadPreset(a.dataset.p); go("report"); });
+});
+
+const input = $("#input");
+input.oninput = () => $("#chars").textContent = input.value ? input.value.length.toLocaleString() + " characters" : "";
+$("#useSample").onclick = () => { input.value = SAMPLE; input.oninput(); };
+const LBL = { analyze:"Finding the spin…", rewrite:"Writing the clean copy…", check:"Checking the facts…", done:"Done." };
+$("#run").onclick = async () => { $("#err").textContent = ""; $("#run").disabled = true;
+  try { await runAnalysis(input.value, () => $("#state").textContent = LBL[store.step]); go("report"); } catch (e) { $("#state").textContent = ""; $("#err").innerHTML = esc(e.message) + ' <a href="#home" style="text-decoration:underline;font-weight:600">See this week\'s stories →</a>'; } finally { $("#run").disabled = false; } };
+route("analyze", () => { setCover(true); $("#state").textContent = ""; });
+
+let view = "hl";
+$$("[data-v]").forEach((b) => b.onclick = () => { view = b.dataset.v; draw(); });
+function idle(){ $("#margin").innerHTML = `<div class="idle"><b>${flags().length}</b>bits of spin highlighted. Tap any highlight to see why it's there.</div>`; }
+function showNote(mk){
+  $$("mark.on").forEach((m) => m.classList.remove("on")); mk.classList.add("on");
+  const f = flags()[mk.dataset.i];
+  const top = mk.getBoundingClientRect().top - $("#margin").getBoundingClientRect().top;
+  $("#margin").innerHTML = `<div class="card" style="top:${Math.max(0, top - 14)}px"><div class="t">${TYPES[f.type].label}</div><div class="q">“${esc(f.quote)}”</div>${esc(f.explanation)}${f.suggestion ? `<div class="alt">Clean copy: <b>${esc(f.suggestion)}</b></div>` : ""}</div>`;
+}
+function draw(){
+  $$("[data-v]").forEach((b) => b.classList.toggle("on", b.dataset.v === view));
+  const head = splitHead(store.article).head;
+  if (view === "hl") {
+    const m = marked(store.article, flags());
+    $("#sHead").innerHTML = m.head || "Your article";
+    $("#read").innerHTML = m.paras.map((p) => `<p>${p}</p>`).join("");
+    idle();
+    $$("#sHead mark,#read mark").forEach((mk) => mk.onclick = (e) => { e.stopPropagation(); showNote(mk); });
+  } else {
+    $("#margin").innerHTML = "";
+    if (view === "clean") { $("#sHead").textContent = store.rewrite.headline; $("#read").innerHTML = plain(neutralText()).paras.map((p) => `<p>${p}</p>`).join(""); }
+    else { $("#sHead").textContent = head; $("#read").innerHTML = diffHTML(store.article, neutralText()); }
+  }
+  const c = store.check;
+  $("#check").innerHTML = `<b>Fact check: ${esc(CHECK_LABEL[c.verdict])}</b>${esc(c.summary)}${c.issues.length ? `<ul>${c.issues.map((x) => `<li>${esc(ISSUE_LABEL[x.kind])}: ${esc(x.note)}</li>`).join("")}</ul>` : ""}`;
+}
+document.addEventListener("click", (e) => { if (view === "hl" && !e.target.closest("mark,.card") && $('[data-page="report"]') && !$('[data-page="report"]').hidden) { $$("mark.on").forEach((m) => m.classList.remove("on")); idle(); } });
+route("report", () => {
+  setCover(false);
+  const p = PRESETS.find((x) => x.id === store.preset);
+  $("#kick").textContent = p ? `${p.topic} · ${p.outlet}` : "Your article";
+  $("#cnt").textContent = `${flags().length} highlights`;
+  view = "hl"; draw();
+});
+route("method", () => { setCover(false); $("#g").innerHTML = Object.values(TYPES).map((t) => `<div><b>${t.label}</b>${t.blurb}</div>`).join(""); });
+show();
+}
+</script>
+</body>
+</html>

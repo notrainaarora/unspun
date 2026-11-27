@@ -1,0 +1,13 @@
+{
+  "name": "unspun",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Paste a news article to see its spin highlighted and read a clean copy with the same facts.",
+  "scripts": {
+    "dev": "node dev/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
