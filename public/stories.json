@@ -1,8 +1,91 @@
 {
- "updated": "2026-11-27T08:46:04.446Z",
+ "updated": "2026-11-27T08:58:15.051Z",
  "stories": [
   {
-   "id": "s0-1795670598000",
+   "id": "s0-1795734374000",
+   "topic": "Politics",
+   "outlet": "NPR",
+   "url": "https://www.npr.org/2026/11/26/nx-s1-6036795-e1/after-democrats-midterm-wins-some-hope-attacks-on-dei-will-ease",
+   "when": "Thu",
+   "article": "After Democrats' midterm wins, some hope attacks on DEI will ease\n\nAfter the midterms, a Democratic congressman declared that DEI is back. What does Democrats' ascendance portend for diversity initiatives that the Trump administration relentlessly attacked?",
+   "analysis": {
+    "headline": "After Democrats' midterm wins, some hope attacks on DEI will ease",
+    "summary": "The excerpt discusses the potential impact of recent Democratic midterm election results on diversity, equity, and inclusion (DEI) initiatives. It raises questions about how the shift in political power might affect policies that faced opposition under the Trump administration.",
+    "overall": "The excerpt frames the ongoing debate around DEI policies by contrasting Democratic election outcomes with previous Republican executive actions. While it raises valid questions about future policy directions, it uses loaded phrasing to characterize opposition to DEI. Overall, the snippet provides a brief political preview, though its choice of words leans toward a critical portrayal of Trump administration actions.",
+    "flags": [
+     {
+      "quote": "attacks on DEI",
+      "type": "loaded_term",
+      "explanation": "Describing policy criticism or rollbacks as 'attacks' uses aggressive framing rather than neutral language.",
+      "suggestion": "opposition to DEI",
+      "severity": "low"
+     },
+     {
+      "quote": "relentlessly attacked",
+      "type": "loaded_term",
+      "explanation": "Combining 'relentlessly' with 'attacked' adds subjective intensity to descriptions of executive and policy actions against DEI initiatives.",
+      "suggestion": "actively opposed",
+      "severity": "medium"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "After Democrats' midterm wins, some hope opposition to DEI will ease",
+    "body": "After the midterms, a Democratic congressman declared that DEI is back. What does the Democrats' ascendance portend for diversity initiatives that the Trump administration actively opposed?"
+   },
+   "check": {
+    "verdict": "preserved",
+    "summary": "The rewrite accurately preserves all facts and claims from the original text while using neutral language.",
+    "issues": []
+   }
+  },
+  {
+   "id": "s1-1795726710000",
+   "topic": "Immigration",
+   "outlet": "Fox News",
+   "url": "https://www.foxnews.com/politics/trump-takes-somali-welfare-dependency-thanksgiving-message-lays-who-should-stay-us",
+   "when": "Thu",
+   "article": "Trump takes on Somali welfare dependency in Thanksgiving message, lays out who should stay in US\n\nPresident Donald Trump says only 2% of Minnesota's Somali community should stay, claiming on Truth Social the rest should be thrown out to save the state.",
+   "analysis": {
+    "headline": "Trump takes on Somali welfare dependency in Thanksgiving message, lays out who should stay in US",
+    "summary": "President Donald Trump posted a Thanksgiving message on Truth Social addressing Minnesota's Somali community and welfare usage. He asserted that only a small percentage of the community should remain in the United States.",
+    "overall": "The article uses highly charged terms in both the headline and the body to summarize complex policy statements, adopting the subject's aggressive framing directly into the reporting. While it accurately attributes the statements to the platform they were made on, the lack of neutral explanatory context around the claims leaves the charged rhetoric unchallenged.",
+    "flags": [
+     {
+      "quote": "Trump takes on Somali welfare dependency",
+      "type": "headline",
+      "explanation": "The headline adopts the premise of welfare dependency as an established fact rather than framing it as a claim made by the politician.",
+      "suggestion": "Trump addresses Somali welfare usage in Thanksgiving message",
+      "severity": "medium"
+     },
+     {
+      "quote": "thrown out",
+      "type": "loaded_term",
+      "explanation": "This informal and harsh phrase carries strong negative connotations compared to standard administrative or legal terminology like deported or removed.",
+      "suggestion": "deported",
+      "severity": "medium"
+     }
+    ]
+   },
+   "rewrite": {
+    "headline": "Trump addresses Somali welfare usage in Thanksgiving message",
+    "body": "President Donald Trump says only 2% of Minnesota's Somali community should stay, claiming on Truth Social the rest should be deported to save the state."
+   },
+   "check": {
+    "verdict": "minor_issues",
+    "summary": "The rewrite changes a colloquial phrase into a formal legal term, slightly shifting the specific phrasing of Trump's post.",
+    "issues": [
+     {
+      "kind": "altered",
+      "original": "thrown out",
+      "revised": "deported",
+      "note": "The informal phrase 'thrown out' was replaced with the formal term 'deported'."
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2-1795670598000",
    "topic": "Courts",
    "outlet": "NPR",
    "url": "https://www.npr.org/2026/11/26/nx-s1-6000576/fcc-disney-abc-first-amendment-trump-brendan-carr",
@@ -10,218 +93,161 @@
    "article": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump\n\nA federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets.",
    "analysis": {
     "headline": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
-    "summary": "A federal judge has blocked regulatory efforts to review broadcast licenses held by local ABC stations in six major markets. The court order halts proposed administrative action against the network's local outlets.",
-    "overall": "The short text reports on a federal court ruling concerning broadcast licenses. While the brief body text provides basic factual context about the injunction, the headline uses subjective language regarding the motives behind the regulatory action.",
+    "summary": "A federal judge blocked the Trump administration from reviewing local broadcast licenses held by ABC in six major U.S. markets. The ruling addresses an ongoing legal dispute regarding the network's free speech rights.",
+    "overall": "The headline and short article attribute specific motives to the administration regarding its intentions toward ABC. While the body reports the factual outcome of the judge's blocking action, the headline includes an interpretive motivation not explicitly established as fact.",
     "flags": [
      {
       "quote": "to please Trump",
-      "type": "headline",
-      "explanation": "This phrase asserts a specific political motivation for the agency action as a definitive fact rather than reporting the legal findings of the court.",
-      "suggestion": "under the Trump administration",
+      "type": "subjective_claim",
+      "explanation": "This phrase attributes a specific emotional or political motivation to the administration's actions without providing direct evidence or attribution.",
+      "suggestion": "",
       "severity": "medium"
      }
     ]
    },
    "rewrite": {
-    "headline": "U.S. judge rules FCC violated ABC's free speech rights under Trump administration",
+    "headline": "Federal Judge Rules FCC Violated ABC's Free Speech Rights",
     "body": "A federal judge has blocked the Trump administration from moving to review all local broadcast licenses held by ABC. The stations air in six of the largest U.S. markets."
    },
    "check": {
     "verdict": "minor_issues",
-    "summary": "The rewrite alters the headline by replacing the attributed motivation for the FCC's action with a temporal description of the administration.",
+    "summary": "The rewrite omitted the phrase \"to please Trump\" from the headline.",
     "issues": [
      {
-      "kind": "altered",
+      "kind": "omitted",
       "original": "U.S. Judge rules FCC violated ABC's free speech rights to please Trump",
-      "revised": "U.S. judge rules FCC violated ABC's free speech rights under Trump administration",
-      "note": "The original headline stated the FCC acted 'to please Trump', whereas the rewrite changes this to state the violation occurred 'under Trump administration'."
+      "revised": "Federal Judge Rules FCC Violated ABC's Free Speech Rights",
+      "note": "The motivation \"to please Trump\" stated in the original headline was dropped."
      }
     ]
    }
   },
   {
-   "id": "s1-1795734047000",
-   "topic": "Education",
+   "id": "s3-1795647623000",
+   "topic": "Politics",
    "outlet": "Fox News",
-   "url": "https://www.foxnews.com/politics/universities-schools-nationwide-use-thanksgiving-chance-promote-day-mourning-decolonization",
-   "when": "Thu",
-   "article": "Universities, schools nationwide use Thanksgiving as chance to promote 'Day of Mourning' and decolonization\n\nCampus Thanksgiving events have been reframed as a \"National Day of Mourning\" for Indigenous remembrance, with Salem State and Pratt citing historical harm.",
+   "url": "https://www.foxnews.com/politics/socialists-blast-pledging-weed-money-out-politics-accepting-business-execs-checks-anyway",
+   "when": "Wed",
+   "article": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway\n\nAn investigation of FEC records found 24 corporate executives gave $675,300 to DSA-endorsed candidates like Rashida Tlaib and progressive PACs.",
    "analysis": {
-    "headline": "Universities, schools nationwide use Thanksgiving as chance to promote 'Day of Mourning' and decolonization",
-    "summary": "The article reports that some educational institutions are framing Thanksgiving events around Indigenous remembrance and historical harm. It specifically names Salem State and Pratt Institute as examples referencing a National Day of Mourning.",
-    "overall": "The brief text highlights how certain institutions observe Thanksgiving through the lens of Indigenous history. While it correctly cites specific institutions, the broad assertion in the headline regarding 'nationwide' adoption generalizes the trend beyond the specific examples provided.",
+    "headline": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway",
+    "summary": "An analysis of Federal Election Commission records indicates that 24 corporate executives donated $675,300 to progressive PACs and Democratic Socialists of America-endorsed candidates. The text contrasts these donations with campaign commitments to reduce corporate financial influence in politics.",
+    "overall": "The article highlights campaign finance data from FEC filings involving progressive candidates and organizations. While the reported numbers reflect public records, the headline relies on loaded, informal language to create a confrontational tone. Additionally, the short text presents donor figures without including statements or context from the candidates or PACs mentioned.",
     "flags": [
      {
-      "quote": "nationwide",
-      "type": "sensationalism",
-      "explanation": "Using the term 'nationwide' implies widespread or universal adoption across the country, which may overstate the trend when based on selective institutional examples.",
-      "suggestion": "some",
+      "quote": "Socialists on blast for pledging to weed money out of politics but accepting business execs' checks anyway",
+      "type": "headline",
+      "explanation": "The headline employs informal and provocative phrasing to criticize a broad group rather than presenting the campaign finance findings neutrally.",
+      "suggestion": "DSA-endorsed candidates face scrutiny over campaign contributions from business executives",
       "severity": "medium"
      },
      {
-      "quote": "as chance to promote",
-      "type": "political_framing",
-      "explanation": "Describing the events as a 'chance to promote' frames educational or commemorative initiatives as an intentional agenda push rather than an academic or reflective observation.",
-      "suggestion": "as an opportunity to mark",
+      "quote": "on blast",
+      "type": "loaded_term",
+      "explanation": "The colloquial phrase \"on blast\" introduces a sensationalized tone instead of neutrally stating that candidates are facing criticism or scrutiny.",
+      "suggestion": "criticized",
       "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "Some universities and schools use Thanksgiving as an opportunity to mark 'Day of Mourning' and decolonization",
-    "body": "Campus Thanksgiving events have been reframed as a \"National Day of Mourning\" for Indigenous remembrance, with Salem State and Pratt citing historical harm."
+    "headline": "DSA-endorsed candidates face scrutiny over campaign contributions from business executives",
+    "body": "An investigation of FEC records found 24 corporate executives gave $675,300 to DSA-endorsed candidates like Rashida Tlaib and progressive PACs."
    },
    "check": {
     "verdict": "preserved",
-    "summary": "The rewrite successfully captures the core meaning and facts of the original article without any substantive errors or omissions.",
+    "summary": "The rewrite successfully captures the core facts and figures of the original article while adopting a more neutral tone.",
     "issues": []
    }
   },
   {
-   "id": "s2-1795720595000",
-   "topic": "Climate",
+   "id": "s4-1795720595000",
+   "topic": "Environment",
    "outlet": "The Guardian",
    "url": "https://www.theguardian.com/us-news/2026/nov/26/senate-permitting-bill-clean-water",
    "when": "Thu",
-   "article": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects\n\n<p>The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House</p><p>An industry-backed “permitting bill” <a href=\"https://www.theguardian.com/us-news/2026/nov/09/senate-energy-infrastructure-bill-vote\">approved by the US Senate</a> would gut key clean water protections with changes that would do little to speed up the development of major energy projects, advocates warn.</p><p>The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a “permitting reform” bill th",
+   "article": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects\n\nThe Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House An industry-backed “permitting bill” approved by the US Senate would gut key clean water protections with changes that would do little to speed up the development of major energy projects, advocates warn. The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a “permitting reform” bill that aims to reduce the time it takes federal agencies to approve major energy and infrastructure projects, like power",
    "analysis": {
     "headline": "US Senate ‘permitting bill’ threatens clean water protections to speed up energy projects",
-    "summary": "The US Senate passed the Bipartisan American Affordability and Jobs Act, which aims to reform the energy permitting process. Advocates warn that the legislation could weaken important clean water protections without significantly accelerating energy projects.",
-    "overall": "The article uses strongly critical framing in its headline and early paragraphs, characterizing the legislation as a threat to environmental safeguards based primarily on warnings from advocates. While it includes the bill's official name and bipartisan vote count, the initial presentation leads with negative interpretations rather than neutral descriptions.",
+    "summary": "The US Senate has passed the Bipartisan American Affordability and Jobs Act, a permitting reform bill aimed at speeding up energy and infrastructure projects. The legislation is now being debated in the House of Representatives amid concerns from advocates regarding its potential impact on clean water protections.",
+    "overall": "The article uses strong phrasing in its headline and early sentences, framing the legislation primarily as a threat to environmental protections rather than balancing that perspective with the bill's stated economic and energy goals. While it attributes concerns to advocates, the presentation leans toward a negative interpretation of the bill's outcomes before fully detailing its contents.",
     "flags": [
      {
       "quote": "threatens clean water protections",
       "type": "headline",
-      "explanation": "The headline presents a critical perspective on the bill as a definitive fact rather than an argument raised by its opponents.",
-      "suggestion": "US Senate passes permitting bill aimed at speeding up energy projects amid concerns over clean water",
+      "explanation": "The headline presents the bill's impact on clean water as an absolute certainty rather than a debated outcome or the perspective of advocacy groups.",
+      "suggestion": "advocates warn permitting bill could impact clean water protections",
       "severity": "medium"
      },
      {
       "quote": "gut key clean water protections",
-      "type": "loaded_term",
-      "explanation": "The word \"gut\" is a dramatic and informal term that implies severe and reckless destruction of rules, rather than a neutral description of legislative changes.",
-      "suggestion": "weaken key clean water protections",
+      "type": "emotional_language",
+      "explanation": "The verb 'gut' is a vivid, informal term that carries a strong negative connotation, suggesting extreme destruction rather than a measured regulatory change.",
+      "suggestion": "reduce key clean water protections",
       "severity": "medium"
      },
      {
-      "quote": "would do little to speed up the development of major energy projects, advocates warn",
+      "quote": "would do little to speed up the development of major energy projects",
       "type": "subjective_claim",
-      "explanation": "Presenting the prediction that the bill will be ineffective as a direct statement of fact attributed to advocates highlights one side's perspective as a definitive outcome.",
-      "suggestion": "critics argue the changes will be ineffective at accelerating project development",
+      "explanation": "This claim presents an assertion about the bill's practical effectiveness as a definitive fact, though the actual outcome of the legislation remains a subject of debate.",
+      "suggestion": "may have limited impact on speeding up the development of major energy projects",
       "severity": "low"
      }
     ]
    },
    "rewrite": {
-    "headline": "US Senate passes permitting bill aimed at speeding up energy projects amid concerns over clean water",
-    "body": "The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House\n\nAn industry-backed permitting bill approved by the US Senate would weaken key clean water protections with changes that critics argue the changes will be ineffective at accelerating project development, advocates warn.\n\nThe Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a permitting reform bill th"
+    "headline": "US Senate passes permitting bill amid debate over clean water protections and energy project timelines",
+    "body": "The Bipartisan American Affordability and Jobs Act passed the Senate and is now being debated in the House. An industry-backed permitting bill approved by the US Senate would reduce key clean water protections with changes that may have limited impact on speeding up the development of major energy projects, advocates warn. The Bipartisan American Affordability and Jobs Act of 2026 (Baaja) passed the Senate 62-33 and is now being debated in the House. The Baaja is a permitting reform bill that aims to reduce the time it takes federal agencies to approve major energy and infrastructure projects, like power"
    },
    "check": {
     "verdict": "preserved",
-    "summary": "The rewrite accurately preserves all key facts, vote counts, bill names, and legislative status from the original text.",
+    "summary": "The rewrite successfully preserves all factual information, names, numbers, and context from the original text without introducing any substantive errors or omissions.",
     "issues": []
    }
   },
   {
-   "id": "s3-1795690833000",
-   "topic": "Immigration",
-   "outlet": "The Guardian",
-   "url": "https://www.theguardian.com/us-news/2026/nov/26/kilmar-abrego-garcia-spain-departure-trump",
+   "id": "s5-1795718525000",
+   "topic": "Politics",
+   "outlet": "New York Post",
+   "url": "https://nypost.com/2026/11/26/us-news/rep-elect-adam-hamawy-worked-at-al-qaeda-front-group-now-hes-speaking-at-alleged-hamas-tied-confab/",
    "when": "Thu",
-   "article": "Kilmar Ábrego García leaves for Spain. But the Trump administration got what it wanted\n\n<p>His departure ends a high-profile legal battle over due process and deportation, but leaves the Trump administration facing little accountability for its actions</p><p><a href=\"https://www.theguardian.com/us-news/kilmar-abrego-garcia\">Kilmar Ábrego García</a>, the man illegally deported to his native El Salvador last year and whose immigration case spurred a 20-month-long battle with the Trump administration, <a href=\"https://www.theguardian.com/us-news/2026/nov/25/kilmar-abrego-garcia-spain\">arrived in Spain</a> on Wednesday.</p><p>Trump administration officials and Ábrego García supporter",
+   "article": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab\n\nIncoming New Jersey Democratic Rep. Adam Hamawy is scheduled to speak twice this weekend at a conference hosted by American Muslims for Palestine.",
    "analysis": {
-    "headline": "Kilmar Ábrego García leaves for Spain. But the Trump administration got what it wanted",
-    "summary": "Kilmar Ábrego García, who was previously deported to El Salvador and engaged in a lengthy legal battle with the U.S. government, has arrived in Spain. His departure concludes a high-profile immigration case regarding due process.",
-    "overall": "The article uses strong evaluative language in the headline and subheadline to frame the conclusion of the legal battle as a political victory for the administration and a lack of accountability. While it reports the factual event of García's departure to Spain, the framing guides the reader to view the outcome critically before the body text fully develops the context.",
+    "headline": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab",
+    "summary": "Incoming New Jersey Democratic Representative Adam Hamawy is scheduled to speak at an upcoming conference hosted by American Muslims for Palestine. The article highlights his past employment and upcoming speaking engagements.",
+    "overall": "The headline and opening sentence use loaded and sensational terminology to connect an incoming lawmaker to extremist organizations. By linking past employment and a scheduled speaking engagement to groups labeled as front groups or alleged ties without deep context, the framing leans heavily on guilt-by-association. The reporting of the basic facts regarding his schedule is clear, but the framing strongly colors the reader's perception.",
     "flags": [
      {
-      "quote": "leaves the Trump administration facing little accountability for its actions",
-      "type": "subjective_claim",
-      "explanation": "This statement offers an opinion on the administration's level of accountability rather than a strictly reported fact, guiding the reader to view the legal resolution as inadequate.",
-      "suggestion": "concludes the legal proceedings without further administrative penalties",
+      "quote": "Incoming NJ Dem congressman once worked at al Qaeda front group — now he’s speaking at alleged Hamas-tied confab",
+      "type": "headline",
+      "explanation": "The headline uses dramatic and provocative labels like al Qaeda front group and Hamas-tied confab to describe routine political appearances and past work, immediately establishing a hostile frame for the reader.",
+      "suggestion": "Incoming NJ Rep. Hamawy scheduled to speak at American Muslims for Palestine conference",
+      "severity": "high"
+     },
+     {
+      "quote": "al Qaeda front group",
+      "type": "loaded_term",
+      "explanation": "Describing a former workplace as a front group without providing the specific context, official legal designation, or the nature of his role uses a loaded characterization that implies active complicity.",
+      "suggestion": "a former employer",
       "severity": "medium"
      },
      {
-      "quote": "illegally deported",
-      "type": "loaded_term",
-      "explanation": "While referencing the legal dispute, using this phrase as a definitive statement of fact rather than attributing it to a court ruling or legal finding applies a firm legal conclusion to the act.",
-      "suggestion": "deported in a manner challenged in court",
-      "severity": "low"
+      "quote": "alleged Hamas-tied confab",
+      "type": "sensationalism",
+      "explanation": "Using informal slang like confab combined with unverified or generalized allegations creates an exaggerated and dramatic tone rather than a purely factual description of a conference.",
+      "suggestion": "conference",
+      "severity": "medium"
      }
     ]
    },
    "rewrite": {
-    "headline": "Kilmar Ábrego García Departs for Spain",
-    "body": "His departure ends a high-profile legal battle over due process and deportation, but concludes the legal proceedings without further administrative penalties.\n\nKilmar Ábrego García, the man deported in a manner challenged in court to his native El Salvador last year and whose immigration case spurred a 20-month-long battle with the Trump administration, arrived in Spain on Wednesday.\n\nTrump administration officials and Ábrego García supporter"
+    "headline": "Incoming New Jersey Rep. Adam Hamawy scheduled to speak at American Muslims for Palestine conference",
+    "body": "Incoming New Jersey Democratic Rep. Adam Hamawy is scheduled to speak twice this weekend at a conference hosted by American Muslims for Palestine."
    },
    "check": {
-    "verdict": "minor_issues",
-    "summary": "The rewrite accurately preserves most facts but softens the legal characterization of the deportation.",
-    "issues": [
-     {
-      "kind": "altered",
-      "original": "illegally deported",
-      "revised": "deported in a manner challenged in court",
-      "note": "The original text stated the deportation was illegal, whereas the rewrite merely states it was challenged in court."
-     },
-     {
-      "kind": "altered",
-      "original": "leaves the Trump administration facing little accountability for its actions",
-      "revised": "concludes the legal proceedings without further administrative penalties",
-      "note": "The meaning of the sentence was changed from a critique of a lack of accountability to a statement about a lack of administrative penalties."
-     }
-    ]
-   }
-  },
-  {
-   "id": "s4-1795652292000",
-   "topic": "Courts",
-   "outlet": "HuffPost",
-   "url": "https://www.huffpost.com/entry/election-2026-government-ads-trump_n_6b077987e4b01d8bd1db677b",
-   "when": "Thu",
-   "article": "Judge Declines To Issue A Long-Term Ban On Taxpayer-Funded, Pro-Trump Ads Critics Called Propaganda\n\nA federal judge has sided against Democrats on the federal government’s taxpayer-funded political ads.",
-   "analysis": {
-    "headline": "Judge Declines To Issue A Long-Term Ban On Taxpayer-Funded, Pro-Trump Ads Critics Called Propaganda",
-    "summary": "A federal judge has decided against issuing a long-term ban on taxpayer-funded advertisements supporting President Trump. The legal challenge against the ads was brought by Democrats.",
-    "overall": "The article uses clear framing in the headline by incorporating the term 'propaganda' through attribution to critics, while the body briefly outlines the legal dispute. The reporting focuses on the outcome of the judicial decision regarding government-funded advertisements.",
-    "flags": [
-     {
-      "quote": "Critics Called Propaganda",
-      "type": "loaded_term",
-      "explanation": "Using the strong term 'propaganda' in the headline frames the subject using a critic's label rather than a neutral description of the advertisements.",
-      "suggestion": "Critics Called Political Advertising",
-      "severity": "medium"
-     },
-     {
-      "quote": "sided against Democrats",
-      "type": "political_framing",
-      "explanation": "Framing a judicial ruling specifically as siding against a political party emphasizes the partisan nature of the lawsuit over the legal merits.",
-      "suggestion": "dismissed a lawsuit brought by Democrats",
-      "severity": "low"
-     }
-    ]
-   },
-   "rewrite": {
-    "headline": "Judge Declines to Issue Long-Term Ban on Taxpayer-Funded Pro-Trump Ads",
-    "body": "A federal judge has dismissed a lawsuit brought by Democrats regarding the federal government's taxpayer-funded political advertisements."
-   },
-   "check": {
-    "verdict": "minor_issues",
-    "summary": "The rewrite changed the specific legal action from siding against Democrats to dismissing the lawsuit entirely.",
-    "issues": [
-     {
-      "kind": "altered",
-      "original": "A federal judge has sided against Democrats on the federal government’s taxpayer-funded political ads.",
-      "revised": "A federal judge has dismissed a lawsuit brought by Democrats regarding the federal government's taxpayer-funded political advertisements.",
-      "note": "Declining to issue a long-term ban is not the same as dismissing the entire lawsuit."
-     },
-     {
-      "kind": "omitted",
-      "original": "Critics Called Propaganda",
-      "revised": "",
-      "note": "The mention of critics calling the ads propaganda was dropped from the headline."
-     }
-    ]
+    "verdict": "preserved",
+    "summary": "The rewrite successfully preserves all core factual information from the original article, removing only the sensationalized headline framing.",
+    "issues": []
    }
   }
  ]
