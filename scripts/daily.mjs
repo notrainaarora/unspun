@@ -199,6 +199,30 @@ async function pickStories(items) {
   return (r.picks || []).filter((p) => Number.isInteger(p.index) && items[p.index]);
 }
 
+// Used when the AI is unavailable: a simple keyword guess at the topic.
+const TOPIC_WORDS = [
+  ["Economy", /econom|inflation|price|jobs?\b|wage|tariff|trade|market|budget|deficit|debt|spending|tax/i],
+  ["Immigration", /immigra|border|migrant|deport|asylum|ice\b/i],
+  ["Health", /health|medicaid|medicare|drug|hospital|vaccine|obamacare|aca\b|insurance/i],
+  ["Courts", /court|judge|justice|ruling|lawsuit|supreme|indict|trial|doj\b/i],
+  ["Elections", /elect|vote|voter|ballot|campaign|midterm|redistrict/i],
+  ["Energy", /energy|oil|gas\b|climate|electric|power grid|emission|drilling/i],
+  ["World", /ukrain|russia|china|israel|gaza|iran|nato|foreign|war\b|venezuela|mexico|canada/i],
+  ["Defense", /defense|military|troops|pentagon|veteran|army|navy/i],
+  ["Education", /school|student|education|college|universit/i],
+  ["Safety", /crime|police|shooting|gun|fentanyl|drug traffick/i],
+  ["Holidays", /thanksgiving|christmas|holiday|black friday/i],
+  ["Weather", /storm|snow|hurricane|weather|flood|wildfire|tornado/i],
+];
+const guessTopic = (t) => (TOPIC_WORDS.find(([, re]) => re.test(t)) || ["Politics"])[0];
+
+function pickWithoutAI(items) {
+  // Newest first, preferring statements whose feed text is already long (likely real arguments, not notices).
+  return items.map((x, index) => ({ index, x }))
+    .sort((a, b) => (b.x.body.length >= 400) - (a.x.body.length >= 400) || (b.x.when || 0) - (a.x.when || 0))
+    .slice(0, HOW_MANY + 10).map(({ index, x }) => ({ index, topic: guessTopic(x.title + " " + x.body.slice(0, 300)) }));
+}
+
 function balance(picks, items) {
   // Sides take turns (a, c, a, c...), no more than 2 per source. Extra picks stay at the end as backups.
   const sides = { a: [], c: [] }, perSource = {}, seen = new Set();
@@ -342,6 +366,35 @@ async function newsItems() {
     .filter((x) => { const k = x.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 
+// Used when the AI is unavailable: group headlines that share at least two uncommon words.
+const STOP = new Set("about after again against amid among another around because before being between could during every first from have here into just last like more most much news over said says some still than that their them then there these they this those through under until very what when where which while will with would year years your report reports video watch live update updates first-ever".split(" "));
+function words(t) {
+  return new Set(t.toLowerCase().replace(/[’']s\b/g, "").match(/[a-z][a-z-]{3,}/g)?.filter((w) => !STOP.has(w)).map((w) => w.replace(/(ies)$/, "y").replace(/s$/, "")) || []);
+}
+function clusterWithoutAI(items) {
+  const W = items.map((x) => words(x.title));
+  const df = {}; W.forEach((ws) => ws.forEach((w) => (df[w] = (df[w] || 0) + 1)));
+  const rare = (w) => df[w] <= Math.max(8, items.length * 0.2); // skip words that appear in a big share of all headlines
+  const groups = [], used = new Set();
+  const order = items.map((_, i) => i);
+  for (const i of order) {
+    if (used.has(i)) continue;
+    const g = [i];
+    for (const j of order) {
+      if (j === i || used.has(j) || g.some((k) => items[k].outlet === items[j].outlet)) continue;
+      const shared = [...W[i]].filter((w) => W[j].has(w) && rare(w));
+      if (shared.length >= 2) g.push(j);
+    }
+    if (new Set(g.map((k) => items[k].outlet)).size >= 3) { g.forEach((k) => used.add(k)); groups.push(g); }
+  }
+  const leanCount = (g) => new Set(g.map((k) => items[k].lean)).size;
+  groups.sort((a, b) => leanCount(b) - leanCount(a) || b.length - a.length);
+  return groups.slice(0, TOP_MAX + 2).map((g) => {
+    const center = g.find((k) => items[k].lean === "C") ?? g[0];
+    return { topic: guessTopic(g.map((k) => items[k].title).join(" ")), members: g, headline: items[center].title, summary: "", fromOutlet: items[center].outlet };
+  });
+}
+
 export async function topStories() {
   let items = await newsItems();
   // Keep the list a manageable size while giving every outlet a fair share.
@@ -352,13 +405,16 @@ export async function topStories() {
   if (items.length < 30) throw new Error("Not enough news headlines today.");
 
   const list = items.map((x, i) => i + ". [" + x.outlet + "] " + x.title + (x.body ? " | " + x.body.slice(0, 110).replace(/\s+/g, " ") : "")).join("\n");
+  let c;
+  try {
   await pace();
-  const c = await callModel({
+  c = await callModel({
     system: PRINCIPLES, schema: clusterSchema,
     user: "These are today's headlines from news outlets across the political spectrum. Find the " + (TOP_MAX + 2) + " biggest news events that at least 3 different outlets covered. " +
       "Prefer events covered by outlets on different sides, and include a mix of topics (politics, world, economy, and big general news such as holidays, weather or major incidents). " +
       "For each event list the headlines about that exact event (one per outlet), then write a neutral headline and a two-sentence neutral summary in your own words.\n\nHeadlines:\n" + list,
   });
+  } catch (e) { console.log("AI grouping failed, grouping by shared words instead:", e.message); c = { stories: clusterWithoutAI(items), noAI: true }; }
   let stories = (c.stories || []).map((st) => {
     const seenOutlet = new Set();
     const valid = (st.members || []).filter((i) => Number.isInteger(i) && items[i] && !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
@@ -369,16 +425,20 @@ export async function topStories() {
     return { ...st, members };
   }).filter((st) => st.members.length >= 3 && st.headline).slice(0, TOP_MAX);
   if (stories.length < 3) throw new Error("Couldn't group enough stories today.");
+  stories.noAI = !!c.noAI;
 
   const hl = [];
   stories.forEach((st, k) => st.members.forEach((i, j) => hl.push({ id: k + "-" + j, k, i })));
+  let f = { headlines: [], stories: [] };
+  if (!stories.noAI) try {
   await pace();
-  const f = await callModel({
+  f = await callModel({
     system: PRINCIPLES, schema: framingSchema,
     user: "Below are headlines grouped by news event, each labeled with its outlet and that outlet's AllSides lean. For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly. Many headlines are plain; give those an empty list. " +
       "Then, for each event, write one or two sentences on how the framing differs across the left-, center- and right-leaning headlines.\n\n" +
       stories.map((st, k) => "Event " + k + ": " + st.headline + "\n" + st.members.map((i, j) => "  id " + k + "-" + j + " [" + items[i].outlet + ", " + items[i].rating + "] " + items[i].title).join("\n")).join("\n\n"),
   });
+  } catch (e) { console.log("AI framing failed, saving stories without highlights:", e.message); }
   const flagsById = {}, compareByK = {};
   (f.headlines || []).forEach((h) => flagsById[h.id] = h.flags || []);
   (f.stories || []).forEach((s2) => compareByK[s2.k] = s2.compare || "");
@@ -391,7 +451,7 @@ export async function topStories() {
     });
     const cov = { L: 0, C: 0, R: 0 }; its.forEach((x) => cov[x.lean]++);
     const blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null; // which side barely covered it
-    return { id: "n" + k + "-" + Date.now().toString(36), topic: st.topic || "News", headline: st.headline, summary: st.summary, compare: compareByK[k] || "", coverage: cov, blindspot, items: its };
+    return { id: "n" + k + "-" + Date.now().toString(36), topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", compare: compareByK[k] || "", coverage: cov, blindspot, items: its };
   });
 }
 
@@ -408,7 +468,13 @@ export async function main() {
 
   const items = (await candidates(SOURCES)).filter((x) => !usedUrls.has(x.url)).slice(0, 150);
   console.log("candidates", items.length, "| a:", items.filter((x) => x.side === "a").length, "| c:", items.filter((x) => x.side === "c").length);
-  const picks = items.length >= 4 ? balance(await pickStories(items), items) : [];
+  let aiDown = false;
+  let picked = [];
+  if (items.length >= 4) {
+    try { picked = await pickStories(items); }
+    catch (e) { console.log("AI pick failed, picking without AI:", e.message); aiDown = /used up/i.test(e.message); picked = pickWithoutAI(items); }
+  }
+  const picks = picked.length ? balance(picked, items) : [];
   const stories = [], perSide = {};
   for (const p of picks) {
     if (stories.length >= HOW_MANY) break;
@@ -418,21 +484,27 @@ export async function main() {
     const body = await fullText(it);
     if (body.length < MIN_CHARS || body.length > MAX_CHARS) { console.log("skipping (length " + body.length + "):", it.title); continue; }
     const article = it.title + "\n\n" + body;
-    try {
-      const analysis = await callApi(analyzeHandler, { article });
-      if (!analysis.flags.length) { console.log("no spin found, skipping:", it.title); continue; }
-      const rewrite = await callApi(rewriteHandler, { article, flags: analysis.flags });
-      const revised = (rewrite.headline ? rewrite.headline + "\n\n" : "") + rewrite.body;
-      const check = await callApi(checkHandler, { article, revised });
-      stories.push({
-        id: "s" + stories.length + "-" + (it.when || Date.now()),
-        topic: p.topic || "Politics", outlet: it.source, side: it.side, url: it.url,
-        when: DAY[new Date(it.when || Date.now()).getDay()],
-        article, analysis, rewrite, check,
-      });
-      perSide[it.side] = (perSide[it.side] || 0) + 1;
-      console.log("done:", it.side, "|", it.source, "|", it.title, "|", body.length, "chars |", analysis.flags.length, "flags");
-    } catch (e) { console.log("story failed:", it.title, e.message); if (/used up/i.test(e.message)) break; }
+    // The full statement is always saved. The AI analysis is added when the free quota allows;
+    // if it doesn't, the site analyzes the statement when a reader opens it.
+    let analysis = null, rewrite = null;
+    if (!aiDown) {
+      try {
+        analysis = await callApi(analyzeHandler, { article });
+        if (!analysis.flags.length) { console.log("no spin found, skipping:", it.title); continue; }
+        rewrite = await callApi(rewriteHandler, { article, flags: analysis.flags });
+      } catch (e) {
+        console.log("analysis failed, saving the full text without it:", it.title, e.message);
+        if (/used up/i.test(e.message)) aiDown = true;
+      }
+    }
+    stories.push({
+      id: "s" + stories.length + "-" + (it.when || Date.now()),
+      topic: p.topic || guessTopic(it.title), outlet: it.source, side: it.side, url: it.url,
+      when: DAY[new Date(it.when || Date.now()).getDay()], date: it.when || Date.now(),
+      article, analysis, rewrite, check: null,
+    });
+    perSide[it.side] = (perSide[it.side] || 0) + 1;
+    console.log("done:", it.side, "|", it.source, "|", it.title, "|", body.length, "chars |", analysis ? analysis.flags.length + " flags" : "no analysis yet");
   }
   const today = new Date().toISOString().slice(0, 10);
   const okStories = stories.length >= 3;
