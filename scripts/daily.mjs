@@ -347,7 +347,11 @@ const framingSchema = {
       items: { type: "object", properties: {
         k: { type: "integer" },
         compare: { type: "string", description: "One or two sentences on how the framing differs between the left-, center- and right-leaning headlines. Name outlets, describe word choices, stay neutral." },
-      }, required: ["k", "compare"] },
+        story: { type: "array", items: { type: "string" }, description: "The full story in 4 to 6 short paragraphs, in your own neutral words, using only facts found in the reports given. Say who reported each claim (e.g. 'NPR reported'). Include who, what, when, where, numbers and any official responses that appear in the reports. Never add facts that are not in the reports, and never copy a sentence from them." },
+        left: { type: "string", description: "One sentence on what left-leaning outlets focus on in this story, or an empty string if none covered it." },
+        center: { type: "string", description: "One sentence on what center outlets focus on, or an empty string if none covered it." },
+        right: { type: "string", description: "One sentence on what right-leaning outlets focus on, or an empty string if none covered it." },
+      }, required: ["k", "compare", "story", "left", "center", "right"] },
     },
   },
   required: ["headlines", "stories"],
@@ -395,6 +399,15 @@ function clusterWithoutAI(items) {
   });
 }
 
+// The outlet's own short summary from its feed, cut at a sentence end: a brief excerpt shown with a link to the full article.
+function excerpt(body, title) {
+  let t = (body || "").replace(/\s+/g, " ").trim();
+  if (!t || t.toLowerCase().startsWith(title.toLowerCase().slice(0, 40))) t = t.slice(title.length).trim();
+  if (t.length <= 300) return t;
+  const cut = t.slice(0, 300), end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  return end > 120 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, "") + "…";
+}
+
 export async function topStories() {
   let items = await newsItems();
   // Keep the list a manageable size while giving every outlet a fair share.
@@ -435,23 +448,26 @@ export async function topStories() {
   f = await callModel({
     system: PRINCIPLES, schema: framingSchema,
     user: "Below are headlines grouped by news event, each labeled with its outlet and that outlet's AllSides lean. For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly. Many headlines are plain; give those an empty list. " +
-      "Then, for each event, write one or two sentences on how the framing differs across the left-, center- and right-leaning headlines.\n\n" +
-      stories.map((st, k) => "Event " + k + ": " + st.headline + "\n" + st.members.map((i, j) => "  id " + k + "-" + j + " [" + items[i].outlet + ", " + items[i].rating + "] " + items[i].title).join("\n")).join("\n\n"),
+      "Then, for each event: write one or two sentences on how the framing differs across the left-, center- and right-leaning headlines; write the full story in 4 to 6 short neutral paragraphs from the reports (facts only, credited to the outlet that reported them, nothing that the reports don't say); and say in one sentence each what left, center and right outlets focus on.\n\n" +
+      stories.map((st, k) => "Event " + k + ": " + st.headline + "\n" + st.members.map((i, j) => "  id " + k + "-" + j + " [" + items[i].outlet + ", " + items[i].rating + "] " + items[i].title + (items[i].body ? "\n     Report: " + items[i].body.slice(0, 700).replace(/\s+/g, " ") : "")).join("\n")).join("\n\n"),
   });
   } catch (e) { console.log("AI framing failed, saving stories without highlights:", e.message); }
-  const flagsById = {}, compareByK = {};
+  const flagsById = {}, compareByK = {}, extraByK = {};
   (f.headlines || []).forEach((h) => flagsById[h.id] = h.flags || []);
-  (f.stories || []).forEach((s2) => compareByK[s2.k] = s2.compare || "");
+  (f.stories || []).forEach((s2) => { compareByK[s2.k] = s2.compare || ""; extraByK[s2.k] = s2; });
 
   return stories.map((st, k) => {
     const its = st.members.map((i, j) => {
       const x = items[i];
       const flags = (flagsById[k + "-" + j] || []).filter((fl) => fl.quote && x.title.includes(fl.quote)).slice(0, 4);
-      return { outlet: x.outlet, rating: x.rating, lean: x.lean, title: x.title, url: x.url, when: x.when, flags };
+      return { outlet: x.outlet, rating: x.rating, lean: x.lean, title: x.title, url: x.url, when: x.when, flags, desc: excerpt(x.body, x.title) };
     });
     const cov = { L: 0, C: 0, R: 0 }; its.forEach((x) => cov[x.lean]++);
     const blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null; // which side barely covered it
-    return { id: "n" + k + "-" + Date.now().toString(36), topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", compare: compareByK[k] || "", coverage: cov, blindspot, items: its };
+    const ex = extraByK[k] || {};
+    const story = (ex.story || []).map((p) => String(p).trim()).filter(Boolean).slice(0, 8);
+    const sides = { L: cov.L ? ex.left || "" : "", C: cov.C ? ex.center || "" : "", R: cov.R ? ex.right || "" : "" };
+    return { id: "n" + k + "-" + Date.now().toString(36), topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", story, sides, compare: compareByK[k] || "", coverage: cov, blindspot, items: its };
   });
 }
 
@@ -463,8 +479,15 @@ export async function main() {
   const usedUrls = new Set(used.map((u) => u.url));
 
   let top = null;
-  try { top = await topStories(); console.log("top stories:", top.map((t) => t.headline + " (" + t.items.length + ")").join(" | ")); }
+  try { top = await topStories(); console.log("top stories:", top.map((t) => t.headline + " (" + t.items.length + ", " + t.story.length + " paragraphs)").join(" | ")); }
   catch (e) { console.log("top stories failed, keeping yesterday's:", e.message); }
+  if (process.argv.includes("--top-only")) {
+    // Refresh only the top stories (two AI calls) and keep today's statements as they are.
+    if (!top) throw new Error("Top stories failed; nothing changed.");
+    fs.writeFileSync(OUT, JSON.stringify({ ...prev, updated: new Date().toISOString(), top, topUpdated: new Date().toISOString() }, null, 1));
+    console.log("wrote", OUT, top.length, "top stories (statements unchanged)");
+    return;
+  }
 
   const items = (await candidates(SOURCES)).filter((x) => !usedUrls.has(x.url)).slice(0, 150);
   console.log("candidates", items.length, "| a:", items.filter((x) => x.side === "a").length, "| c:", items.filter((x) => x.side === "c").length);
