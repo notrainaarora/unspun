@@ -16,7 +16,10 @@ const toast = (msg) => { const t = $("#toast"); t.textContent = msg; t.classList
 const initials = (s) => s.replace(/^The /, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 3).toUpperCase();
 
 /* Outlets we read, with AllSides Media Bias Ratings (allsides.com/media-bias). */
-const OUTLETS = [["NPR","Lean Left"],["The New York Times","Lean Left"],["The Washington Post","Lean Left"],["CBS News","Lean Left"],["NBC News","Lean Left"],["ABC News","Lean Left"],["Politico","Lean Left"],["Axios","Lean Left"],["Time","Lean Left"],["The Guardian","Left"],["Vox","Left"],["The Atlantic","Left"],["The Hill","Center"],["BBC News","Center"],["Newsweek","Center"],["Bloomberg","Center"],["NewsNation","Center"],["Christian Science Monitor","Center"],["Washington Examiner","Lean Right"],["The Washington Times","Lean Right"],["The Daily Caller","Lean Right"],["Reason","Lean Right"],["Fox News","Right"],["New York Post","Right"],["Breitbart","Right"],["Newsmax","Right"],["National Review","Right"],["The Daily Wire","Right"],["The Federalist","Right"],["Washington Free Beacon","Right"]];
+// Each outlet's side is the average of three independent bias ratings: [AllSides, Ad Fontes Media, Media Bias/Fact Check] (null = not listed).
+const OUTLETS = [["NPR","Lean Left",["Lean Left","Center","Lean Left"]],["The New York Times","Lean Left",["Lean Left",null,null]],["The Washington Post","Lean Left",["Lean Left","Lean Left","Lean Left"]],["NBC News","Lean Left",["Lean Left","Center","Lean Left"]],["ABC News","Lean Left",["Lean Left",null,null]],["Politico","Lean Left",["Lean Left","Lean Left","Lean Left"]],["Axios","Lean Left",["Lean Left","Center","Lean Left"]],["Time","Lean Left",["Lean Left","Lean Left","Lean Left"]],["The Guardian","Left",["Left",null,null]],["Vox","Left",["Left","Lean Left","Left"]],["The Atlantic","Left",["Left",null,null]],["CBS News","Center",["Lean Left","Center","Lean Right"]],["The Hill","Center",["Center","Center","Center"]],["BBC News","Center",["Center",null,null]],["Newsweek","Center",["Center","Center","Lean Right"]],["Bloomberg","Center",["Center","Center","Lean Left"]],["NewsNation","Center",["Center",null,null]],["Christian Science Monitor","Center",["Center","Center","Center"]],["Reason","Center",["Center","Center","Lean Right"]],["Washington Examiner","Lean Right",["Lean Right","Lean Right","Lean Right"]],["The Washington Times","Lean Right",["Lean Right","Lean Right","Lean Right"]],["New York Post","Lean Right",["Right","Lean Right","Lean Right"]],["The Daily Caller","Lean Right",["Lean Right","Lean Right","Right"]],["Fox News","Right",["Right",null,null]],["Breitbart","Right",["Right","Right","Far Right"]],["Newsmax","Right",["Lean Right","Right","Right"]],["National Review","Right",["Right","Lean Right","Right"]],["The Daily Wire","Right",["Right","Right","Right"]],["The Federalist","Right",["Right","Right","Right"]],["Washington Free Beacon","Right",["Right","Right","Right"]]];
+const RATERS = ["AllSides", "Ad Fontes Media", "Media Bias/Fact Check"];
+const ratingOf = (x) => { const o = OUTLETS.find((r) => r[0] === x.outlet); return { avg: (o && o[1]) || x.rating, raters: x.raters || (o && o[2]) || [x.rating, null, null] }; };
 const leanOf = (rating) => /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C";
 
 /* ---------- reading history (this browser only) for My news bias ---------- */
@@ -128,6 +131,11 @@ function sideBlock(n, k, opts = {}){
   const sd = n.sides && n.sides[k];
   if (!sd) return "";
   if (typeof sd === "string") return `<p class="sidesum">${esc(sd)}</p>`;
+  if (sd.summary) { // what this side's outlets reported, plus the words they used
+    const ph = ((n.comparison && n.comparison.phrases) || []).filter((p) => p.side === k);
+    return `<div class="sidex ${k}">${sd.summary.length ? `<ul class="sx-sum">${sd.summary.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+      ${ph.length && !opts.short ? `<p class="sx-ph"><b>Words ${LEAN[k].name.toLowerCase()}-rated outlets used</b>${ph.map((p) => `<span class="phr"><q>${esc(p.text)}</q> ${esc(p.outlet)}</span>`).join("")}</p>` : ""}</div>`;
+  }
   const ev = (sd.evidence || []).slice(0, opts.max || 4);
   const rated = n.items.filter((x) => x.lean === k).map((x) => `${esc(x.outlet)} (${esc(x.rating)})`);
   return `<div class="sidex ${k}">${sd.angle ? `<p class="sx-angle"><span class="sx-slant ${esc(sd.slant)}">${SLANT[sd.slant] || "Slant"}</span>${esc(sd.angle)}</p>` : ""}
@@ -135,10 +143,31 @@ function sideBlock(n, k, opts = {}){
     ${sd.missing && !opts.short ? `<p class="sx-miss"><b>What it leaves out</b>${esc(sd.missing)}</p>` : ""}
     ${!opts.short && rated.length ? `<p class="sx-why">Why these count as ${LEAN[k].name.toLowerCase()}: AllSides rates ${[...new Set(rated)].join(", ")} from each outlet's overall coverage, not from this one article. The points above are what shows up in this story.</p>` : ""}</div>`;
 }
+// Ground News-style comparison: what every side agrees on, what each side stresses (with the words it used), and the real divide.
+function comparisonBlock(n){
+  const c = n.comparison;
+  if (!c) return n.compare ? `<div class="cmp"><b>How each side framed it</b>${esc(n.compare)}</div>` : "";
+  const ph = (k) => (c.phrases || []).filter((p) => p.side === k).map((p) => `<span class="phr"><q>${esc(p.text)}</q> ${esc(p.outlet)}</span>`).join("");
+  const row = (k) => n.sides && n.sides[k] && n.sides[k].emphasis ? `<div class="bc-row ${k}"><b>${LEAN[k].name}-rated coverage</b><p>${esc(n.sides[k].emphasis)}</p>${ph(k) ? `<div class="bc-ph">${ph(k)}</div>` : ""}</div>` : "";
+  return `<section class="bcomp"><h2>Bias comparison</h2>
+    ${c.converge ? `<p class="bc-same">Every side covered this story in much the same way.</p>` : ""}
+    ${c.agree ? `<div class="bc-row"><b>Where they agree</b><p>${esc(c.agree)}</p></div>` : ""}
+    ${["L","C","R"].map(row).join("")}
+    ${c.divide ? `<div class="bc-row bc-divide"><b>The real divide</b><p>${esc(c.divide)}</p></div>` : ""}
+    <p class="fine">Written by Unspun's AI from the outlets' own articles. Quoted words appear in that outlet's headline or article. They show how each side told the story; they are not what puts an outlet on a side.</p></section>`;
+}
+// How each outlet was put on a side: its media bias rating, averaged across three independent raters.
+function sortPanel(n){
+  const outlets = [...new Map(n.items.map((x) => [x.outlet, x])).values()];
+  return `<section class="card panel sortp"><h3>How these sources were sorted</h3>
+    <p class="muted small">An outlet's side comes from its media bias rating, the average of three independent raters. It never comes from the words in one article.</p>
+    ${["L","C","R"].map((k) => { const os = outlets.filter((x) => x.lean === k); return os.length ? `<div class="sp-grp ${k}"><span class="bf-lab">${LEAN[k].name}</span>${os.map((x) => { const r = ratingOf(x); return `<div class="sp-o"><b>${esc(x.outlet)}</b><span class="rate ${k}">${esc(r.avg)}</span><small>${r.raters.map((v, i) => v ? `${RATERS[i]}: ${esc(v)}` : "").filter(Boolean).join(" · ")}</small></div>`; }).join("")}</div>` : ""; }).join("")}
+    <a class="more" href="#method">How the ratings work →</a></section>`;
+}
 function sidePane(n, k){
   const its = n.items.filter((x) => x.lean === k);
   if (!its.length) return `<p class="empty">No ${LEAN[k].name.toLowerCase()}-leaning outlet we read covered this.</p>`;
-  return sideBlock(n, k) + its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
+  return sideBlock(n, k) + `<p class="sx-hl">Headlines from ${LEAN[k].name.toLowerCase()}-rated outlets</p>` + its.slice(0, 3).map((x) => `<div class="sp-h"><small>${esc(x.outlet)} · ${esc(x.rating)}</small><p>${markTitle(x.title, x.flags)}</p></div>`).join("") + (its.length > 3 ? `<small class="muted">+${its.length - 3} more ${LEAN[k].name.toLowerCase()} headlines</small>` : "");
 }
 function wireSideTabs(root = main){
   $$(".sidetabs", root).forEach((box) => {
@@ -302,7 +331,7 @@ ROUTE.news = (id) => {
       <h1>${esc(n.headline)}</h1>
       ${n.summary ? `<p class="sum">${esc(n.summary)}</p>` : n.headlineFrom ? `<p class="sum muted">Headline as written by ${esc(n.headlineFrom)}, a center-rated outlet.</p>` : ""}
       ${sideTabs(n)}
-      ${n.compare ? `<div class="cmp"><b>How each side framed it</b>${esc(n.compare)}</div>` : ""}
+      ${comparisonBlock(n)}
       ${fullStory(n)}
       <div class="acts"><button class="btn ghost" id="nShare">${ico("share")}Share card</button><button class="btn ghost" id="nCopy">${ico("link")}Copy link</button></div>
       <div class="srchead"><h2>${t} Articles</h2><div class="pills filter" id="sf"><button class="on" data-k="">All <span>${t}</span></button>${["L","C","R"].map((k) => `<button data-k="${k}" class="${k}">${LEAN[k].name} <span>${n.coverage[k]}</span></button>`).join("")}</div></div>
@@ -313,6 +342,7 @@ ROUTE.news = (id) => {
       <section class="card panel"><h3>Coverage details</h3><dl><dt>Total news sources</dt><dd>${t}</dd><dt>Leaning left</dt><dd class="L">${n.coverage.L}</dd><dt>Leaning right</dt><dd class="R">${n.coverage.R}</dd><dt>Center</dt><dd>${n.coverage.C}</dd>${newest ? `<dt>Last updated</dt><dd>${ago(newest)}</dd>` : ""}<dt>Bias distribution</dt><dd>${(() => { const k = ["L","C","R"].sort((a, b) => n.coverage[b] - n.coverage[a])[0]; return pct(n.coverage[k], t) + "% " + LEAN[k].name; })()}</dd></dl></section>
       <section class="card panel"><h3>Bias distribution</h3>${covBar(n.coverage, { labels:true })}<div class="logos">${["L","C","R"].map((k) => `<div class="lcol ${k}">${srcs(k).map((x) => `<span class="lchip" title="${esc(x.outlet)} · ${esc(x.rating)}">${esc(initials(x.outlet))}</span>`).join("")}</div>`).join("")}</div>
         ${first && first.when ? `<p class="muted small"><b>${esc(first.outlet)}</b> had the earliest headline we saw, ${ago(first.when)}.</p>` : ""}</section>
+      ${sortPanel(n)}
       ${n.blindspot ? `<section class="card panel blindp"><h3>Blindspot</h3><p>No ${n.blindspot === "L" ? "left" : "right"}-leaning outlet we read covered this story. Readers who stick to ${n.blindspot === "L" ? "left" : "right"}-leaning news may not have seen it.</p></section>` : ""}
       ${related.length ? `<section class="card panel"><h3>More stories like this</h3>${related.map((x) => storyRow(x)).join("")}</section>` : ""}
       ${relStm.length ? `<section class="card panel"><h3>Read in full: ${esc(n.topic)}</h3>${relStm.map((p) => `<a class="mini-stm" href="${stmHref(p)}">${partyDot(p)}<span><b>${esc(stmTitle(p))}</b><small>${esc(p.outlet)} · ${mins(p)} min read</small></span></a>`).join("")}</section>` : ""}
@@ -416,8 +446,8 @@ ROUTE.mybias = () => {
 ROUTE.sources = () => {
   const cnt = {}; FEED.top.forEach((n) => n.items.forEach((x) => cnt[x.outlet] = (cnt[x.outlet] || 0) + 1));
   const stmSrc = {}; FEED.stm.forEach((p) => stmSrc[p.outlet] = sideOf(p));
-  main.innerHTML = `<div class="page">${sectionHead("Sources & ratings", "Unspun doesn't rate outlets itself. Each outlet's lean comes from AllSides Media Bias Ratings, which rate the outlet as a whole, not each article.")}
-    <div class="srcgrid">${["L","C","R"].map((k) => `<section class="card panel"><h3 class="${k}">${LEAN[k].name}</h3>${OUTLETS.filter((o) => leanOf(o[1]) === k).map(([o, rt]) => `<div class="orow">${outletChip(o, k)}<span class="rate ${k}">${rt}</span><small class="muted">${cnt[o] ? cnt[o] + " today" : ""}</small></div>`).join("")}</section>`).join("")}</div>
+  main.innerHTML = `<div class="page">${sectionHead("Sources & ratings", "Unspun doesn't rate outlets itself. Each outlet's side is the average of three independent media bias ratings (AllSides, Ad Fontes Media and Media Bias/Fact Check), the same method Ground News uses. The ratings judge each outlet's coverage as a whole, never one article.")}
+    <div class="srcgrid">${["L","C","R"].map((k) => `<section class="card panel"><h3 class="${k}">${LEAN[k].name}</h3>${OUTLETS.filter((o) => leanOf(o[1]) === k).map(([o, rt, rs]) => `<div class="orow">${outletChip(o, k)}<span class="rate ${k}">${rt}</span><small class="muted">${cnt[o] ? cnt[o] + " today" : ""}</small><small class="raters">${(rs || []).map((v, i) => v ? `${RATERS[i]}: ${v}` : "").filter(Boolean).join(" · ")}</small></div>`).join("")}</section>`).join("")}</div>
     ${Object.keys(stmSrc).length ? `<h3 class="subh">Statement sources today</h3><div class="pills">${Object.entries(stmSrc).map(([o, s]) => `<span class="pill"><i class="dot" style="background:${s === "a" ? "var(--L)" : s === "c" ? "var(--R)" : "var(--C)"}"></i>${esc(o)}</span>`).join("")}</div>` : ""}
     <p class="fine">Statements come from press releases by Democratic and Republican offices in Congress and the White House, split evenly between the two sides each day.</p></div>`;
 };
@@ -496,7 +526,7 @@ ROUTE.method = () => {
   main.innerHTML = `<div class="page narrow meth"><h1>How it works.</h1>
     <p>Spin rarely means false facts. It hides in verbs, adjectives and emphasis. Unspun highlights those choices, explains each one, then writes a clean copy that keeps every fact, number, name and quote. A second pass checks nothing was lost.</p>
     <div class="tgrid">${Object.values(TYPES).map((t) => `<div class="card"><b style="color:${t.c}">${t.label}</b> ${t.blurb}</div>`).join("")}</div>
-    <p><b>Top stories.</b> Each morning Unspun reads headlines from ${OUTLETS.length} outlets across the spectrum and groups the ones about the same event. Each outlet's lean comes from AllSides Media Bias Ratings. Blue is left, grey is center, red is right. A Blindspot means one side barely covered the story.</p>
+    <p><b>Top stories.</b> Each morning Unspun reads headlines from ${OUTLETS.length} outlets across the spectrum and groups the ones about the same event. Each outlet's side comes from its media bias rating: the average of three independent raters (AllSides, Ad Fontes Media and Media Bias/Fact Check), the same method Ground News uses. The side never comes from the words in one article. Blue is left, grey is center, red is right. A Blindspot means one side barely covered the story.</p>
     <p><b>Read in full.</b> Press releases from the White House and both parties in Congress, split evenly between the two sides. Federal officials' statements are US government works with no copyright, so we can show them in full.</p>
     <p><b>My news bias.</b> Unspun counts the sources you open on this device and shows the left, center and right mix. It never leaves your browser.</p>
     <p>Strong words aren't always spin. When the facts are grim, plain words can be the accurate ones. Unspun flags wording that judges for you; it doesn't ask everything to sound mild. AI has biases too, so read both versions and decide for yourself.</p>
@@ -534,7 +564,7 @@ async function shareCard(o){
 /* ---------- what a version's own layout can use ---------- */
 const U = { FEED, LEAN, PARTY, OUTLETS, BASE, DESIGNS, V, main, pct, enc, ago, esc, initials, leanOf, ico, toast, covBar, covLine, blindTag, markTitle, mostLoaded, flagCount, pickSide,
   newsHref, stmHref, head, stmTitle, words, mins, partyDot, outletChip, storyRow, storyCard, blindCard, stmCard, leadStory, sideTabs, sidePane, wireSideTabs, briefCard,
-  myBiasMini, topicCounts, sectionHead, ALLN, sideBlock, SLANT, KIND, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf, fullStory };
+  myBiasMini, topicCounts, sectionHead, ALLN, sideBlock, SLANT, KIND, comparisonBlock, sortPanel, ratingOf, RATERS, emptyTop, reads, logRead, copyLink, shareCard, ROUTE, show, TYPES, sideOf, fullStory };
 window.UNSPUN = U;
 if (SKIN.news) { const base = ROUTE.news; ROUTE.news = (id) => SKIN.news(U, id, base); }
 
@@ -543,6 +573,12 @@ function useFeed(d){
   FEED.updated = d.updated; FEED.topUpdated = d.topUpdated;
   if (Array.isArray(d.top)) FEED.top = d.top.filter((n) => n && n.items && n.items.length >= 3);
   if (Array.isArray(d.archive)) FEED.archive = d.archive.filter((n) => n && n.items && n.items.length >= 3);
+  // Re-sort every outlet by its current averaged rating, so older saved stories match the Sources page.
+  FEED.top.concat(FEED.archive).forEach((n) => {
+    n.items.forEach((x) => { const o = OUTLETS.find((r) => r[0] === x.outlet); if (o) { x.rating = o[1]; x.raters = o[2]; x.lean = leanOf(o[1]); } });
+    const cov = { L:0, C:0, R:0 }; n.items.forEach((x) => cov[x.lean]++); n.coverage = cov;
+    n.blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null;
+  });
   if (Array.isArray(d.stories) && d.stories.length >= 3) {
     FEED.live = true; FEED.kind = d.kind || "";
     // Alternate sides, and switch which side goes first each day so neither party always leads.
