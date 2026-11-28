@@ -317,6 +317,8 @@ const RATINGS = {
   "Hot Air": ["Lean Right", "Right", "Right"], "PJ Media": ["Right", "Far Right", "Far Right"], "RedState": ["Right", "Far Right", "Right"], "The American Spectator": ["Right", "Far Right", "Right"],
   "The Blaze": ["Right", "Right", "Right"], "The Daily Signal": ["Right", "Right", "Right"], "The Western Journal": ["Right", "Right", "Right"], "Townhall": ["Right", "Right", "Right"],
   "The Post Millennial": ["Right", "Lean Right", "Right"], "The New York Sun": ["Right", "Lean Right", "Right"],
+  // Big outlets that show up in search results. AP, Reuters and the WSJ: AllSides ratings (Nov 2026); CNN: all three raters, from Ground News.
+  "Associated Press": ["Lean Left", null, null], "Reuters": ["Center", null, null], "The Wall Street Journal": ["Center", null, null], "CNN": ["Lean Left", "Lean Left", "Lean Left"],
 };
 const SCALE = ["Far Left", "Left", "Lean Left", "Center", "Lean Right", "Right", "Far Right"];
 function averageRating(list) {
@@ -641,19 +643,27 @@ const SOURCE_ALIASES = { "nyt": "The New York Times", "new york times": "The New
   "csmonitor": "Christian Science Monitor", "christian science monitor": "Christian Science Monitor", "latimes": "Los Angeles Times", "la times": "Los Angeles Times", "chicago sun times": "Chicago Sun-Times",
   "seattle times": "The Seattle Times", "usa today": "USA Today", "huffington post": "HuffPost", "huffpost": "HuffPost", "abc news": "ABC News", "nbc news": "NBC News", "cbs news": "CBS News",
   "democracy now": "Democracy Now!", "redstate": "RedState", "red state": "RedState", "pjmedia": "PJ Media", "hotair": "Hot Air", "newsnation": "NewsNation", "newsnationnow": "NewsNation",
-  "straight arrow news": "Straight Arrow News", "san": "Straight Arrow News", "fox business": "Fox Business", "foxbusiness": "Fox Business", "business insider": "Business Insider", "bloomberg": "Bloomberg" };
+  "straight arrow news": "Straight Arrow News", "san": "Straight Arrow News", "fox business": "Fox Business", "foxbusiness": "Fox Business", "business insider": "Business Insider", "bloomberg": "Bloomberg",
+  "associated press": "Associated Press", "ap": "Associated Press", "ap news": "Associated Press", "apnews": "Associated Press", "reuters": "Reuters", "wall street journal": "The Wall Street Journal",
+  "wsj": "The Wall Street Journal", "cnn": "CNN", "cnn international": "CNN" };
 const SOURCE_MAP = (() => { const m = {}; Object.keys(RATINGS).forEach((o) => { m[normName(o)] = o; }); for (const [k, v] of Object.entries(SOURCE_ALIASES)) if (RATINGS[v]) m[normName(k)] = v; return m; })();
+const GN = { searches: 0, failed: 0, results: 0, rated: 0, unrated: {} };
 async function googleNews(query) {
   const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(query + " when:2d") + "&hl=en-US&gl=US&ceid=US:en";
-  let xml; try { xml = await fetchText(url); } catch (e) { return []; }
-  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+  GN.searches++;
+  let xml; try { xml = await fetchText(url); } catch (e) { GN.failed++; if (GN.failed <= 3) console.log("Google News search failed:", e.message); return []; }
+  const found = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)];
+  GN.results += found.length;
+  const out = found.map((m) => {
     const b = m[1], get = (t) => (b.match(new RegExp("<" + t + "[^>]*>([\\s\\S]*?)</" + t + ">")) || [])[1] || "";
-    const outlet = SOURCE_MAP[normName(htmlToText(get("source")))];
-    if (!outlet) return null; // only outlets with a known rating
+    const srcName = htmlToText(get("source")), outlet = SOURCE_MAP[normName(srcName)];
+    if (!outlet) { GN.unrated[srcName] = (GN.unrated[srcName] || 0) + 1; return null; } // only outlets with a known rating
     const raters = RATINGS[outlet], rating = averageRating(raters);
     const title = htmlToText(get("title")).replace(/\s+-\s+[^-]{2,60}$/, "").trim();
     return title ? { title, url: htmlToText(get("link")), when: Date.parse(get("pubDate")) || null, body: "", outlet, rating, raters, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", via: "google" } : null;
   }).filter(Boolean);
+  GN.rated += out.length;
+  return out;
 }
 const TOPIC_QUERIES = { Politics: "Congress OR Senate OR \"White House\" OR governor", World: "international OR Ukraine OR Gaza OR China OR Europe", Economy: "economy OR inflation OR jobs OR \"stock market\" OR tariffs",
   Courts: "judge OR court OR ruling OR lawsuit OR \"Supreme Court\"", Defense: "Pentagon OR military OR troops OR defense OR Navy", Weather: "storm OR snow OR weather OR flooding OR hurricane OR wildfire",
@@ -741,6 +751,8 @@ export async function topStories() {
     for (const x of await googleNews(q)) { if (have.has(x.outlet)) continue; have.add(x.outlet); items.push(x); g.members.push(items.length - 1); found++; }
   });
   console.log("Google News event searches added", found, "sources");
+  console.log("Google News totals:", GN.searches, "searches,", GN.failed, "failed,", GN.results, "results,", GN.rated, "from rated outlets | most common unrated sources:",
+    Object.entries(GN.unrated).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => k + " " + v).join(", "));
 
   let stories = groups.map((st) => {
     const seenOutlet = new Set();
