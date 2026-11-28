@@ -52,6 +52,9 @@ a.more,.fine a{color:var(--accent)}
 .bf-side .sidex{margin:4px 0 0}.bf-side .sx-angle{font-size:14px;margin-bottom:8px}.bf-side .sx-slant{display:table;margin:0 0 5px}
 .bf-side .sx-ev{gap:6px;margin:0}.bf-side .sx-ev li{font-size:13px;padding-left:9px}
 .bf-sides{align-items:start}
+.bf-who{display:block;font-size:12px;color:var(--muted);margin:2px 0 6px}.bf-side .phr{display:inline-block;margin:6px 4px 0 0}
+.bf-divide{background:var(--panel2);border-radius:10px;padding:10px 14px;margin:0 0 12px;font:16px/1.5 var(--serif)}.bf-divide b{display:block;font:700 11.5px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:2px}
+.bf-spin-note{display:block;font:12px/1.45 var(--sans);color:var(--muted);margin-top:4px}
 .bf-side,.bf-side p,.bf-side li{color:var(--ink)}.bf-side.L .bf-lab{color:var(--Ltx)}.bf-side.R .bf-lab{color:var(--Rtx)}
 .sidex.L,.sidex.R,.sidex.L p,.sidex.R p,.sidex li{color:var(--ink)}
 .bf-more{margin-top:34px}.bf-topic{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:6px 22px 8px;margin:14px 0}
@@ -78,17 +81,23 @@ window.UNSPUN_SKIN = (() => {
   const spin = (U, n) => {
     const k = U.flagCount(n), ml = U.mostLoaded(n);
     if (!k || !ml) return `<div class="bf-spin calm"><span class="bf-spin-h">Spin check</span> The headlines on this one are mostly plain.</div>`;
-    return `<div class="bf-spin"><span class="bf-spin-h">Spin check · ${k} loaded word${k === 1 ? "" : "s"} in ${n.items.length} headlines</span><p>“${U.markTitle(ml.title, ml.flags)}” <small>${U.esc(ml.outlet)}</small></p></div>`;
+    return `<div class="bf-spin"><span class="bf-spin-h">Spin check · ${k} loaded word${k === 1 ? "" : "s"} in ${n.items.length} headlines</span><p>“${U.markTitle(ml.title, ml.flags)}” <small>${U.esc(ml.outlet)}</small></p><small class="bf-spin-note">Loaded words make a headline push the reader. They don't decide which side an outlet is on; its rating does.</small></div>`;
   };
   const brief = (U, n, i) => {
     const sides = ["L","C","R"].map((k) => { const x = U.pickSide(n, k), txt = n.sides && n.sides[k];
-      const body = !x ? `<p class="muted">Didn't cover it.</p>` : txt && typeof txt === "object" ? U.sideBlock(n, k, { short:true, max:2 }) : txt ? `<p>${U.esc(txt)}</p>` : `<p class="hd">“${U.markTitle(x.title, x.flags)}”<small> ${U.esc(x.outlet)}</small></p>`;
-      return `<div class="bf-side ${k}"><span class="bf-lab">${U.LEAN[k].name}</span>${body}</div>`; }).join("");
+      const ph = ((n.comparison && n.comparison.phrases) || []).filter((p) => p.side === k).slice(0, 2);
+      const who = [...new Set(n.items.filter((i) => i.lean === k).map((i) => i.outlet))];
+      const body = !x ? `<p class="muted">Didn't cover it.</p>`
+        : txt && txt.summary ? `<p>${U.esc(txt.emphasis || txt.summary[0] || "")}</p>${ph.map((p) => `<span class="phr"><q>${U.esc(p.text)}</q> ${U.esc(p.outlet)}</span>`).join("")}`
+        : txt && typeof txt === "object" ? U.sideBlock(n, k, { short:true, max:2 }) : txt ? `<p>${U.esc(txt)}</p>` : `<p class="muted">${U.esc(who.join(", "))} covered it.</p>`;
+      return `<div class="bf-side ${k}"><span class="bf-lab">${U.LEAN[k].name}</span>${x ? `<small class="bf-who">${U.esc(who.slice(0, 3).join(", "))}${who.length > 3 ? ` +${who.length - 3}` : ""}</small>` : ""}${body}</div>`; }).join("");
+    const c = n.comparison;
+    const divide = c && (c.converge || c.divide) ? `<p class="bf-divide">${c.converge ? `<b>Same on every side</b>` : `<b>The real divide</b>`}${U.esc(c.divide || "")}</p>` : "";
     const st = n.story || [];
     const body = st.length ? `<div class="bf-story">${st.slice(0, 2).map((p) => `<p>${U.esc(p)}</p>`).join("")}${st.length > 2 ? `<details><summary>Keep reading</summary>${st.slice(2).map((p) => `<p>${U.esc(p)}</p>`).join("")}</details>` : ""}</div>` : (n.summary ? `<div class="bf-story"><p>${U.esc(n.summary)}</p></div>` : "");
     return `<article class="bf-card"><div class="bf-num">${i + 1}</div><div class="bf-main"><span class="kick">${U.esc(n.topic)} ${oneSided(U, n)}</span>
       <a href="${U.newsHref(n)}"><h2>${U.esc(n.headline)}</h2></a>${counts(U, n.coverage)}
-      <div class="bf-sides">${sides}</div>${spin(U, n)}${body}
+      <div class="bf-sides">${sides}</div>${divide}${spin(U, n)}${body}
       <div class="bf-foot"><span class="bf-src">${names(U, n)}</span><a class="more" href="${U.newsHref(n)}">Compare all ${n.items.length} headlines →</a></div></div></article>`;
   };
   // Words that came from Ground News, swapped for our own wherever the shared pages use them.
@@ -122,14 +131,8 @@ window.UNSPUN_SKIN = (() => {
     },
     afterHome(U){ relabel(U.main); },
     news(U, id, base){
-      const r = base(id), n = U.FEED.top.find((x) => x.id === id || x.id === decodeURIComponent(id));
-      // Swap the two Ground-style panels for one plain "who covered it" list.
-      const panels = [...U.main.querySelectorAll("section.panel")].filter((p) => /Coverage details|Bias distribution/.test((p.querySelector("h3") || {}).textContent || ""));
-      if (n && panels.length) {
-        const by = (k) => [...new Set(n.items.filter((x) => x.lean === k).map((x) => x.outlet))];
-        panels[0].outerHTML = `<section class="card panel bf-who"><h3>Who covered it</h3>${counts(U, n.coverage)}${["L","C","R"].map((k) => `<div class="bf-who-row ${k}"><span class="bf-lab">${U.LEAN[k].name}</span><p>${by(k).length ? U.esc(by(k).join(", ")) : "<span class='muted'>No outlets</span>"}</p></div>`).join("")}</section>`;
-        panels.slice(1).forEach((p) => p.remove());
-      }
+      const r = base(id);
+      [...U.main.querySelectorAll("section.panel")].filter((p) => /^(Coverage details|Bias distribution)$/.test(((p.querySelector("h3") || {}).textContent || "").trim())).forEach((p) => p.remove());
       plainBars(U, U.main); relabel(U.main); return r;
     },
     ready(U){
