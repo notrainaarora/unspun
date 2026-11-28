@@ -285,3 +285,18 @@ textarea{width:100%;min-height:260px;border:1px solid var(--line);border-radius:
 .sx-miss{font-size:14.5px;line-height:1.5;margin:0 0 8px}.sx-miss b{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .sx-why{font-size:12.5px;line-height:1.5;color:var(--muted);margin:6px 0 12px}
 .sidex p,.sidex li,.sidex .sx-angle{color:var(--ink)}.sidex .sx-why{color:var(--muted)}
+
+/* side summaries, bias comparison, sorting panel */
+.sx-sum{margin:0 0 10px;padding-left:18px;display:grid;gap:5px}.sx-sum li{font-size:15px;line-height:1.5;color:var(--ink)}
+.sx-ph{margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.sx-ph b,.bc-row b{display:block;width:100%;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.phr{font-size:12.5px;color:var(--muted);background:var(--panel2);border-radius:6px;padding:3px 8px}.phr q{font:15px var(--serif);color:var(--ink);quotes:"\201C" "\201D"}
+.bcomp{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad,14px);padding:20px 24px;margin:18px 0}.bcomp h2{font-size:22px;margin:0 0 6px}
+.bc-same{background:#e3eee3;color:#2f6a3a;border-radius:8px;padding:8px 12px;font-size:14.5px;margin:6px 0 4px}
+.bc-row{padding:12px 0;border-top:1px solid var(--line)}.bc-row:first-of-type{border-top:0}.bc-row p{margin:3px 0 0;font-size:15.5px;line-height:1.55}
+.bc-row.L b{color:var(--Ltx)}.bc-row.R b{color:var(--Rtx)}.bc-ph{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bc-divide p{font-family:var(--serif);font-size:17px}
+.sortp .sp-grp{padding:8px 0;border-top:1px solid var(--line)}.sortp .sp-grp.L .bf-lab{color:var(--Ltx)}.sortp .sp-grp.R .bf-lab{color:var(--Rtx)}
+.sortp .bf-lab{display:block;font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:4px}
+.sp-o{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:4px 0}.sp-o b{font-size:14px}.sp-o .rate{font-size:12px;font-weight:600}.sp-o .rate.L{color:var(--Ltx)}.sp-o .rate.R{color:var(--Rtx)}
+.sp-o small{grid-column:1/-1;color:var(--muted);font-size:11.5px;line-height:1.4}
+.bc-row p{color:var(--ink)}.sx-hl{font:700 11px var(--sans);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:14px 0 4px}.orow .raters{flex-basis:100%;font-size:11.5px;color:var(--muted)}.orow{flex-wrap:wrap}
