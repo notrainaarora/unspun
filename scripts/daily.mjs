@@ -292,7 +292,27 @@ async function probe() {
 /* ---------- Today's top stories: how outlets across the spectrum headlined the same events ---------- */
 // Leans are AllSides Media Bias Ratings (allsides.com/media-bias): L = Left or Lean Left, C = Center, R = Right or Lean Right.
 // Only headlines and links are shown on the site; summaries are written by Gemini in its own words.
-const N = (outlet, rating, url) => ({ outlet, rating, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", url });
+// How each outlet gets its side: the average of three independent bias ratings (AllSides, Ad Fontes Media, Media Bias/Fact Check),
+// the same method Ground News uses. The side comes from the outlet, never from the words in one article.
+// Ratings as listed on ground.news/interest/<outlet> in Nov 2026; where only AllSides was available, null marks the others.
+const RATINGS = {
+  "NPR": ["Lean Left", "Center", "Lean Left"], "Axios": ["Lean Left", "Center", "Lean Left"], "NBC News": ["Lean Left", "Center", "Lean Left"],
+  "Politico": ["Lean Left", "Lean Left", "Lean Left"], "The Washington Post": ["Lean Left", "Lean Left", "Lean Left"], "Time": ["Lean Left", "Lean Left", "Lean Left"],
+  "Vox": ["Left", "Lean Left", "Left"], "The New York Times": ["Lean Left", null, null], "ABC News": ["Lean Left", null, null], "The Guardian": ["Left", null, null], "The Atlantic": ["Left", null, null],
+  "CBS News": ["Lean Left", "Center", "Lean Right"], "Bloomberg": ["Center", "Center", "Lean Left"], "Newsweek": ["Center", "Center", "Lean Right"], "Reason": ["Center", "Center", "Lean Right"],
+  "The Hill": ["Center", "Center", "Center"], "Christian Science Monitor": ["Center", "Center", "Center"], "BBC News": ["Center", null, null], "NewsNation": ["Center", null, null],
+  "Washington Examiner": ["Lean Right", "Lean Right", "Lean Right"], "The Washington Times": ["Lean Right", "Lean Right", "Lean Right"], "New York Post": ["Right", "Lean Right", "Lean Right"],
+  "The Daily Caller": ["Lean Right", "Lean Right", "Right"], "Newsmax": ["Lean Right", "Right", "Right"], "National Review": ["Right", "Lean Right", "Right"], "Breitbart": ["Right", "Right", "Far Right"],
+  "The Daily Wire": ["Right", "Right", "Right"], "The Federalist": ["Right", "Right", "Right"], "Washington Free Beacon": ["Right", "Right", "Right"], "Fox News": ["Right", null, null],
+};
+const SCALE = ["Far Left", "Left", "Lean Left", "Center", "Lean Right", "Right", "Far Right"];
+function averageRating(list) {
+  const v = list.filter(Boolean).map((r) => SCALE.indexOf(r) - 3);
+  const avg = v.reduce((a, b) => a + b, 0) / v.length;
+  return SCALE[Math.round(avg) + 3];
+}
+const N = (outlet, _rating, url) => { const raters = RATINGS[outlet] || [_rating, null, null], rating = averageRating(raters);
+  return { outlet, rating, raters, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", url }; };
 const NEWS = [
   // Left / Lean Left
   N("NPR", "Lean Left", "https://feeds.npr.org/1001/rss.xml"),
@@ -426,21 +446,6 @@ const clusterSchema = {
   },
   required: ["stories"],
 };
-const sideSchema = {
-  type: "object",
-  properties: {
-    slant: { type: "string", enum: ["clear", "some", "none", "no coverage"], description: "How much this side's coverage of THIS story pushes a view: clear, some, none (straight news), or no coverage." },
-    angle: { type: "string", description: "One or two sentences naming the specific angle this side takes: which fact, person or claim it puts first and treats as the story, and how that differs from the other sides. Name outlets. Never generic." },
-    evidence: { type: "array", description: "2 to 4 concrete pieces of evidence from these outlets' headlines and texts.", items: { type: "object", properties: {
-      kind: { type: "string", enum: ["word_choice", "what_leads", "sources_quoted", "left_out", "added_context", "tone"] },
-      outlet: { type: "string", description: "The outlet this evidence comes from, exactly as labeled." },
-      quote: { type: "string", description: "Exact words copied from that outlet's headline or text, or an empty string." },
-      detail: { type: "string", description: "One or two sentences: what this outlet did and how it compares with outlets on the other sides." },
-    }, required: ["kind", "outlet", "quote", "detail"] } },
-    missing: { type: "string", description: "The most important fact other sides report that this side leaves out, or an empty string." },
-  },
-  required: ["slant", "angle", "evidence", "missing"],
-};
 const framingSchema = {
   type: "object",
   properties: {
@@ -463,32 +468,44 @@ const framingSchema = {
       type: "array",
       items: { type: "object", properties: {
         k: { type: "integer" },
-        compare: { type: "string", description: "Two or three sentences on the biggest difference in how the left, center and right covered this, naming outlets and specific choices." },
-        story: { type: "array", items: { type: "string" }, description: "The full story in 5 to 8 short paragraphs, in your own neutral words, using only facts found in the reports given. Say who reported each claim (e.g. 'NPR reported'). Include who, what, when, where, numbers, quotes' substance and official responses that appear in the reports. Never add facts that are not in the reports, and never copy a sentence from them." },
-        left: sideSchema, center: sideSchema, right: sideSchema,
-      }, required: ["k", "compare", "story", "left", "center", "right"] },
+        story: { type: "array", items: { type: "string" }, description: "The full story in 5 to 8 short paragraphs, in your own neutral words, using only facts found in the reports given. Say who reported each claim (e.g. 'NPR reported'). Include who, what, when, where, numbers, the substance of quotes and official responses that appear in the reports. Never add facts that are not in the reports, and never copy a sentence from them." },
+        leftSummary: { type: "array", items: { type: "string" }, description: "3 or 4 short bullet points: what the LEFT-rated outlets reported, in your own neutral words. Empty if no left outlet covered it." },
+        centerSummary: { type: "array", items: { type: "string" }, description: "3 or 4 bullets for the CENTER-rated outlets. Empty if none." },
+        rightSummary: { type: "array", items: { type: "string" }, description: "3 or 4 bullets for the RIGHT-rated outlets. Empty if none." },
+        agree: { type: "string", description: "One sentence: the facts that coverage on every side shares." },
+        leftEmphasis: { type: "string", description: "One or two sentences: what left-rated coverage puts first or stresses, and how it frames the story, compared with the others. Empty if none." },
+        centerEmphasis: { type: "string", description: "One sentence for center-rated coverage. Empty if none." },
+        rightEmphasis: { type: "string", description: "One or two sentences for right-rated coverage. Empty if none." },
+        divide: { type: "string", description: "One sentence naming the real question the sides answer differently (e.g. 'whether the ruling protects free speech or shields a biased network'). If coverage is essentially the same, say so plainly." },
+        converge: { type: "boolean", description: "True when the sides report the story in essentially the same way." },
+        phrases: { type: "array", description: "Up to 6 telling phrases that show each side's framing, copied exactly from an outlet's headline or text.", items: { type: "object", properties: {
+          side: { type: "string", enum: ["L", "C", "R"] },
+          outlet: { type: "string" },
+          text: { type: "string", description: "Exact words from that outlet, 1 to 6 words." },
+        }, required: ["side", "outlet", "text"] } },
+      }, required: ["k", "story", "leftSummary", "centerSummary", "rightSummary", "agree", "leftEmphasis", "centerEmphasis", "rightEmphasis", "divide", "converge", "phrases"] },
     },
   },
   required: ["headlines", "stories"],
 };
 
-const SIDE_RULES = `How to explain each side (left = outlets rated Left or Lean Left by AllSides, center = Center, right = Lean Right or Right):
-- Compare the outlets on each side with the other sides, using only the headlines and texts given. Each point must rest on something you can see in them: words used, what comes first, who is quoted, what is left out, what background is added.
-- angle: the specific angle, in one or two sentences, naming outlets and the specific fact, person or claim they lead with.
-  Too vague (never write like this): "Left-leaning outlets focused on the official statement and remembrance quotes." / "Right-leaning outlets focused on updating the public about the manner of death."
-  Specific enough: "Fox News and Breitbart lead with the sheriff's ruling that the death was a suicide and quote the police report, while NPR and CBS lead with the senator's tribute and mention the cause in the fourth paragraph."
-- evidence: 2 to 4 pieces. word_choice = charged or loaded words, quoted exactly, and the plainer word other outlets used. what_leads = what the headline and first paragraph put first, compared with the other sides. sources_quoted = whose voices appear (officials, a party, critics, experts, victims) and whose don't. left_out = a relevant fact other sides report that this side doesn't. added_context = background this side adds that others don't, and what it suggests. tone = how the story is told (alarm, celebration, mockery, sympathy). Name the outlet in every detail.
-- quote must be copied exactly from that outlet's headline or text; leave it empty if you are not quoting.
-- slant: be honest. If this side's coverage is plain and close to the others, use "none" and say so in angle ("Straight coverage: ..."), with evidence showing the plain wording. Never invent a difference.
-- If a side has no outlets for the event, use slant "no coverage" and empty strings and an empty evidence list.
-- When an outlet's text is only a short feed summary, base points on its headline and summary only and don't guess about the rest of its article.`;
+const SIDE_RULES = `How to compare the sides. Each outlet's side (left, center, right) is already set by its media bias rating, shown next to it; never judge an outlet's side from its words, and never say a word "makes" coverage left or right.
+- Summaries: for each side, 3 or 4 neutral bullets of what that side's outlets reported. Facts, not adjectives.
+- Then compare, the way a careful editor would:
+  agree = the facts every side shares.
+  each side's emphasis = what that side's coverage puts first, what it stresses or adds, whose voices it relies on, and the frame that results, compared with the other sides. Be specific: name outlets and facts.
+  phrases = telling words copied exactly from the outlets (e.g. a left outlet calling a ruling a "major win" against a "censorship war", a right outlet calling the judge an "activist"), each tagged with its side and outlet. Only use words that really appear in that outlet's headline or text.
+  divide = the real question the sides answer differently.
+- Be honest. Many stories (weather, deaths, sports, disasters) are covered the same way on every side; then say so in divide, set converge to true, keep emphasis lines short and factual, and don't invent differences.
+- Never write vague lines such as "Left-leaning outlets focused on the official statement" or "Right-leaning outlets focused on updating the public". Say what specifically was put first and how that changes what a reader takes away.
+- When an outlet's text is only a short feed summary, rely on its headline and summary and don't guess about the rest.`;
 
 async function newsItems() {
   const all = (await Promise.all(NEWS.map(async (n) => {
     try {
       const items = parseFeed(await fetchText(n.url), { name: n.outlet, side: n.lean });
       console.log("news ok", n.outlet, items.length);
-      return items.map((x) => ({ ...x, outlet: n.outlet, rating: n.rating, lean: n.lean }));
+      return items.map((x) => ({ ...x, outlet: n.outlet, rating: n.rating, raters: n.raters, lean: n.lean }));
     } catch (e) { console.log("news failed", n.outlet, n.url, e.message); return []; }
   }))).flat();
   const cutoff = Date.now() - 30 * 3600000, seen = new Set();
@@ -545,15 +562,13 @@ async function mapLimit(list, limit, fn) {
   return out;
 }
 const norm = (t) => (t || "").toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ");
-function cleanSide(sd, outletsOnSide, textOf) {
-  if (!outletsOnSide.length || !sd) return null;
-  const ev = (sd.evidence || []).filter((e) => e && e.detail).slice(0, 4).map((e) => {
-    const outlet = outletsOnSide.find((o) => norm(o) === norm(e.outlet)) || e.outlet || "";
-    const src = norm(textOf[outlet] || "");
-    const quote = e.quote && src.includes(norm(e.quote)) ? e.quote : ""; // keep only quotes that really appear
-    return { kind: e.kind, outlet, quote, detail: String(e.detail).trim() };
-  });
-  return { slant: sd.slant === "no coverage" ? "none" : (sd.slant || "none"), angle: String(sd.angle || "").trim(), evidence: ev, missing: String(sd.missing || "").trim(), outlets: outletsOnSide };
+function cleanPhrases(list, its, textOf) {
+  const seen = new Set();
+  return (list || []).filter((p) => p && p.text && p.outlet).map((p) => {
+    const it = its.find((x) => norm(x.outlet) === norm(p.outlet)); if (!it) return null;
+    if (!norm(textOf[it.outlet] || "").includes(norm(p.text))) return null; // keep only words that really appear
+    return { side: it.lean, outlet: it.outlet, text: String(p.text).trim() };   // the side comes from the outlet's rating
+  }).filter((p) => p && !seen.has(p.text.toLowerCase()) && seen.add(p.text.toLowerCase())).slice(0, 6);
 }
 
 export async function topStories() {
@@ -603,10 +618,10 @@ export async function topStories() {
       await pace();
       const f = await callModel({
         system: PRINCIPLES, schema: framingSchema, maxTokens: 48000,
-        user: "Below are news events, each with the headlines and article texts from several outlets, labeled with the outlet and its AllSides lean. " +
+        user: "Below are news events, each with the headlines and article texts from several outlets, labeled with the outlet, its side and its media bias rating. " +
           "For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly; many headlines are plain, so give those an empty list. " +
-          "Then for each event: write the full story in 5 to 8 short neutral paragraphs (facts only, credited to the outlet that reported them, nothing the texts don't say); write a short comparison; and explain the left, center and right coverage.\n\n" + SIDE_RULES + "\n\n" +
-          batch.map((st, j) => { const k = b + j; return "Event " + k + ": " + st.headline + "\n" + st.members.map((i, m) => "  id " + k + "-" + m + " [" + items[i].outlet + ", " + items[i].rating + "] " + items[i].title +
+          "Then for each event: write the full story in 5 to 8 short neutral paragraphs (facts only, credited to the outlet that reported them, nothing the texts don't say); summarize each side; and compare them.\n\n" + SIDE_RULES + "\n\n" +
+          batch.map((st, j) => { const k = b + j; return "Event " + k + ": " + st.headline + "\n" + st.members.map((i, m) => "  id " + k + "-" + m + " [" + items[i].outlet + ", " + ({ L: "LEFT", C: "CENTER", R: "RIGHT" })[items[i].lean] + " side, rated " + items[i].rating + "] " + items[i].title +
             "\n     " + (texts[i].full ? "Article text: " : "Feed summary only: ") + texts[i].text.replace(/\s+/g, " ")).join("\n"); }).join("\n\n"),
       });
       (f.headlines || []).forEach((h) => flagsById[h.id] = h.flags || []);
@@ -626,16 +641,17 @@ export async function topStories() {
     const its = st.members.map((i, j) => {
       const x = items[i];
       const flags = (flagsById[k + "-" + j] || []).filter((fl) => fl.quote && x.title.includes(fl.quote)).slice(0, 4);
-      return { outlet: x.outlet, rating: x.rating, lean: x.lean, title: x.title, url: x.url, when: x.when, flags, desc: excerpt(x.body, x.title) };
+      return { outlet: x.outlet, rating: x.rating, raters: x.raters, lean: x.lean, title: x.title, url: x.url, when: x.when, flags, desc: excerpt(x.body, x.title) };
     });
     const cov = { L: 0, C: 0, R: 0 }; its.forEach((x) => cov[x.lean]++);
     const blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null; // which side barely covered it
     const ex = extraByK[k] || {};
     const textOf = {}; st.members.forEach((i) => { textOf[items[i].outlet] = items[i].title + " " + texts[i].text; });
-    const on = (l) => its.filter((x) => x.lean === l).map((x) => x.outlet);
     const story = (ex.story || []).map((p) => String(p).trim()).filter(Boolean).slice(0, 10);
-    const sides = { L: cleanSide(ex.left, on("L"), textOf), C: cleanSide(ex.center, on("C"), textOf), R: cleanSide(ex.right, on("R"), textOf) };
-    return { id: "n" + k + "-" + stamp, day, topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", story, sides, compare: ex.compare || "", coverage: cov, blindspot, items: its };
+    const list = (a) => (a || []).map((p) => String(p).trim()).filter(Boolean).slice(0, 5);
+    const sides = { L: cov.L ? { summary: list(ex.leftSummary), emphasis: ex.leftEmphasis || "" } : null, C: cov.C ? { summary: list(ex.centerSummary), emphasis: ex.centerEmphasis || "" } : null, R: cov.R ? { summary: list(ex.rightSummary), emphasis: ex.rightEmphasis || "" } : null };
+    const comparison = { agree: ex.agree || "", divide: ex.divide || "", converge: !!ex.converge, phrases: cleanPhrases(ex.phrases, its, textOf) };
+    return { id: "n" + k + "-" + stamp, day, topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", story, sides, comparison, compare: ex.divide || "", coverage: cov, blindspot, items: its };
   });
 }
 
@@ -658,7 +674,7 @@ export async function main() {
   const usedUrls = new Set(used.map((u) => u.url));
 
   let top = null;
-  try { top = await topStories(); console.log("top stories:", top.length, "|", top.map((t) => t.topic + ": " + t.headline + " (" + t.items.length + " outlets, " + t.story.length + " paragraphs, sides " + ["L","C","R"].map((l) => t.sides[l] ? t.sides[l].slant + "/" + t.sides[l].evidence.length : "-").join(",") + ")").join(" | ")); }
+  try { top = await topStories(); console.log("top stories:", top.length, "|", top.map((t) => t.topic + ": " + t.headline + " (" + t.items.length + " outlets, " + t.story.length + " paragraphs, sides " + ["L","C","R"].map((l) => t.sides[l] ? t.sides[l].summary.length : "-").join(",") + ", " + t.comparison.phrases.length + " phrases" + (t.comparison.converge ? ", same on all sides" : "") + ")").join(" | ")); }
   catch (e) { console.log("top stories failed, keeping yesterday's:", e.message); }
   if (process.argv.includes("--top-only")) {
     // Refresh only the top stories and keep today's statements as they are.
