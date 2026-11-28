@@ -512,13 +512,14 @@ const framingSchema = {
         type: "object",
         properties: {
           id: { type: "string" },
+          about: { type: "boolean", description: "False if this headline is not actually about the event it is listed under." },
           flags: { type: "array", items: { type: "object", properties: {
             quote: { type: "string", description: "Exact words copied from that headline." },
             type: { type: "string", enum: ["emotional_language", "loaded_term", "subjective_claim", "political_framing", "sensationalism", "selective_emphasis", "unequal_attribution", "headline"] },
             explanation: { type: "string", description: "One short sentence: why this wording pushes the reader." },
           }, required: ["quote", "type", "explanation"] } },
         },
-        required: ["id", "flags"],
+        required: ["id", "about", "flags"],
       },
     },
     stories: {
@@ -530,9 +531,9 @@ const framingSchema = {
         centerSummary: { type: "array", items: { type: "string" }, description: "3 or 4 bullets for the CENTER-rated outlets. Empty if none." },
         rightSummary: { type: "array", items: { type: "string" }, description: "3 or 4 bullets for the RIGHT-rated outlets. Empty if none." },
         agree: { type: "string", description: "One sentence: the facts that coverage on every side shares." },
-        leftEmphasis: { type: "string", description: "One or two sentences: what left-rated coverage puts first or stresses, and how it frames the story, compared with the others. Empty if none." },
-        centerEmphasis: { type: "string", description: "One sentence for center-rated coverage. Empty if none." },
-        rightEmphasis: { type: "string", description: "One or two sentences for right-rated coverage. Empty if none." },
+        leftEmphasis: { type: "string", description: "One or two sentences that start by naming left-rated outlets (e.g. 'NPR and The Guardian lead with...') and say the specific fact or angle they put first, compared with the other sides. Empty if none." },
+        centerEmphasis: { type: "string", description: "One sentence that starts by naming center-rated outlets and says what they put first. Empty if none." },
+        rightEmphasis: { type: "string", description: "One or two sentences that start by naming right-rated outlets (e.g. 'Fox News and the New York Post lead with...') and say the specific fact or angle they put first, compared with the other sides. Empty if none." },
         divide: { type: "string", description: "One sentence naming the real question the sides answer differently (e.g. 'whether the ruling protects free speech or shields a biased network'). If coverage is essentially the same, say so plainly." },
         converge: { type: "boolean", description: "True when the sides report the story in essentially the same way." },
         phrases: { type: "array", description: "Up to 6 telling phrases that show each side's framing, copied exactly from an outlet's headline or text.", items: { type: "object", properties: {
@@ -565,7 +566,7 @@ async function newsItems() {
       return items.map((x) => ({ ...x, outlet: n.outlet, rating: n.rating, raters: n.raters, lean: n.lean }));
     } catch (e) { console.log("news failed", n.outlet, n.url, e.message); return []; }
   }))).flat();
-  const cutoff = Date.now() - 30 * 3600000, seen = new Set();
+  const cutoff = Date.now() - 40 * 3600000, seen = new Set();
   return all.filter((x) => (!x.when || x.when > cutoff) && !/^(watch|live|video|opinion|podcast|quiz)\b/i.test(x.title))
     .filter((x) => { const k = x.title.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; });
 }
@@ -637,18 +638,67 @@ export async function topStories() {
   console.log("news candidates", items.length, "from", Object.keys(byOutlet).length, "outlets");
   if (items.length < 30) throw new Error("Not enough news headlines today.");
 
-  const list = items.map((x, i) => i + ". [" + x.outlet + "] " + x.title).join("\n");
-  let c;
-  try {
-  await pace();
-  c = await callModel({
-    system: PRINCIPLES, schema: clusterSchema, maxTokens: 65536,
-    user: "These are today's headlines from about " + Object.keys(byOutlet).length + " news outlets across the political spectrum. Find up to " + TOP_MAX + " separate news events that at least 3 different outlets covered. " +
-      "Aim for about 15 events in each of these topics where the headlines support it: " + MAIN_TOPICS.join(", ") + "; then add events from the other topics (" + TOPICS.slice(MAIN_TOPICS.length).join(", ") + "). Prefer events covered by outlets on different sides. Never list the same event twice. " +
-      "For each event list EVERY headline about that exact event, one per outlet, up to 25 (the more outlets the better), pick its topic, then write a neutral headline and a two-sentence neutral summary in your own words.\n\nHeadlines:\n" + list,
-  });
-  } catch (e) { throw new Error("AI grouping failed, keeping the earlier stories: " + e.message); } // stories without the AI's analysis aren't worth showing
-  let stories = (c.stories || []).map((st) => {
+  // Step 1: the AI names the day's events. Step 2: matching by shared words adds every other outlet's headline about each event,
+  // because the AI reliably names events but lists only some of the headlines about each one. Step 3: a second AI pass over
+  // the headlines left over finds more events, favoring topics that are still short of about 15.
+  const askEvents = async (idx, want, note) => {
+    const lines = idx.map((i, n) => n + ". [" + items[i].outlet + "] " + items[i].title).join("\n");
+    await pace();
+    const r = await callModel({
+      system: PRINCIPLES, schema: clusterSchema, maxTokens: 65536,
+      user: "These are headlines from about " + Object.keys(byOutlet).length + " news outlets across the political spectrum. Find up to " + want + " separate news events that at least 3 different outlets covered. " + note +
+        " Prefer events covered by outlets on different sides. Never list the same event twice. " +
+        "For each event list EVERY headline about that exact event, one per outlet, up to 25 (the more outlets the better), pick its topic, then write a neutral headline and a two-sentence neutral summary in your own words.\n\nHeadlines:\n" + lines,
+    });
+    return (r.stories || []).map((st) => ({ ...st, members: (st.members || []).filter((n) => Number.isInteger(n) && idx[n] !== undefined).map((n) => idx[n]) }));
+  };
+  const topicNote = "Aim for about 15 events in each of these topics where the headlines support it: " + MAIN_TOPICS.join(", ") + "; then add events from the other topics (" + TOPICS.slice(MAIN_TOPICS.length).join(", ") + ").";
+  let groups;
+  try { groups = await askEvents(items.map((_, i) => i), TOP_MAX, topicNote); }
+  catch (e) { throw new Error("AI grouping failed, keeping the earlier stories: " + e.message); } // stories without the AI's analysis aren't worth showing
+
+  // Word vectors (weighted so words that appear in many headlines count for little) for matching headlines to events.
+  const bag = items.map((x) => [...words(x.title + " " + (x.body || "").slice(0, 220))]);
+  const df = {}; bag.forEach((ws) => ws.forEach((w) => (df[w] = (df[w] || 0) + 1)));
+  const unit = (v) => { const n = Math.sqrt(Object.values(v).reduce((a, b) => a + b * b, 0)) || 1; for (const k in v) v[k] /= n; return v; };
+  const V = bag.map((ws) => unit(Object.fromEntries(ws.map((w) => [w, Math.log(items.length / df[w])]))));
+  const cos = (a, b) => { let t = 0; for (const k in a) if (b[k]) t += a[k] * b[k]; return t; };
+  const centroid = (m) => { const c = {}; m.forEach((i) => { for (const k in V[i]) c[k] = (c[k] || 0) + V[i][k]; }); return unit(c); };
+  const matched = new Set(); // every headline that belongs to an event, including an outlet's second headline about it
+  const expand = (gs) => {
+    const taken = new Set(gs.flatMap((g) => g.members));
+    taken.forEach((i) => matched.add(i));
+    const cents = gs.map((g) => centroid(g.members));
+    const add = gs.map(() => []);
+    items.forEach((x, i) => {
+      if (taken.has(i)) return;
+      let bg = -1, bs = 0, s2 = 0;
+      cents.forEach((c, g) => { const t = cos(V[i], c); if (t > bs) { s2 = bs; bs = t; bg = g; } else if (t > s2) s2 = t; });
+      if (bg >= 0 && bs >= 0.34 && bs - s2 >= 0.06) { add[bg].push({ i, t: bs }); matched.add(i); } // clearly about one event, not two
+    });
+    let added = 0;
+    gs.forEach((g, k) => {
+      const have = new Set(g.members.map((i) => items[i].outlet));
+      add[k].sort((a, b) => b.t - a.t).forEach(({ i }) => { if (!have.has(items[i].outlet)) { have.add(items[i].outlet); g.members.push(i); added++; } });
+    });
+    return added;
+  };
+  console.log("events from AI:", groups.length, "| headlines added by word matching:", expand(groups));
+
+  const short = () => { const n = {}; groups.forEach((g) => (n[g.topic] = (n[g.topic] || 0) + 1)); return MAIN_TOPICS.filter((t) => (n[t] || 0) < 15).map((t) => t + " (" + (n[t] || 0) + " so far)"); };
+  const rest = items.map((_, i) => i).filter((i) => !matched.has(i));
+  if (groups.length < TOP_MAX && rest.length > 60) {
+    try {
+      let more = await askEvents(rest, TOP_MAX - groups.length, "These are the headlines left over after a first pass, so every event here is new. Focus first on these topics, which still need more events: " + (short().join(", ") || "any") + "; then any other topic (" + TOPICS.join(", ") + ").");
+      // Drop any "new" event that is really one we already have.
+      const firstCents = groups.map((g) => centroid(g.members));
+      more = more.filter((g) => g.members.length && !firstCents.some((c) => cos(centroid(g.members), c) >= 0.5));
+      console.log("second pass found", more.length, "more events | headlines added by word matching:", expand(more));
+      groups = groups.concat(more);
+    } catch (e) { console.log("second grouping pass failed, keeping the first:", e.message); }
+  }
+
+  let stories = groups.map((st) => {
     const seenOutlet = new Set();
     const valid = (st.members || []).filter((i) => Number.isInteger(i) && items[i] && !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
     // Up to MAX_SOURCES outlets per story, taking turns between left, center and right so no side crowds the others out.
@@ -658,7 +708,9 @@ export async function topStories() {
     return { ...st, topic: TOPICS.includes(st.topic) ? st.topic : guessTopic(st.headline || ""), members };
   }).filter((st) => st.members.length >= 3 && st.headline).sort((a, b) => b.members.length - a.members.length).slice(0, TOP_MAX);
   if (stories.length < 3) throw new Error("Couldn't group enough stories today.");
-  const noAI = !!c.noAI;
+  const noAI = false;
+  const counts = stories.map((st) => st.members.length);
+  console.log("sources per story: average", (counts.reduce((a, b) => a + b, 0) / counts.length).toFixed(1), "| 20 or more:", counts.filter((n) => n >= 20).length, "| 10 or more:", counts.filter((n) => n >= 10).length);
   console.log("events:", stories.length, "| by topic:", JSON.stringify(stories.reduce((m, st) => (m[st.topic] = (m[st.topic] || 0) + 1, m), {})));
 
   // Read each article's own page so the comparison can rest on more than a headline.
@@ -669,7 +721,7 @@ export async function topStories() {
   stories.flatMap((st) => st.members).forEach((i) => { if (!texts[i]) texts[i] = { text: "", full: false }; });
   console.log("article pages read:", Object.values(texts).filter((t) => t.full).length, "of", need.length);
 
-  const flagsById = {}, extraByK = {};
+  const flagsById = {}, extraByK = {}, offTopic = new Set();
   let quotaOut = false;
   if (!noAI) for (let b = 0; b < stories.length && !quotaOut; b += PER_BATCH) {
     const batch = stories.slice(b, b + PER_BATCH);
@@ -680,10 +732,11 @@ export async function topStories() {
         user: "Below are news events, each with the headlines and article texts from several outlets, labeled with the outlet, its side and its media bias rating. " +
           "For every headline, list the words that push the reader (loaded, emotional, sensational, or opinion stated as fact), copied exactly; many headlines are plain, so give those an empty list. " +
           "Then for each event: write the full story in 5 to 8 short neutral paragraphs (facts only, credited to the outlet that reported them, nothing the texts don't say); summarize each side; and compare them.\n\n" + SIDE_RULES + "\n\n" +
-          batch.map((st, j) => { const k = b + j; return "Event " + k + ": " + st.headline + "\n" + st.members.map((i, m) => "  id " + k + "-" + m + " [" + items[i].outlet + ", " + ({ L: "LEFT", C: "CENTER", R: "RIGHT" })[items[i].lean] + " side, rated " + items[i].rating + "] " + items[i].title +
+          batch.map((st, j) => { const k = b + j; const side = (l) => [...new Set(st.members.filter((i) => items[i].lean === l).map((i) => items[i].outlet))].join(", ") || "none";
+            return "Event " + k + ": " + st.headline + "\n  Left-rated outlets: " + side("L") + " | Center-rated: " + side("C") + " | Right-rated: " + side("R") + "\n" + st.members.map((i, m) => "  id " + k + "-" + m + " [" + items[i].outlet + ", " + ({ L: "LEFT", C: "CENTER", R: "RIGHT" })[items[i].lean] + " side, rated " + items[i].rating + "] " + items[i].title +
             (texts[i].text ? "\n     " + (texts[i].full ? "Article text: " : "Feed summary only: ") + texts[i].text.replace(/\s+/g, " ") : "")).join("\n"); }).join("\n\n"),
       });
-      (f.headlines || []).forEach((h) => flagsById[h.id] = h.flags || []);
+      (f.headlines || []).forEach((h) => { flagsById[h.id] = h.flags || []; if (h.about === false) offTopic.add(h.id); });
       (f.stories || []).forEach((s2) => { if (Number.isInteger(s2.k)) extraByK[s2.k] = s2; });
       console.log("analyzed events", b, "to", b + batch.length - 1);
     } catch (e) {
@@ -696,12 +749,13 @@ export async function topStories() {
   const done = stories.map((_, k) => k).filter((k) => extraByK[k] && (extraByK[k].story || []).length);
   console.log("events with full analysis:", done.length, "of", stories.length);
   if (done.length < 3) throw new Error("Too few stories were analyzed today; keeping the earlier stories.");
+  if (offTopic.size) console.log("headlines the AI said were not about their event (removed):", offTopic.size);
   return done.map((k) => { const st = stories[k];
-    const its = st.members.map((i, j) => {
+    const its = st.members.map((i, j) => offTopic.has(k + "-" + j) ? null : (() => {
       const x = items[i];
       const flags = (flagsById[k + "-" + j] || []).filter((fl) => fl.quote && x.title.includes(fl.quote)).slice(0, 4);
       return { outlet: x.outlet, rating: x.rating, raters: x.raters, lean: x.lean, title: x.title, url: x.url, when: x.when, flags, desc: excerpt(x.body, x.title) };
-    });
+    })()).filter(Boolean);
     const cov = { L: 0, C: 0, R: 0 }; its.forEach((x) => cov[x.lean]++);
     const blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null; // which side barely covered it
     const ex = extraByK[k] || {};
@@ -711,7 +765,7 @@ export async function topStories() {
     const sides = { L: cov.L ? { summary: list(ex.leftSummary), emphasis: ex.leftEmphasis || "" } : null, C: cov.C ? { summary: list(ex.centerSummary), emphasis: ex.centerEmphasis || "" } : null, R: cov.R ? { summary: list(ex.rightSummary), emphasis: ex.rightEmphasis || "" } : null };
     const comparison = { agree: ex.agree || "", divide: ex.divide || "", converge: !!ex.converge, phrases: cleanPhrases(ex.phrases, its, textOf) };
     return { id: "n" + k + "-" + stamp, day, topic: st.topic || "News", headline: st.headline, headlineFrom: st.fromOutlet || null, summary: st.summary || "", story, sides, comparison, compare: ex.divide || "", coverage: cov, blindspot, items: its };
-  });
+   }).filter((n) => n.items.length >= 3);
 }
 
 // Earlier days' stories stay on topic pages for a few days, minus any that today's stories repeat.
