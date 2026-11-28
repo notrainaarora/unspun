@@ -496,8 +496,9 @@ const clusterSchema = {
           members: { type: "array", items: { type: "integer" }, description: "Numbers of EVERY headline about this same event, one per outlet, up to 25." },
           headline: { type: "string", description: "A neutral headline in your own words: facts only, no loaded words." },
           summary: { type: "string", description: "Two short neutral sentences in your own words saying what happened. Do not copy outlet wording." },
+          query: { type: "string", description: "3 to 6 search keywords that would find news articles about exactly this event (names, places, the key noun), e.g. 'Deb Fischer husband death'." },
         },
-        required: ["topic", "members", "headline", "summary"],
+        required: ["topic", "members", "headline", "summary", "query"],
       },
     },
   },
@@ -629,8 +630,42 @@ function cleanPhrases(list, its, textOf) {
   }).filter((p) => p && !seen.has(p.text.toLowerCase()) && seen.add(p.text.toLowerCase())).slice(0, 6);
 }
 
+// Google News search: how a story reaches 20+ sources. Its results come from thousands of outlets; Unspun keeps only
+// the ones with a media bias rating in RATINGS, so every source still has a known side. Only headlines and links are kept.
+const normName = (s) => (s || "").toLowerCase().replace(/^the\s+/, "").replace(/\.(com|org|net|co\.uk)$/, "").replace(/[^a-z0-9]+/g, " ").trim();
+const SOURCE_ALIASES = { "nyt": "The New York Times", "new york times": "The New York Times", "bbc": "BBC News", "bbc com": "BBC News", "pbs": "PBS NewsHour", "pbs news": "PBS NewsHour",
+  "dw": "Deutsche Welle", "dw com": "Deutsche Welle", "theblaze": "The Blaze", "blaze media": "The Blaze", "fox news digital": "Fox News", "foxnews": "Fox News", "cbc": "CBC News", "cbc ca": "CBC News",
+  "ms now": "MSNBC", "epoch times": "The Epoch Times", "nationalreview": "National Review", "national review online": "National Review", "daily caller": "The Daily Caller", "daily wire": "The Daily Wire",
+  "daily signal": "The Daily Signal", "western journal": "The Western Journal", "post millennial": "The Post Millennial", "new york sun": "The New York Sun", "american spectator": "The American Spectator",
+  "free beacon": "Washington Free Beacon", "washington free beacon": "Washington Free Beacon", "the washington times": "The Washington Times", "washingtontimes": "The Washington Times",
+  "csmonitor": "Christian Science Monitor", "christian science monitor": "Christian Science Monitor", "latimes": "Los Angeles Times", "la times": "Los Angeles Times", "chicago sun times": "Chicago Sun-Times",
+  "seattle times": "The Seattle Times", "usa today": "USA Today", "huffington post": "HuffPost", "huffpost": "HuffPost", "abc news": "ABC News", "nbc news": "NBC News", "cbs news": "CBS News",
+  "democracy now": "Democracy Now!", "redstate": "RedState", "red state": "RedState", "pjmedia": "PJ Media", "hotair": "Hot Air", "newsnation": "NewsNation", "newsnationnow": "NewsNation",
+  "straight arrow news": "Straight Arrow News", "san": "Straight Arrow News", "fox business": "Fox Business", "foxbusiness": "Fox Business", "business insider": "Business Insider", "bloomberg": "Bloomberg" };
+const SOURCE_MAP = (() => { const m = {}; Object.keys(RATINGS).forEach((o) => { m[normName(o)] = o; }); for (const [k, v] of Object.entries(SOURCE_ALIASES)) if (RATINGS[v]) m[normName(k)] = v; return m; })();
+async function googleNews(query) {
+  const url = "https://news.google.com/rss/search?q=" + encodeURIComponent(query + " when:2d") + "&hl=en-US&gl=US&ceid=US:en";
+  let xml; try { xml = await fetchText(url); } catch (e) { return []; }
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => {
+    const b = m[1], get = (t) => (b.match(new RegExp("<" + t + "[^>]*>([\\s\\S]*?)</" + t + ">")) || [])[1] || "";
+    const outlet = SOURCE_MAP[normName(htmlToText(get("source")))];
+    if (!outlet) return null; // only outlets with a known rating
+    const raters = RATINGS[outlet], rating = averageRating(raters);
+    const title = htmlToText(get("title")).replace(/\s+-\s+[^-]{2,60}$/, "").trim();
+    return title ? { title, url: htmlToText(get("link")), when: Date.parse(get("pubDate")) || null, body: "", outlet, rating, raters, lean: /Left/.test(rating) ? "L" : /Right/.test(rating) ? "R" : "C", via: "google" } : null;
+  }).filter(Boolean);
+}
+const TOPIC_QUERIES = { Politics: "Congress OR Senate OR \"White House\" OR governor", World: "international OR Ukraine OR Gaza OR China OR Europe", Economy: "economy OR inflation OR jobs OR \"stock market\" OR tariffs",
+  Courts: "judge OR court OR ruling OR lawsuit OR \"Supreme Court\"", Defense: "Pentagon OR military OR troops OR defense OR Navy", Weather: "storm OR snow OR weather OR flooding OR hurricane OR wildfire",
+  Holidays: "Thanksgiving OR Christmas OR holiday OR \"Black Friday\" OR Hanukkah", Elections: "election OR voters OR ballot OR campaign OR primary OR candidate" };
+
 export async function topStories() {
   let items = await newsItems();
+  // Widen the pool with Google News results for each main topic, so every topic has enough stories to choose from.
+  const seenTitle = new Set(items.map((x) => normName(x.title)));
+  let extra = 0;
+  for (const q of Object.values(TOPIC_QUERIES)) for (const x of await googleNews(q)) { const k = normName(x.title); if (!seenTitle.has(k)) { seenTitle.add(k); items.push(x); extra++; } }
+  console.log("Google News topic searches added", extra, "headlines from rated outlets");
   // Keep the list a manageable size while giving every outlet a fair share.
   const byOutlet = {};
   items.forEach((x) => (byOutlet[x.outlet] = byOutlet[x.outlet] || []).push(x));
@@ -698,9 +733,20 @@ export async function topStories() {
     } catch (e) { console.log("second grouping pass failed, keeping the first:", e.message); }
   }
 
+  // Search Google News for each event and add every rated outlet that covered it (one headline per outlet).
+  let found = 0;
+  await mapLimit(groups, 4, async (g) => {
+    const q = (g.query || g.headline || "").trim(); if (!q) return;
+    const have = new Set(g.members.map((i) => items[i].outlet));
+    for (const x of await googleNews(q)) { if (have.has(x.outlet)) continue; have.add(x.outlet); items.push(x); g.members.push(items.length - 1); found++; }
+  });
+  console.log("Google News event searches added", found, "sources");
+
   let stories = groups.map((st) => {
     const seenOutlet = new Set();
-    const valid = (st.members || []).filter((i) => Number.isInteger(i) && items[i] && !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
+    // Feed headlines first (they come with the outlet's own summary and a direct link), then search results.
+    const ordered = (st.members || []).filter((i) => Number.isInteger(i) && items[i]).sort((a, b) => (items[a].via ? 1 : 0) - (items[b].via ? 1 : 0));
+    const valid = ordered.filter((i) => !seenOutlet.has(items[i].outlet) && seenOutlet.add(items[i].outlet));
     // Up to MAX_SOURCES outlets per story, taking turns between left, center and right so no side crowds the others out.
     const byLean = { L: [], C: [], R: [] }; valid.forEach((i) => byLean[items[i].lean].push(i));
     const members = [];
@@ -715,7 +761,7 @@ export async function topStories() {
 
   // Read each article's own page so the comparison can rest on more than a headline.
   // Members are already in left, center, right turns, so the first READ_PER_STORY are balanced across sides.
-  const need = [...new Set(stories.flatMap((st) => st.members.slice(0, READ_PER_STORY)))];
+  const need = [...new Set(stories.flatMap((st) => st.members.filter((i) => !items[i].via).slice(0, READ_PER_STORY)))];
   const texts = {};
   await mapLimit(need, 12, async (i) => { texts[i] = await articleText(items[i]); });
   stories.flatMap((st) => st.members).forEach((i) => { if (!texts[i]) texts[i] = { text: "", full: false }; });
