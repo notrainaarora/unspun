@@ -20,7 +20,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,11 +32,11 @@ jobs:
         run: node scripts/daily.mjs ${{ inputs.probe && '--probe' || '' }} ${{ inputs.top_only && '--top-only' || '' }}
       - name: Save them to the site
         run: |
-          if git diff --quiet -- public/stories.json && ! git ls-files --others --exclude-standard -- public/stories.json | grep -q .; then
+          if git diff --quiet -- public/stories.json public/archive.json && ! git ls-files --others --exclude-standard -- public/stories.json public/archive.json | grep -q .; then
             echo "No changes"; exit 0
           fi
           git config user.name "unspun-bot"
           git config user.email "unspun-bot@users.noreply.github.com"
-          git add public/stories.json
+          git add public/stories.json $(ls public/archive.json 2>/dev/null)
           git commit -m "Daily stories $(date -u +%Y-%m-%d)"
           git push
