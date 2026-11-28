@@ -2,7 +2,7 @@ name: Daily stories
 
 on:
   schedule:
-    - cron: "17 13 * * *"   # every day at 13:17 UTC (about 5:17am Pacific)
+    - cron: "10 8 * * *"    # every day at 08:10 UTC: 12:10am Pacific in winter, 1:10am in summer, just after the free Gemini quota resets at midnight Pacific
   workflow_dispatch:        # lets you run it by hand from the Actions tab
     inputs:
       probe:
