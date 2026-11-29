@@ -574,14 +574,6 @@ function useFeed(d){
   if (Array.isArray(d.top)) FEED.top = d.top.filter((n) => n && n.items && n.items.length >= 3);
   if (Array.isArray(d.archive)) FEED.archive = d.archive.filter((n) => n && n.items && n.items.length >= 3);
   resort(FEED.top.concat(FEED.archive));
-}
-// Re-sort every outlet by its current averaged rating, so older saved stories match the Sources page.
-function resort(list){
-  list.forEach((n) => {
-    n.items.forEach((x) => { const o = OUTLETS.find((r) => r[0] === x.outlet); if (o) { x.rating = o[1]; x.raters = o[2]; x.lean = leanOf(o[1]); } });
-    const cov = { L:0, C:0, R:0 }; n.items.forEach((x) => cov[x.lean]++); n.coverage = cov;
-    n.blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null;
-  });
   if (Array.isArray(d.stories) && d.stories.length >= 3) {
     FEED.live = true; FEED.kind = d.kind || "";
     // Alternate sides, and switch which side goes first each day so neither party always leads.
@@ -591,6 +583,14 @@ function resort(list){
     while (by.a.length || by.c.length) for (const k of [first, first === "a" ? "c" : "a"]) if (by[k].length) order.push(by[k].shift());
     FEED.stm = [...order, ...rest];
   }
+}
+// Re-sort every outlet by its current averaged rating, so older saved stories match the Sources page.
+function resort(list){
+  list.forEach((n) => {
+    n.items.forEach((x) => { const o = OUTLETS.find((r) => r[0] === x.outlet); if (o) { x.rating = o[1]; x.raters = o[2]; x.lean = leanOf(o[1]); } });
+    const cov = { L:0, C:0, R:0 }; n.items.forEach((x) => cov[x.lean]++); n.coverage = cov;
+    n.blindspot = cov.L === 0 && cov.R >= 2 ? "L" : cov.R === 0 && cov.L >= 2 ? "R" : null;
+  });
 }
 function ready(){
   if (!FEED.stm.length) FEED.stm = PRESETS.slice();
