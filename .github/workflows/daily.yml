@@ -2,9 +2,8 @@ name: Daily stories
 
 on:
   schedule:
-    - cron: "10 8 * * *"    # every day at 08:10 UTC: 12:10am Pacific in winter, 1:10am in summer, just after the free Gemini quota resets at midnight Pacific
-    - cron: "40 10 * * *"   # backup start times: GitHub often starts scheduled runs hours late, or skips them.
-    - cron: "10 13 * * *"   # A backup skips itself if the stories were already updated in the last 12 hours.
+    - cron: "23 * * * *"    # every hour. GitHub often starts scheduled runs hours late or skips them, so the first run after
+                            # midnight Pacific makes the day's stories and the rest of that day's runs stop right away.
   workflow_dispatch:        # lets you run it by hand from the Actions tab
     inputs:
       probe:
@@ -18,6 +17,11 @@ on:
 
 permissions:
   contents: write
+
+# Only one run at a time. A run that starts while another is going waits, then sees today's stories and stops.
+concurrency:
+  group: daily-stories
+  cancel-in-progress: false
 
 jobs:
   refresh:
