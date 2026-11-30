@@ -842,10 +842,12 @@ function writeArchive(list) { fs.writeFileSync(ARCHIVE, JSON.stringify({ updated
 export async function main() {
   const started = Date.now();
   const prev = previous();
-  // GitHub can start the nightly run hours late. If stories were already made in the last 12 hours
-  // (for example by a manual run), skip, so the day's free AI allowance isn't spent twice.
-  if (process.env.GITHUB_EVENT_NAME === "schedule" && prev.updated && Date.now() - Date.parse(prev.updated) < 12 * 3600000) {
-    console.log("Stories were already updated at", prev.updated, "- skipping this late scheduled run.");
+  // The schedule starts a run every hour, because GitHub often starts scheduled runs hours late or skips them.
+  // The first run after midnight Pacific makes the day's stories; later runs that day see that and stop here,
+  // so the free AI allowance is only spent once. If a run fails, the next hour's run tries again.
+  const ptDay = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" });
+  if (process.env.GITHUB_EVENT_NAME === "schedule" && prev.updated && ptDay(prev.updated) === ptDay(Date.now())) {
+    console.log("Stories were already updated today (" + prev.updated + ") - nothing to do.");
     return;
   }
   const reuseCutoff = Date.now() - REUSE_AFTER_DAYS * 86400000;
