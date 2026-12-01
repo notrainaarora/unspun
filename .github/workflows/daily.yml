@@ -14,6 +14,10 @@ on:
         description: "Only refresh the top stories (keeps today's statements)"
         type: boolean
         default: false
+      nightly:
+        description: "Nightly start from Vercel (stops if today's stories already exist)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -37,6 +41,7 @@ jobs:
           # Its own key, in a separate Google Cloud project, so the daily update has its own free quota and the site keeps its key for visitors.
           # Falls back to the shared key if the daily one is missing.
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_DAILY || secrets.GEMINI_API_KEY }}
+          NIGHTLY: ${{ inputs.nightly }}
         run: node scripts/daily.mjs ${{ inputs.probe && '--probe' || '' }} ${{ inputs.top_only && '--top-only' || '' }}
       - name: Save them to the site
         run: |
