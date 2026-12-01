@@ -846,7 +846,8 @@ export async function main() {
   // The first run after midnight Pacific makes the day's stories; later runs that day see that and stop here,
   // so the free AI allowance is only spent once. If a run fails, the next hour's run tries again.
   const ptDay = (t) => new Date(t).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" });
-  if (process.env.GITHUB_EVENT_NAME === "schedule" && prev.updated && ptDay(prev.updated) === ptDay(Date.now())) {
+  const automatic = process.env.GITHUB_EVENT_NAME === "schedule" || process.env.NIGHTLY === "true"; // GitHub's schedule or Vercel's nightly start
+  if (automatic && prev.updated && ptDay(prev.updated) === ptDay(Date.now())) {
     console.log("Stories were already updated today (" + prev.updated + ") - nothing to do.");
     return;
   }
